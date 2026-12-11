@@ -10,6 +10,8 @@ Determine whether all inclusion-minimal transversals of an arbitrary finite hype
 
 An explicit family has short transversal lists and exponentially large ordered decision diagrams for every variable order.
 
+The published reduction from 3-SAT gives a quantitative consequence of any output-polynomial algorithm. Its conditional lower bound assumes ETH, refuted by OpenAI in October 2026. The unrestricted enumeration problem remains open. [Reduction](https://arxiv.org/abs/2610.11473) · [SAT counting theorem](https://github.com/openai/math/blob/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf)
+
 ## Research files
 
 - [notes/check.py](notes/check.py)
