@@ -10,7 +10,13 @@ Prove or disprove that every finite bridgeless cubic graph has six perfect match
 
 A finite boundary certificate gives six covering perfect matchings for bridgeless cubic graphs of cutwidth at most six.
 
+A second certificate covers an infinite family with unbounded cutwidth. It closes 377 five-port signature bounds under three joins and rules out both proposed signatures throughout the family.
+
 ## Research files
+
+- [notes/five-port-composition.md](notes/five-port-composition.md)
+- [notes/five-port-composition.pdf](notes/five-port-composition.pdf)
+- [notes/five_port_composition.py](notes/five_port_composition.py)
 
 - [notes/check_bridges.py](notes/check_bridges.py)
 - [notes/check_caps.py](notes/check_caps.py)
