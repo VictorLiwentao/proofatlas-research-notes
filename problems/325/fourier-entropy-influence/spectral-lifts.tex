@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,microtype}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Inf}{\operatorname{Inf}}
+\title{The cost of encoding a Boolean spectrum into few levels}
+\author{Research note for Wentao Li}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The Fourier entropy--influence bound for two occupied positive levels suggests reducing the general problem to that case. We show an obstruction for every injective affine encoding of the frequencies. On tensor powers of a full-support spectrum in $n$ variables, a bounded number of levels costs asymptotically at least $n$ units of influence per copy, and this is attained. A nonlinear encoding retains the entire spectral law and can instead remove the influence of one coordinate per copy. We identify the precise condition under which several directions admit this latter construction.
+\end{abstract}
+\section{The proposed reduction}
+For a sign $f$ on $\F^n$, the Walsh coefficient at $s$ is $a_s=\E_x f(x)(-1)^{s\cdot x}$. The probability law $\mu(s)=a_s^2$ has entropy $H(f)$ in bits and mean Hamming weight $\Inf(f)$. Friedgut and Kalai's conjecture asks for $H(f)\le C\Inf(f)$ with an absolute constant. For $m$ copies on independent inputs, the product of signs has spectral law $\mu^{\otimes m}$, entropy $mH(f)$ and influence $m\Inf(f)$.
+
+An injective affine map $s\mapsto As+b$ preserves the spectral probabilities: the new Boolean function on $z$ is $(-1)^{b\cdot z}f(A^\top z)$. The coefficient at $As+b$ is $a_s$. There is always a homogeneous encoding $s\mapsto (s,\mathbf 1+s)$, of weight exactly $n$. Applying a bound for two levels to these encodings would be useful if one could instead make the new mean weight $O(\Inf(f))$. Section 2 computes the exact asymptotic cost in the full-support case.
+
+\section{An affine obstruction}
+\begin{theorem}
+Suppose $a_s\ne0$ for all $s\in\F^n$. For each $m$, consider any injective affine encoding of the $m$-fold product spectrum. If the number $r_m$ of distinct occupied weights, counting zero when present, is $o(m)$, then its expected weight $W_m$ satisfies
+\[
+ \liminf_{m\to\infty} W_m/m\ \ge\ n.
+\]
+Taking complementary pairs attains $n$ for every $m$ with just one level.
+\end{theorem}
+\begin{proof}
+The following finite bound is the essential step. If an affine flat of dimension $k$ in $\F^N$ occupies $r$ weights, every vector $c$ on it satisfies
+\[
+ k-|c|\ \le\ \log_2\sum_{j=0}^{r-1}\binom Nj,
+\]
+where coefficients beyond $N$ are zero. Fix all coordinates in the support of $c$ to agree with $c$, then delete them. The surviving flat contains zero and is a linear code $L$ of dimension at least $k-|c|$. It has at most $r-1$ distinct nonzero weights, comprising a set $D$. On $L$ the polynomial $\prod_{d\in D}(1-|x|/d)$ equals the indicator of the zero word. It has coordinate degree at most $r-1$, so at most $\sum_{j\le r-1}\binom Nj$ Walsh characters can occur, including after restriction to $L$. The point mass at zero uses every character of $L$. This proves the finite bound, including $D=\varnothing$.
+
+For the application, discard constant zero coordinates. Every nonconstant affine output coordinate is one with probability at least $\eta=(1-\rho)/2>0$, where
+\[
+ \rho=\max_{v\ne0}\big|\E_{s\sim\mu}(-1)^{v\cdot s}\big|<1.
+\]
+Indeed, the bias of a parity of independent blocks factors; at least one factor is bounded in absolute value by $\rho$. Constant ones also satisfy this lower bound on their cost. Hence $N\le W_m/\eta$. On any subsequence with bounded $W_m/m$, we have $mn\le N=O(m)$ and $\log_2\sum_{j<r_m}\binom Nj=o(m)$ by the binomial entropy bound. Full support makes the occupied set the whole affine flat. Take expectations in the finite bound with $k=mn$. Subsequences with $W_m/m$ tending to infinity already satisfy the conclusion.
+\end{proof}
+For a sign with one exceptional input in dimension $n\ge2$, all Walsh coefficients are nonzero and $\Inf(f)=n2^{1-n}$. The asymptotic overhead factor of this affine route can therefore be at least $2^{n-1}$. This example has small Fourier entropy; it exposes a failure of the reduction.
+
+\section{A nonlinear spectral encoding}
+Write inputs as $(u,x)$ with $u\in\F$. Every Boolean sign has the form $f(u,x)=a(x)(-1)^{u b(x)}$ for a sign $a$ and a bit $b$. Given $m$ independent blocks, introduce independent sign inputs $y_v$ indexed by $v\in\F^m$. Define
+\[
+ G(x_1,\ldots,x_m,y)=
+ \left(\prod_{j=1}^m a(x_j)\right)y_{(b(x_1),\ldots,b(x_m))}.
+\]
+\begin{theorem}
+For this encoding,
+\[
+ H(G)=mH(f),\qquad \Inf(G)=m\big(\Inf(f)-\Inf_u(f)\big)+1.
+\]
+\end{theorem}
+\begin{proof}
+The only possible data frequency is a singleton $\{v\}$. Its coefficient at remaining frequencies $s_1,\ldots,s_m$ is
+\[
+ \prod_{j=1}^m\widehat{a\,\mathbf1_{b=v_j}}(s_j)
+ =\prod_{j=1}^m\hat f(v_j,s_j).
+\]
+The last equality follows by summing first over $u$. Thus the whole product spectrum is relabeled without changing any probability. The $m$ original $u$-membership bits are replaced by exactly one data bit; all other set sizes are preserved.
+\end{proof}
+In particular, the optimal FEI constant on all signs, if finite, must bound $H(f)/(\Inf(f)-\Inf_u(f))$ whenever the denominator is positive. Conversely such a bound for every $f,u$ implies ordinary FEI. For $f(u,x)=(-1)^{ux}$ the lift is the ordinary address function, of entropy $2m$ and influence $m/2+1$. General selector identities and related optimal-constant reductions appear in Shmalo, Sections 8.1--8.3. \href{https://arxiv.org/abs/2610.16069}{arXiv:2610.16069}.
+
+\section{The obstruction to doing this in every direction}
+Consider $q$ independent probe directions and choose input coordinates $(u,x)$ with $u\in\F^q$ along their span. Write
+\[
+ f(u,x)=\sum_{v\in\F^q}c_v(x)(-1)^{v\cdot u}.
+\]
+The proposed simultaneous replacement is $\sum_v c_v(x)y_v$ with independent sign data. For each fixed $x$, this is a sign for all $y$ if and only if exactly one $c_v(x)$ is nonzero and this coefficient is $\pm1$. Indeed its square has coefficient $2c_v(x)c_w(x)$ at $y_vy_w$ for $v\ne w$, and its constant coefficient is $\sum_v c_v(x)^2=1$. Equivalently every restriction to a coset of the probe subspace must be a sign times a character.
+
+For the tensor of $m$ one-point-defect signs on $n\ge3$ bits each, this criterion permits a probe subspace of dimension at most $m$. To see it, write the exponent modulo two as $P(x)=\sum_j\mathbf1_{x_j=0}$. On every coset of a subspace $V$ it is affine precisely when $\Delta_u\Delta_v P=0$ for all $u,v\in V$. If in some block $j$ their projections $u_j,v_j$ are independent, the second difference in that block is the indicator of the four-point plane $\{0,u_j,v_j,u_j+v_j\}$. It is nonconstant because $n\ge3$. Terms depending only on the other independent input blocks cannot cancel it identically. Hence each projection of $V$ has dimension at most one, giving $\dim V\le m$. Choosing one direction per block attains this bound.
+
+An affine encoding thus incurs a sharp cost, while the nonlinear construction above only removes directions satisfying the joint character condition. Neither argument settles the unrestricted conjecture.
+
+\section{Why testing every affine restriction separately is insufficient}
+A different use of affine maps gives a necessary test for a putative spectrum. Let $C=s+V^\perp$ be a frequency coset of codimension $c=\dim V\ge1$. Put $\Delta=2^{1-c}$. A Boolean spectrum must satisfy
+\begin{equation}\label{eq:coset}
+ \mu(C)\ge a_s^2+u(\Delta-u),\qquad u=|a_s|\bmod\Delta .
+\end{equation}
+In fact the function
+\[
+ Y(x)=(-1)^{s\cdot x}\E_{v\in V} f(x+v)(-1)^{s\cdot v}
+\]
+takes values in $\Delta\mathbb Z$, has mean $a_s$, and has second moment $\mu(C)$ by orthogonality. For a lattice-valued real variable of prescribed mean, the minimum second moment is obtained by mixing the two adjacent lattice points. Equivalently, the product of its distances, with sign, to those two points is always nonnegative. This proves \eqref{eq:coset}.
+
+There are exact dyadic candidate amplitudes passing \eqref{eq:coset} for every $C$ and every $s\in C$, whose entropy-to-mean-weight ratios are unbounded. The candidates below do not arise from signs. They separate this whole system of necessary tests from the desired bound.
+
+Take $n=4^k$, $k\ge6$, $h=3k-2$ and let $L$ consist of $4^h=n^3/16$ distinct weight-three masks. There are enough such masks since $\binom n3\ge n^3/16$. On $L$, identified with $\F^{2h}$ in any order, take $3k$ distinct nonconstant normalized Walsh characters, extended by zero outside $L$. Denote them by $w_{ji}$, $1\le j\le k$, $1\le i\le3$. Under counting measure each has norm one and its nonzero entries are $\pm2^{-h}$. They are mutually orthogonal and orthogonal to the unit constant vector $v$ on the whole frequency cube. Set
+\[
+ z=2^{-k}v+\sum_{j=1}^k2^{-j}\sum_{i=1}^3w_{ji},\qquad \nu(s)=z_s^2.
+\]
+Orthogonality gives $\|z\|_2^2=4^{-k}+3\sum_{j=1}^k4^{-j}=1$. Outside $L$, $z_s=b=2^{-k-n/2}$. On $L$ it differs from $b$ by an integer multiple of $2^{-h-k}\ge2b$, so $|z_s|\ge b$ everywhere. Moreover
+\[
+ \max_s|z_s|\le b+3\,2^{-h} \le 13n^{-3/2}\le (4n)^{-1}.
+\]
+The amplitudes obey the Boolean ambient grid $2^{1-n}\mathbb Z$. Their common squared floor $b^2$ has mass $1/n$, and all remaining mass lies on level three. Thus $\E_\nu|S|=3(1-1/n)+1/2$, while $H(\nu)\ge3\log_2 n-\log_2 169$.
+
+On any nonsingleton coset $C\ni s$ of codimension $c$, the floor on the other points gives
+\[
+ \nu(C)-z_s^2\ge (2^{n-c}-1)b^2\ge 2^{-c}/(2n)
+             \ge 2^{1-c}|z_s|\ge u(\Delta-u).
+\]
+On a singleton the remainder $u$ vanishes. All the tests therefore pass, regardless of any sign choices for the amplitudes.
+
+For completeness, the impossibility of a Boolean realization for sufficiently large $n$ follows independently from Keller and Klein's Theorem 1.7. The total mass above degree three is at most $1/n$. As this tends to zero, the theorem would give a Boolean sign of degree at most three at squared $L^2$ distance $o(1)$ from a realization. Such a sign has at most $4^3$ Walsh coefficients by integrality of its multilinear expansion on $0,1$ inputs and Parseval. Any $4^3$ sites carry at most $4^3\cdot169/n^3$ of $\nu$, a contradiction. This argument uses joint structure across coefficients that \eqref{eq:coset} misses. \href{https://arxiv.org/abs/1901.08839}{Keller and Klein, Theorem 1.7}.
+\end{document}

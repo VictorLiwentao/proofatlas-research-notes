@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs}
+\usepackage[letterpaper,margin=.95in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+{\small FAIR DIVISION \hfill RESEARCH NOTE \quad 7 DECEMBER 2026}
+
+{\LARGE\bfseries Can the last agent always be accommodated in an EFX allocation?}
+
+\textbf{Target.} A complete allocation is EFX if $v_i(A_i)\ge v_i(A_j\setminus\{h\})$ for every pair of agents and every good $h\in A_j$, even when $i$ assigns zero value to $h$. \href{https://www.proofatlas.ai/open-problems/\#problem-existence-of-efx-allocations-for-additive-indivisible-goods}{ProofAtlas \#411} asks for existence for all nonnegative additive valuations. We prove a sufficient condition without bounds on the number of agents or goods, then test unrestricted preferences. We do not resolve the full conjecture.
+
+\textbf{Theorem.} Suppose $n-1$ agents have nonnegative additive valuations and agree on a weak ordering of the individual goods (there is one list nonincreasing in every known agent's values). There is a partition into $n$ bundles such that \emph{any} bundle may be reserved for the last agent, and the remaining bundles can be assigned EFX for all the known agents. In particular, the last agent, with any monotone valuation, can take a favourite bundle, producing a complete EFX allocation.
+
+\emph{Proof.} Process the goods in the common order. Maintain the stronger reservation property of the theorem for the goods already processed. Initially all bundles are empty. A bundle is acceptable to agent $i$ if its value is at least the maximum of $v_i(D\setminus\{h\})$ over all current bundles $D$ and their goods $h$; use threshold zero when all are empty. Including the agent's own bundle in this maximum is harmless by monotonicity.
+
+We need assignments $M_k$, one for each reserved bundle $k$, and a bundle $R$ such that every assignment uses acceptable edges and $v_i(M_k(i))\ge v_i(R)$ for every $i,k$. This follows from the maximum-weight matching lemma of \href{https://arxiv.org/abs/1811.10859}{Arunachaleswaran, Barman and Rathi, Lemma 12}. Give acceptable edges their true value, and all others weight $-K$, with $K>n(1+\max_{i,D}v_i(D))$. For every deletion $k$ a fully acceptable matching exists by induction, so each maximum-weight matching uses only acceptable edges. The lemma gives $R$ whose edge weight for each agent is at most its assigned edge weight in every matching. When $R$ is unacceptable to $i$, its \emph{true} value is strictly below the threshold that every assigned bundle meets. Thus the required comparison holds in both cases.
+
+Add the next good $g$ to $R$. Deleting $g$ leaves $R$. Deleting any old $h\in R$ leaves value $v_i(R)-v_i(h)+v_i(g)\le v_i(R)$ for every known $i$, by the processing order. No other target becomes more valuable. Every agent's assigned value in each $M_k$ stays the same or increases, so all these assignments remain EFX. Induction proves the theorem.\hfill$\square$
+
+This specializes the secretive-EF1 insertion argument: the common order makes its comparison hold for every deletion. Only the known agents need that order. The proof makes no cardinal comparison between different agents' utilities.
+
+\newpage
+{\large\bfseries An exact finite test with one unspecified monotone valuation}
+
+Fix any $n-1$ known monotone valuations. Enumerate all partitions $P$ into $n$ bundle positions, allowing empty bundles. Let $H(P)$ be the set of bundles that can be reserved while matching all known agents to acceptable bundles. Discard partitions with $H(P)=\varnothing$. The last agent can complete $P$ if some $B\in H(P)$ has value at least that of every $D\setminus\{g\}$ with $D\in P$ and $g\in D$.
+
+In parallel rounds delete a remaining $P$ if it has a trimmed bundle $T=D\setminus\{g\}$ that is contained in no $B\in H(Q)$ of any remaining partition $Q$, including $P$ itself. Stop when nothing changes. Denote the surviving family by $\mathcal F$.
+
+\textbf{Proposition.} $\mathcal F\ne\varnothing$ if and only if every normalized monotone valuation of the last agent admits some complete EFX allocation for the given known agents.
+
+\emph{Proof.} If a family survives, choose a reservable bundle of maximum last-agent value across the family and a partition $P$ offering it. Each trimmed bundle of $P$ lies inside a reservable bundle somewhere in the family, hence cannot have higher value. Assign the maximizer to the last agent and use its matching for the others.
+
+Conversely suppose all initially viable partitions are removed in $L$ rounds. For each $P$ removed in round $r$ choose a witness $T_P$ to its removal and give it score $L-r+1$. Define $u(S)$ to be the highest score of any witness contained in $S$, or zero if none is contained. This is monotone, and $u(\varnothing)=0$ since no removal witness is empty. No $B\in H(P)$ contains a witness from round $r$ or earlier: $P$ was still present when those witnesses were selected. Thus $u(B)<u(T_P)$ for every reservable $B$ in $P$, preventing an EFX completion. If no partition was initially viable, even the zero valuation suffices.\hfill$\square$
+
+The necessity here uses all monotone valuations. The constructed maximum of scores need not be additive. A surviving family certifies existence also for all additive last agents. An empty family alone would not disprove \#411.
+
+\textbf{Why sorting arbitrary preferences fails as a proof.} One possible reduction sorts each agent's values into rank positions, finds an EFX allocation of the ranks, and lets agents pick their favourite remaining real good in that turn order. Consider five real goods $a,b,c,d,e$ and rows
+\[
+ (4,5,6,7,8),\qquad(3,4,9,6,5),\qquad(4,5,7,8,6).
+\]
+In the sorted instance \emph{every} assignment of rank bundles $\{1\},\{2,3\},\{4,5\}$ is EFX: the thresholds are $7,6,7$ and even the least-valued rank bundle for each agent meets its threshold. Give the first agent rank 1, the third ranks 2 and 3, and the second ranks 4 and 5. Real picks in that order give $\{e\},\{b,a\},\{d,c\}$ to agents 1, 2 and 3 respectively. Agent 2 values its bundle at $7$, while deleting $d$ from agent 3's bundle leaves $c$ worth $9$. The abstract allocation's EFX guarantee does not transfer through this picking rule.
+
+\newpage
+{\large\bfseries Counterexample searches and checks}
+
+\textbf{One agent left entirely unspecified.} We generated profiles for the known agents with independent, near-identical, near-uniform, highly uneven and cyclically varying values. Targeted runs perturbed a value to break a comparison in a partition that had survived the preceding trial, retaining improvements in the search for fewer surviving partitions. For each known profile the search enumerated all unlabelled partitions and computed feasible reservations by Hall's condition.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Agents & Goods & Generated trials & Targeted trials\\
+\midrule
+4 & 10 & 1,200 & 4,000\\
+4 & 11 & 360 & 1,400\\
+5 & 10 & 600 & 2,200\\
+\bottomrule
+\end{tabular}
+\end{center}
+All 9,760 trials yielded an individual partition for which \emph{every} bundle could be reserved. They comprise 9,539 distinct ordered known-agent profiles, counting profiles at different dimensions separately. An independent Python checker read each recorded partition, tested every removal directly in integer arithmetic, and for each reserved position tried permutations of all remaining positions to verify a matching. The unknown agent can therefore take a favourite bundle whatever its monotone preferences. The profile selection does not exhaust the known agents' valuations.
+
+\textbf{All four rows allowed to vary.} In a separate search with ten goods we asked a linear-arithmetic solver for valuations defeating allocations already discovered. Goods were labelled in descending order for agent 1, and each positive weight and each required strict comparison had margin at least one after scaling. Any actual counterexample survives a sufficiently small generic positive perturbation, since one can retain one strict blocking comparison per allocation and there are finitely many allocations. Independent positive row scalings then supply the margins. No upper bound on the weights was imposed.
+
+For each returned rational model, we cleared denominators separately by agent and checked all $4^{10}=1,048,576$ allocations with integer arithmetic. Two runs returned 23 and 26 models, respectively, before the solver returned \texttt{unknown} under a four-second check limit. Every model had an EFX allocation. The two runs neither exhausted the valuation space nor produced an unsatisfiability proof.
+
+\textbf{Nonadditive control.} We used the three-agent, eight-good example in \href{https://arxiv.org/abs/2604.18216}{\emph{EFX Need Not Exist}, equations (2)--(3)}. With the first two published valuations fixed, 344 of 1,094 unlabelled partitions were initially viable. The test removed them all in rounds of $128,74,78,32,18,14$. Direct enumeration confirmed the absence of EFX for the original and the reconstructed monotone last valuation. Even the original pair rankings cannot be carried over to item weights: agent $a$ prefers $A_1y$ to $C_1y$ and $B_1C_1$ to $B_1A_1$. Cancelling the shared goods gives opposite strict comparisons between $A_1$ and $C_1$.
+
+\textbf{Open step.} The common-order proof needs the newly inserted good to cost each known agent no more than the old good removed in its place. With incompatible rankings that inequality can reverse. A general existence proof via the finite test could, for example, show that a family always survives for additive known agents; that statement would also cover an arbitrary monotone last agent and could be stronger than necessary. The searches supply no instance in which every complete allocation fails for additive valuations.
+
+{\small\textbf{Further sources.} \href{https://arxiv.org/abs/2208.08782}{Amanatidis et al., Open Problem 2}. \href{https://arxiv.org/abs/2608.08590}{Four additive agents and up to nine goods, 2026 preprint}. The restricted theorem here is derived from the cited matching lemma; priority for the corollary is not asserted.}
+\end{document}

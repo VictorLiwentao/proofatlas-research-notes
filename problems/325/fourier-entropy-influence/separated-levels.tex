@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,microtype}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Inf}{\operatorname{Inf}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Fourier entropy across separated sets of degrees}
+\author{Research note for Wentao Li}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive the Fourier entropy--influence inequality for Boolean functions whose nonconstant spectrum occupies two arbitrary levels. The constant is uniform in both levels and the dimension. More generally, the lower levels may fill an entire interval $[d,2d]$, and the upper levels may occupy any bounded number of positions in $[K,2K]$. An integer-valued cube operator bounds the precision of the lower coefficients when the upper spectral mass is appreciable. When that mass is very small, the Keller--Klein stability theorem supplies a sparse comparison spectrum. For general Boolean functions we derive a bound in terms of a spectral exponential moment and identify its loss on an explicit family. These are restricted results toward the Friedgut--Kalai conjecture. Priority for the restricted estimates has not been established.
+\end{abstract}
+
+\section{Statement}
+For a sign-valued function $f$ on the uniform Boolean cube let $\mu(S)=\hat f(S)^2$, where the Walsh characters are $(-1)^{\sum_{i\in S}x_i}$. All entropies and unmarked logarithms use base two. Write
+\[
+ H(f)=\sum_{\mu(S)>0}\mu(S)\log(1/\mu(S)),\qquad
+ \Inf(f)=\sum_S |S|\mu(S).
+\]
+Friedgut and Kalai's conjecture asks for an absolute $C$ with $H(f)\le C\Inf(f)$ for every Boolean sign. See \cite{han,gmp} for the statement and recent approaches. The level of a coefficient is its set size, irrespective of its magnitude.
+
+\begin{theorem}\label{th:main}
+Let $d\ge1$, $K>2d$ be integers. Suppose the nonconstant coefficients of $f$ lie on levels in $[d,2d]\cup U$, where $U\subseteq[K,2K]$ has at most $r$ elements. Then
+\[
+ H(f)\le C(1+r)\Inf(f)
+\]
+for an absolute constant $C$. In particular one absolute constant suffices whenever at most two distinct nonconstant levels occur, with unrestricted positions and masses.
+\end{theorem}
+
+\section{Two estimates for the lower spectrum}
+First recall a lattice fact. If $h$ is integer-valued and of Fourier degree at most $D$, then $2^D\hat h(S)$ is an integer for every $S$. Indeed, the coefficients in the multilinear expansion in $0,1$ input variables are integers by finite differences. This expansion also has degree at most $D$. Substituting $x_i=(1-(-1)^{x_i})/2$ proves the claim. In particular the Walsh support of a degree-$D$ Boolean sign has size at most $4^D$ by Parseval.
+
+\begin{lemma}\label{l:filter}
+If $f$ is a Boolean sign with all its Fourier levels in $[0,D]\cup U$, $U\subseteq[K,2K]$ and $K>D$, then for $s=|S|\le D$ and $\hat f(S)\ne0$,
+\[
+ \log(1/\mu(S))\le 2D+2\sum_{u\in U}(1+v_2(u-s))
+ \le 2D+2|U|\log(4K).
+\]
+Here $v_2(m)$ is the exponent of two in a positive integer $m$.
+\end{lemma}
+\begin{proof}
+Let $A$ be cube adjacency, so $L=n\,\mathrm{Id}-A$ has eigenvalue $2s$ at level $s$. The function $h=\prod_{u\in U}(2u\,\mathrm{Id}-L)f$ is integer-valued and has degree at most $D$. Thus $2^D\hat f(S)\prod_{u\in U}2(u-s)$ is integral. Every Walsh coefficient of $f$ is dyadic, so its reduced denominator divides the power-of-two part of this displayed integer multiplier. A nonzero numerator has absolute value at least one.
+\end{proof}
+
+\begin{lemma}\label{l:ks}
+There is an absolute $A_0$ such that if $D\ge1$ and $b=\sum_{|S|>D}\mu(S)\le2^{-A_0D}$, a degree-$D$ or lower Boolean sign $g$ satisfies $\sum_S(\hat f(S)-\hat g(S))^2\le 2b$.
+\end{lemma}
+\begin{proof}
+For $b=0$ take $g=f$. Otherwise apply Keller and Klein, Theorem 1.7 \cite{kk}, to $(1+f)/2$ with $\varepsilon=b/4$. They give a degree-at-most-$D$ Boolean approximation in the $0,1$ convention with disagreement probability at most
+$\varepsilon+\varepsilon^2(2\ln(1/\varepsilon))^D/D!$. For $u=\ln(1/\varepsilon)/D$ we have
+$\varepsilon(2\ln(1/\varepsilon))^D/D!\le(2eu e^{-u})^D$.
+Choose $A_0$ sufficiently large for this to be at most one and for the theorem's hypothesis. Converting both functions to signs and using Parseval gives $4(2\varepsilon)=2b$.
+\end{proof}
+
+We use one entropy bound for small masses. Write $v=1-\hat f(\varnothing)^2$. Then for any $0\le w\le v$,
+\begin{equation}\label{e:mass}
+ w\log(1/w)\le C_1\Inf(f)
+\end{equation}
+with $0\log(1/0)=0$. In fact if $p$ is the smaller output probability, the cube edge-isoperimetric inequality gives $\Inf(f)\ge 2p\log(1/p)$, and $v=4p(1-p)\le4p$. When $v\le1/e$, use monotonicity of $w\log(1/w)$ up to $1/e$ and $p\le v\le4p$. When $v>1/e$ use $\Inf(f)\ge v$ and the absolute maximum of $w\log(1/w)$. The entropy contribution of the empty coefficient is at most $v/\ln 2$.
+
+\section{Proof across the gap}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Write $D=2d$. Let $a$ and $b$ be the masses on nonconstant lower and upper levels. Since their minimum degrees are $d$ and $K$, respectively,
+\[
+ da+Kb\le \Inf(f).
+\]
+Every nonzero coefficient has magnitude at least $2^{-2K}$ by the degree lattice bound. Upper coefficients therefore contribute at most $4Kb$ to entropy.
+
+If $b>2^{-A_0D}$, then
+\[
+ \log(4K)=2+\log(1/b)+\log(Kb)\le 2+A_0D+(Kb)/\ln 2 .
+\]
+Lemma~\ref{l:filter}, multiplied by the lower mass $a$, bounds all nonconstant lower entropy by $O((1+r)(da+Kb))$. This uses $d\ge1$ and $a\le1$.
+
+If $b\le2^{-A_0D}$, take $g$ from Lemma~\ref{l:ks}. The mass outside $\supp\hat g$ is at most $2b$. Its entropy contribution is at most $8Kb$ by the degree lattice for $f$. Among the nonconstant lower coefficients inside $\supp\hat g$, let the mass be $w\le a$. Entropy on these at most $4^D$ sites is at most $2Dw+w\log(1/w)$ by concavity. This is $O(\Inf(f))$ by \eqref{e:mass}. In both cases we add the empty coefficient's entropy as bounded above.
+
+For two occupied positive levels $d<k$, take $K=k$ and $r=1$ if $k>2d$. If $k\le2d$ (also covering one occupied positive level), the degree lattice already bounds the nonconstant entropy by $4d v\le4\Inf(f)$. Constant functions have zero entropy.
+\end{proof}
+
+The real distinction between the cases is proximity to a Boolean function with a small Fourier support. The small-tail argument works even if the upper interval contains every possible degree. The restriction on the number of upper levels enters only through the product in Lemma~\ref{l:filter}. If those levels fill $[K,2K]$, its cost at a lower coefficient can be of order $K$. The influence budget for that interval is of order $Kb$.
+
+\paragraph{A low coefficient really can need many bits.}
+For an integer $m\ge2$, take $n=2^m-1$ and let the columns of an $m$-by-$n$ binary matrix consist of all nonzero binary $m$-vectors. Let $B(x)$ indicate that $x$ has zero syndrome, and put $p=2^{-m}$, $K=2^{m-1}$. The character expansion of $B$ is $p$ times the sum of all characters in the row space of the matrix, by character orthogonality. Each of its $2^m-1$ nonzero words has weight $K$. With two independent sign inputs $y_1,y_2$ set $F=(1-B)y_1+B y_2$. The only positive spectral levels are $1$ and $K+1$. The two singleton coefficients have magnitudes $1-p$ and $p=1/(2K)$, and the upper mass is $2p(1-p)$. Thus the individual precision at level one really can grow with $K$, even while the total influence $1+2Kp(1-p)=2-p$ stays bounded.
+
+\section{A test on unrestricted spectra}
+Here is an independent route that uses only the lattice of Boolean derivatives. For positive numbers $t_i$ and $S\sim\mu$,
+\begin{equation}\label{e:cap}
+ H(f)\le2\log\E\prod_{i\in S}(1+2t_i)
+            -2\sum_i\Prb(i\in S)\log t_i.
+\end{equation}
+Indeed the Walsh derivative $D_A f$, formed by taking half-differences in the coordinates of $A$, has mean $\hat f(A)$ (with a consistent choice of signs) and mean square $\gamma(A)=\sum_{S\supseteq A}\mu(S)$. Its values lie in $2^{-|A|}\mathbb Z$, so $|\hat f(A)|\le\E|D_A f|\le 2^{|A|}\gamma(A)$. This also holds at the empty set for signs. Multiply by $\prod_{i\in A}t_i$ and sum. The right side becomes the expectation in \eqref{e:cap}. On the left, apply Jensen's inequality to the logarithm of $\prod_{i\in S}t_i/|\hat f(S)|$ under $\mu$.
+
+As a consequence, if $\gamma(A)\le\prod_{i\in A}p_i$ for every $A$, where $p_i=\Prb(i\in S)$, then $H(f)\le (2+2/\ln 2)\Inf(f)$. Expand the product in \eqref{e:cap} to bound the expectation by $\prod_i(1+2p_it_i)$. Taking $t_i=1/[2(1-p_i)]$ gives half of the entropy bound as $\sum_i[p_i-(1-p_i)\log(1-p_i)]$, at most $(1+1/\ln 2)\sum_i p_i$. Deterministic membership bits follow by limits.
+
+Even optimizing every $t_i$ in \eqref{e:cap} cannot settle general FEI. To see this, take the sign $1-2B$ of the same zero-syndrome set above. It has mass $1-b$ at $\varnothing$ and mass $b=4p(1-p)$ spread uniformly over the $2^m-1$ nonzero row-space words. Here $Kb=2(1-p)$ and $\Inf(f)=Kb$. The objective on the right of \eqref{e:cap} is convex in $(\log t_i)_i$: its nonlinear term is a logarithm of a sum of exponentials of affine functions after expanding the product. Invertible linear maps on the syndrome space permute the columns transitively and preserve the spectral law. Averaging over these permutations shows equal $t_i=t$ attain the same infimum as arbitrary choices. Dividing the optimized objective by two gives the infimum of
+\[
+ \log(1-b+b(1+2t)^K)-Kb\log t .
+\]
+For $t\le K^{-1/2}$ this is at least $(Kb/2)\log K$. For $K^{-1/2}<t\le1$, its first term is at least $\log b+K\log(1+2K^{-1/2})$, which grows faster than $\log K$, and its second term is nonnegative. For $t\ge1$, the expression is at least $\log b+K+(K-Kb)\log t$. Thus even its infimum grows at least on the order of $\log K$. Meanwhile the actual entropy is $h_2(b)+b\log(2^m-1)$ and tends to zero. This shows precisely how a reference distribution obtained by summing all derivative bounds can lose information in the presence of strongly correlated memberships.
+
+The arbitrary-spectrum conjecture remains open in this analysis. For further work, the issue is controlling many upper degrees simultaneously when their total mass is too large for the stability theorem and their memberships are positively correlated.
+\begin{thebibliography}{9}
+\bibitem{han} X. Han, A new bound for the Fourier-Entropy-Influence conjecture, \href{https://arxiv.org/abs/2312.08271}{arXiv:2312.08271}, revised 2025.
+\bibitem{gmp} M. J. Gonz\'alez, P. MacManus and M. C. Pereyra, Further evidence towards the Fourier entropy--influence conjecture, \href{https://arxiv.org/abs/2606.00246}{arXiv:2606.00246}, 2026.
+\bibitem{kk} N. Keller and O. Klein, A structure theorem for almost low-degree functions on the slice, \href{https://arxiv.org/abs/1901.08839}{arXiv:1901.08839}, Theorem 1.7, 2019.
+\end{thebibliography}
+\end{document}

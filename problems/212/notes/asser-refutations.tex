@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[letterpaper,margin=.94in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\EE}{\widetilde{\mathbb E}}
+\begin{document}
+{\small FINITE MODEL THEORY \hfill RESEARCH NOTE \quad 7 DECEMBER 2026}
+
+{\LARGE\bfseries Can short refutations certify missing model sizes?}
+
+Asser's problem asks whether $\mathbb N_{>0}\setminus\Spec(\theta)$ is a first-order spectrum for every first-order sentence $\theta$. Here $n\in\Spec(\theta)$ means that $\theta$ has a model with exactly $n$ elements. We examine a route to a positive answer: give a short proof whenever the search for such a model must fail. Proof lengths throughout are measured against the numerical size $n$, whose binary encoding has only $\lfloor\log_2 n\rfloor+1$ bits.
+
+\textbf{An exact criterion.} Fix $\theta$. Let $F_n$ be any fixed deterministic construction that takes time polynomial in $n$ and produces a CNF satisfiable exactly when $n\in\Spec(\theta)$. For example, name the elements $1,\ldots,n$, introduce variables for relation entries, and give each subformula on each tuple a Boolean variable with clauses enforcing its truth conditions. The sentence and its number of variables are fixed, so the size is polynomial in $n$.
+
+The following conditions are equivalent.
+\begin{enumerate}
+\item The positive complement of $\Spec(\theta)$ is a spectrum.
+\item Some sound and complete polynomial-time refutation checker $P(F,\pi)$ and constants $C,k$ satisfy the following: for every missing $n$, the formula $F_n$ has an accepted proof $\pi$ of length at most $C(n+1)^k$.
+\end{enumerate}
+Here $P$ is a Cook--Reckhow proof relation for unsatisfiable CNFs. Soundness applies to \emph{every} CNF and the checker runs in time polynomial in the joint length of its two inputs. The length bound in condition 2 concerns the displayed family only.
+
+\emph{Proof.} If a sentence $\psi$ defines the complementary spectrum, augment an ordinary resolution checker with a second kind of proof. It gives $1^n$ and the relation tables of an $n$-element model of $\psi$. Check that the submitted formula is exactly $F_n$ and verify $\psi$ on the supplied structure. Both tests take polynomial time in the joint input length, because $n$ is supplied in unary and $\psi$ is fixed. Acceptance in this branch guarantees that $F_n$ is unsatisfiable. Resolution supplies completeness for arbitrary unsatisfiable CNFs. On missing sizes the relation tables have polynomial length in $n$.
+
+Conversely, given $n$ in binary, construct $F_n$, guess a proof of the stated length bound and run $P$. The resulting nondeterministic machine accepts exactly the missing sizes. It takes time polynomial in $n$, hence single-exponential time in the binary input length. The Jones--Selman characterization of spectra supplies a first-order sentence for the complement.\hfill$\square$
+
+For the fixed universal planar spectrum from the \href{https://github.com/VictorLiwentao/math/tree/8c57eb18b1377651b889eeea8b5d8ac1323f4ee4/results/finite-model-theory/universal-planar-spectrum}{catalogue manuscript}, condition 2 would therefore settle the full Asser problem. This criterion is a consequence of the known characterization. Its use here is to identify what a lower bound on one checker can establish.
+
+\newpage
+{\large\bfseries An obstruction for direct resolution}
+
+Take a new constant $c$ and binary relation $R$. Let $\chi$ require every element $x$ to relate to at least one $y\ne c$, and require that for each $y\ne c$ at most one $x$ satisfies $R(x,y)$. The constant can equivalently be existentially quantified. At size $n$, the $n$ nonempty sets of allowed targets would be pairwise disjoint subsets of a set of size $n-1$. Thus $\Spec(\chi)=\varnothing$.
+
+In the direct grounding we can name $c$ as the first element by relabeling. The clauses are exactly the ordinary pigeonhole formula with $n$ pigeons and $n-1$ holes: one positive clause per pigeon, and one negative pair clause for each pair of pigeons and hole. Haken's exponential lower bound applies to unrestricted DAG resolution on these clauses. Yet the complementary spectrum of $\chi$ is defined by $\forall x\,(x=x)$.
+
+This example can be attached to \emph{any} spectrum. Given $\theta$, use $\theta\lor\chi$ over the expanded signature, with $R,c$ fresh. It has the same spectrum. For its CNF use a fresh switch $b$, taking clauses $\neg b\lor C$ for every clause $C$ of $F_n$, and $b\lor D$ for each pigeonhole clause $D$. At a missing size a resolution refutation of this CNF restricts under $b=0$ to one of the pigeonhole formula with no increase in length: discard satisfied clauses and bypass inferences whose pivot was fixed. If weakening appears, one can retain subclauses at those steps. Hence \emph{every} missing size in this presentation requires $2^{\Omega(n)}$ resolution size, asymptotically. This changes the presentation; it supplies no such bound for the original planar encoding. A stronger checker could soundly recognize the pigeonhole family and accept its counting argument.
+
+{\large\bfseries What if the checker uses linear constraints?}
+
+A second test uses the fixed sentence saying that a binary relation is a perfect matching. Its spectrum consists of the positive even integers. For an odd size $n=2k+1\ge3$, its absence has a short explanation: a matching covers vertices in pairs. Its complementary spectrum is itself first-order, by requiring a matching with exactly one unmatched vertex.
+
+Here is a direct degree calculation for a Boolean linear-programming relaxation of the matching equations on $K_n$. It specifies which information the relaxation loses. Put a Boolean variable $x_e$ on each edge and impose
+\[
+ \sum_{e\ni v} x_e=1\quad\text{for each vertex }v,\qquad
+ x_ex_f=0\quad\text{for distinct incident edges }e,f .
+\]
+In multilinear degree $r$, seek a normalized linear functional $\EE$ on squarefree monomials through degree $r$. Reduce $x_e^2=x_e$. Impose the displayed equalities multiplied by monomials of degree at most $r-1$ and $r-2$, respectively. Require all signed monomials $x_S\prod_{e\in J}(1-x_e)$ with $|S|+|J|\le r$ to have nonnegative value. This gives our degree convention for the Sherali--Adams relaxation with these equations.
+
+\textbf{Claim.} This relaxation is feasible at degree $k$ and infeasible at degree $k+1$. In particular no fixed degree suffices across all odd sizes.
+
+\newpage
+\emph{Lower bound.} For $S$ of size $s\le k$ set $\EE[x_S]=0$ if $S$ is not a matching. Otherwise use
+\[
+ p_s=\big((n-1)(n-3)\cdots(n-2s+1)\big)^{-1},\qquad p_0=1.
+\]
+The conflict equations hold. For a matching $S$ of size $s<k$, multiplying the vertex equation by $x_S$ gives $p_s$ on each side. If the vertex is covered, its unique edge in $S$ contributes $p_s$. If it is uncovered, exactly $n-2s-1$ compatible edges contribute $p_{s+1}$, and $(n-2s-1)p_{s+1}=p_s$. For a conflicting $S$, both sides vanish.
+
+For positivity take disjoint $S,J$ with $s+j\le k$, where $j=|J|$. Overlap gives zero, as does a conflict already in $S$. In the remaining case let $a_t$ sum $p_{s+t}$ over all $t$-element subsets of $J$ that extend $S$ to a matching. Expanding the negative literals gives $a_0-a_1+a_2-\cdots$. Count each compatible $(t+1)$-subset via its $t+1$ predecessors. Each predecessor has at most $j-t$ extensions, so for $t<j$,
+\[
+   a_{t+1}\le a_t\frac{j-t}{(t+1)(n-2s-2t-1)}
+        \le\frac{a_t}{2(t+1)}.
+\]
+The second inequality uses $n=2k+1$ and $s+j\le k$. Successive terms decrease, making the alternating sum nonnegative. This verifies all constraints at degree $k$.
+
+\emph{Upper bound.} Every conflicting monomial of degree at most $k+1$ has value zero by a multiplied conflict equation. Take a matching $S$ of size $k$ and the unique vertex $v$ it misses. Every edge incident to $v$ conflicts with $S$. The vertex equation multiplied by $x_S$ therefore forces $\EE[x_S]=0$. Descend on $s$: for any smaller matching choose an uncovered vertex. In its multiplied equation each term is conflicting or extends the matching by one edge, so each vanishes. At $s=0$ this gives $\EE[1]=0$, contradicting normalization.\hfill$\square$
+
+\textbf{What remains.} The two examples defeat particular refutation methods. Counting certifies both missing-size claims directly. A disproof of Asser's conjecture by the criterion on page 1 would require one spectrum for which \emph{every} sound polynomial-time checker lacks polynomial-length proofs on its missing sizes. A positive answer would require a checker meeting the bound on the universal spectrum. Neither conclusion follows from these examples.
+
+{\small\textbf{Sources.}
+\href{https://doi.org/10.2307/2272354}{Jones and Selman (1974)} give the complexity characterization.
+\href{https://doi.org/10.2307/2273702}{Cook and Reckhow (1979)} define propositional proof systems.
+\href{https://doi.org/10.1016/0304-3975(85)90144-6}{Haken (1985)} proves the resolution lower bound.
+\href{https://doi.org/10.1145/1536414.1536456}{Mathieu and Sinclair (2009)} analyze Sherali--Adams rounds for the matching polytope on odd cliques; their polytope uses degree inequalities. \href{https://doi.org/10.4230/LIPIcs.ITCS.2019.61}{Potechin (2019)} proves sharp sum-of-squares degree bounds for the odd perfect-matching principle. The calculation here concerns the specified local relaxation of the perfect-matching equations and is included as an illustration of these established obstructions. \href{https://www.proofatlas.ai/open-problems/\#problem-asser-finite-spectrum-complement-problem}{ProofAtlas \#212, December 5 edition}.}
+\end{document}

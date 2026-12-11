@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=.93in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\usepackage{enumitem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\NE}{\mathsf{NE}}
+\newcommand{\coNE}{\mathsf{coNE}}
+\newcommand{\Time}{\mathsf{NTIME}}
+\pagestyle{plain}
+\begin{document}
+{\small FINITE MODEL THEORY \hfill RESEARCH NOTE \quad 7 DECEMBER 2026}
+
+{\LARGE\bfseries Rejection on one sequence of planar graph sizes}
+
+\textbf{Question.} A first-order spectrum consists of the positive sizes of the finite models of a sentence. Asser asked whether the complement of every spectrum is a spectrum. On canonical binary inputs, the Jones--Selman characterization makes this equivalent to $\NE=\coNE$, where $\NE=\bigcup_{a>0}\Time(2^{a\ell})$ for input length $\ell$. We isolate one sequence of sizes in the Li--Astra planar spectrum that retains the full question. The argument below is a consequence of that encoding and elementary time-bounded diagonalization. The equality of the classes remains undecided.
+
+\textbf{The encoding.} Fix the spectrum $U$, its block length $c$ and its base level $E$ as in the \href{https://github.com/VictorLiwentao/math/blob/8c57eb18b1377651b889eeea8b5d8ac1323f4ee4/results/finite-model-theory/universal-planar-spectrum/universal-planar-spectrum.pdf}{planar-spectrum manuscript}. We use its explicit membership rule at left endpoints. Write
+\[
+ q_e(n)=[n(n-1)]^{2^e},\qquad P_e(n)=c q_e(n)\qquad(n\ge2).
+\]
+For $e>E$, $P_e(n)\in U$ exactly when the machine of index $\nu_2(e-E)$ on binary $n$ has an accepting simulation within $\lfloor q_e(n)^{1/8}\rfloor$ universal steps. Here $\nu_2(k)$ counts the factors of two in $k$. Each fixed machine recurs at arbitrarily large levels.
+
+\textbf{Proposition.} There exists one fixed $e$ for which the set
+\[
+ H_e=\{P_e(n):n\ge2,\ P_e(n)\notin U\}
+\]
+is $\coNE$-complete under polynomial-time many-one reductions of linear output bit length. Even on inputs promised to be of the form $m=P_e(n)$, rejection from $U$ cannot be recognized in nondeterministic time $O(m^{1/d})$, where $d=2^{e+1}$ is the degree of $P_e$. Here and below time is measured on a standard multitape Turing machine, with $m$ given in binary.
+
+\textit{Proof.} Choose a binary tuple encoding, decodable in polynomial time, in which $\langle i,x,1^t\rangle$ has length $O(|i|+|x|+t+1)$ and at least $t$. For a word $y$ of length $\ell$, put $y\in B$ if $y$ is such a tuple and the machine indexed by its first field accepts the \emph{whole word} $y$ within $2^{2\ell}$ of its own steps on some branch. Malformed words lie outside $B$. Universal simulation with polynomial overhead gives $B\in\NE$. Write $D=\{0,1\}^*\setminus B$.
+
+For $L\in\coNE$, fix a recognizer of its complement with time $2^{O(|x|+1)}$. Let $i$ encode a machine that reads a tuple and runs that recognizer on its middle field. Map $x$ to $y=\langle i,x,1^t\rangle$, with $t=K(|x|+1)$ for a sufficiently large fixed $K$. The padding pays for parsing and simulation within $2^{2|y|}$ steps. Thus $x\in L$ iff $y\in D$. The map takes polynomial time and has linear output length.
+
+Further, $D\notin\Time(2^\ell)$. If a machine of index $j$ recognized $D$ within $C2^\ell$ steps on every branch, take $y=\langle j,\epsilon,1^t\rangle$ with $t$ large enough that $C2^\ell<2^{2\ell}$. By the definition of $B$, $y\in B$ iff that same machine accepts $y$, which by hypothesis is equivalent to $y\in D$. This contradicts $D=\overline B$.
+
+\newpage
+\textit{Proof, continued.} Encode $y$ by the integer $n(y)$ with binary expansion $10y$. Take one fixed machine that recognizes $B$ on the suffix and rejects other encodings. Its universal simulation has time at most $K_0 n^{a}$ for constants $K_0,a$ and every $n\ge2$, since $|y|=O(\log n)$. Choose once and for all a level $e$ selecting this machine and large enough that $\lfloor q_e(n)^{1/8}\rfloor\ge K_0 n^a$ for every $n\ge2$. Such a level exists since $n(n-1)\ge n$. Then
+\[
+             y\in D\quad\Longleftrightarrow\quad P_e(n(y))\in H_e.
+\]
+For fixed $e$, computing $P_e$ costs polynomial bit time and its output bit length is $O(|y|+1)$. This proves hardness. Membership of $H_e$ in $\coNE$ follows because its complement accepts either an off-sequence input or a member of $U$. One can test the former in polynomial bit time by binary search for $n\in[2,m]$, using strict monotonicity of $P_e$. The latter has an $\NE$ recognizer. This also explains why the promise version and the total-language version have the same consequence for Asser's question.
+
+Finally $n(y)<2^{\ell+2}$, so $P_e(n(y))^{1/d}\le c^{1/d}2^{\ell+2}$. A proposed $O(m^{1/d})$ nondeterministic procedure correct on the promised sizes would therefore recognize $D$ in $O(2^\ell)$ time, including the polynomial-time reduction. The preceding diagonal argument rules this out.\hfill$\square$
+
+\textbf{Two attempts at the full question.}
+\begin{enumerate}[leftmargin=*,nosep,itemsep=4pt]
+\item \emph{Certify that no run accepts.} At an endpoint, one could list all reachable configurations through the clock bound, verifying the initial configuration, closure under clocked successors, and absence of acceptance. The table has polynomial size in $m$ for a fixed machine using $O(\log m)$ work space. For general machines it can be too large. For example, use a machine that writes $n$ freely chosen bits on input $n$ and then rejects. It runs in polynomial time in $n$, hence fits at a sufficiently large fixed level. There are at least $2^n$ distinct reachable configurations, while $m=P_e(n)$ is polynomial in $n$. This defeats explicit enumeration. This particular machine still has the short explanation that it always rejects.
+\item \emph{Diagonalize against a complementary sentence.} A putative spectrum for $\overline U$ supplies a nondeterministic recognizer running in $m^k$ time for some fixed $k$. The proposition excludes $O(m^{1/d})$ on the sequence. It gives no contradiction for an arbitrary $k$. In particular, the fixed endpoint clock is $q_e(n)^{1/8}$, whereas running the candidate recognizer on that very endpoint could require $(c q_e(n))^k$ steps. Increasing $e$ enlarges both quantities.
+\end{enumerate}
+\textbf{Exact remaining target.} For the fixed $e$ in the proposition, a nondeterministic $m^{O(1)}$ recognizer for rejected endpoints would put every $\coNE$ language in $\NE$, giving $\NE=\coNE$ by complementation. Conversely, that equality would put $H_e$ in $\NE$. Consequently a disproof needs to exclude \emph{every} fixed polynomial exponent; the lower bound above excludes one.
+
+{\small\textbf{Sources.} \href{https://doi.org/10.2307/2272354}{Jones and Selman, \emph{Turing machines and the spectra of first-order formulas} (1974)}.
+\href{https://arxiv.org/abs/0907.5495}{Durand, Jones, Makowsky and More, \emph{Fifty Years of the Spectrum Problem} (2012)}.
+\href{https://doi.org/10.23638/LMCS-14(2:4)2018}{Kopczyński and Tan (2018)} reduce Asser's question to three-variable sentences on bipartite graphs.
+\href{https://arxiv.org/abs/2609.24902}{Jiang (2026)} classifies the spectra of a syllogistic fragment with cardinality comparisons.
+\href{https://www.proofatlas.ai/open-problems/\#problem-asser-finite-spectrum-complement-problem}{ProofAtlas \#212, December 5 edition}.}
+\end{document}

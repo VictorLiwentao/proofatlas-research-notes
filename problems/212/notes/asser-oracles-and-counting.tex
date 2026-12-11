@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[letterpaper,margin=.93in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\NE}{\mathsf{NE}}
+\newcommand{\coNE}{\mathsf{coNE}}
+\begin{document}
+{\small FINITE MODEL THEORY \hfill RESEARCH NOTE \quad 7 DECEMBER 2026}
+
+{\LARGE\bfseries Searching for a counterexample to Asser's problem}
+
+A first-order spectrum is the set of positive finite model sizes of a sentence. Jones and Selman identify spectra, read in binary, with $\NE=\bigcup_{k\ge1}\mathsf{NTIME}(2^{k\ell})$, where $\ell$ is input length. Asser's complement question is therefore equivalent to $\NE=\coNE$. Two attempts below give obstructions, one to a diagonal construction and one to an algebraic test. The unrelativized equality is undecided here.
+
+{\large\bfseries A diagonal construction and the cost of removing its oracle}
+
+Use the standard oracle model in which writing a query costs time. There is a recursive oracle $B$ such that the language
+\[
+ L_B=\{1^\ell:\ell\ge 1,\ B\text{ contains no string of length }2^\ell\}
+\]
+lies outside $\NE^B$, whereas $\overline{L_B}$ lies in $\NE^B$. On unary input the latter machine guesses $2^\ell$ bits and makes one oracle query. Inputs outside the stipulated unary format belong to the complement automatically.
+
+\emph{Construction.} Enumerate all nondeterministic oracle machines with explicit clocks $T_i(\ell)=2^{k_i(\ell+1)}$. Initially no oracle answers are fixed. At stage $i$, choose $\ell$ with $m=2^\ell$ larger than every previously frozen query length and $2^m>T_i(\ell)$. Temporarily answer every unset query negatively and run the clocked machine on $1^\ell$ on all branches.
+
+If the machine rejects, keep length $m$ empty. If it accepts, keep one accepting branch and put into $B$ one length-$m$ word unqueried on that branch. Such a word exists because the branch made at most $T_i(\ell)$ queries among $2^m$ candidates. In both cases freeze all answers through length $\max(m,T_i(\ell))$, using negative answers for remaining unset words. In the rejection case $1^\ell\in L_B$ and the rejection persists. In the acceptance case $1^\ell\notin L_B$ and the chosen acceptance persists. Each machine thus fails on its designated input. All choices can be made by finite searches, and the frozen lengths increase without bound, so $B$ is recursive.
+
+\textbf{The missing step.} Even an ordinary $\NE$ machine can ignore an oracle, so $L_B\notin\NE$. To obtain a counterexample it would suffice to prove $\overline{L_B}\in\NE$ \emph{without} $B$. For example, an ordinary $\mathsf{NP}$ verifier for membership in $B$ would suffice: after guessing the length-$m$ word, check it in time $m^{O(1)}$. Recursiveness supplies no such bound. Trying to certify an insertion by replaying the surviving machine branch runs into clocks of size $T_i(\ell)=2^{k_i}m^{k_i}$ with unbounded $k_i$. Increasing the stage length absorbs a fixed overhead but leaves that exponent in place. Nor does this observation exclude a different short certificate. The all-language formulation converts to positive integer spectra by prefixing a leading one.
+
+\newpage
+\textbf{Check in the opposite direction.} Take $A$ to be true quantified Boolean formulas, a $\mathsf{PSPACE}$-complete oracle. Then
+\[
+      \mathsf{E}^{A}=\NE^{A}=\mathsf{DSPACE}(2^{O(\ell)}).
+\]
+For the upper bound, enumerate the nondeterministic choices of a time-$T$ computation using $O(T)$ bits and evaluate each oracle query by a deterministic polynomial-space algorithm on its at-most-$T$ symbols. The resulting space is polynomial in $T=2^{O(\ell)}$. Conversely, for a machine using at most $s=2^{k(\ell+1)}$ space, form its bounded-space acceptance instance with $1^s$ as the bound. This is a $\mathsf{PSPACE}$ problem, by bounded-configuration reachability. Reduce the padded instance to the oracle in time polynomial in $s+\ell$. This proves the reverse inclusion. Deterministic space is closed under complement. Consequently the equality holds for $A$ and fails for $B$. Either answer to the original question must use a step that need not survive adjoining the same arbitrary oracle to the complexity classes.
+
+{\large\bfseries Counting models by evaluating a polynomial}
+
+For fixed $\theta$ form a CNF in time polynomial in $n$ that is satisfiable exactly when $\theta$ has a model of size $n$. Let $v$ be the number of Boolean variables. Arithmetize its characteristic function on $\{0,1\}^v$, for example by multiplying its clause polynomials. Over $\mathbb Q$, the sum of the values on the cube counts satisfying assignments exactly. The usual sum-check protocol verifies such a sum interactively with random challenges over a suitably large finite field. We tried to replace that interaction by a deterministic evaluation certificate.
+
+\textbf{A sharp distinction.} For a multilinear polynomial $F$ over $\mathbb Q$, successive affine interpolation gives
+\[
+    \sum_{b\in\{0,1\}^v}F(b)=2^vF(1/2,\ldots,1/2).
+\]
+One evaluation suffices. Already for degree at most two in each variable, any sound, complete deterministic certificate verifier with access to $F$ \emph{only by rational point evaluations} needs at least $2^v$ queries on an accepting certificate for the zero polynomial. This holds even with the promise that the cube values are Boolean.
+
+\emph{Proof.} Suppose an accepting run on zero queries $t<2^v$ points. The multilinear polynomials form a $2^v$-dimensional vector space, so some nonzero multilinear $h$ vanishes at all queried points. Its values on the Boolean cube determine it; choose $b$ with $h(b)\ne0$. Let $I_b(X)=\prod_{b_i=1}X_i\prod_{b_i=0}(1-X_i)$. Then $G=h I_b/h(b)$ has individual degree at most two, agrees with zero on every query and takes the value one exactly at $b$ on the cube. With the same certificate its query transcript is identical, even for adaptive queries. Acceptance contradicts soundness. Querying every cube point meets the bound.\hfill$\square$
+
+Every cube function has a multilinear extension, but the midpoint identity presupposes an efficient way to evaluate that extension. The original clause product need only agree with it on the cube. The lower bound allows arbitrary evaluation-oracle inputs; a verifier for a spectrum has the actual formula and could exploit its syntax. Neither counting argument settles Asser's question.
+
+{\small\textbf{Sources.} \href{https://doi.org/10.2307/2272354}{Jones and Selman (1974)}, spectra and time complexity. \href{https://doi.org/10.1137/0204037}{Baker, Gill and Solovay (1975)}, oracle techniques for polynomial-time classes; the exponential-time versions used above are proved here. \href{https://doi.org/10.1145/146585.146605}{Lund, Fortnow, Karloff and Nisan (1992)}, algebraic interactive proofs. \href{https://www.proofatlas.ai/open-problems/\#problem-asser-finite-spectrum-complement-problem}{ProofAtlas \#212, December 5 edition}.}
+\end{document}

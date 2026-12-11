@@ -1,0 +1,108 @@
+# ProofAtlas research notes
+
+Wentao Li’s working record of attempts on the [ProofAtlas Top 500](https://www.proofatlas.ai/open-problems/). The numbers below follow the December 5, 2026 edition. Each entry gives the question, the progress made and links to the available arguments or checks.
+
+**44 entries** · 38 partial results · 1 exploratory computation · 4 prior results · 1 full counterexample. The status describes what the linked record establishes. Partial results can include restricted theorems and obstructions to a proposed proof.
+
+The full counterexample is [#495, the Ballier–Stein domino conjecture](problems/495/). Its [paper and Lean development](https://github.com/VictorLiwentao/ballier-stein-domino) have their own repository. See also [Wentao Li’s mathematics catalogue](https://github.com/VictorLiwentao/math).
+
+## Problems by area
+
+### Algebra, representation & category theory
+
+| Problem | Status | Progress |
+|---|---|---|
+| [282 · The Word Problem for One-Relation Monoids](problems/282/) | Partial progress | A run comparison decides equality for a restricted family in the monadic case. |
+| [421 · Nonrecursive Combinatorial Interpretation of Kazhdan-Lusztig Polynomials](problems/421/) | Experiment | In a four-letter permutation example, two subexpression masks share endpoint and degree while the computed coefficient is one. Counting all such masks overcounts. |
+
+### Analysis & PDE
+
+| Problem | Status | Progress |
+|---|---|---|
+| [202 · Banach-Mazur Rotation Problem](problems/202/) | Partial progress | An orbit criterion tests compact distortions of Hilbert norms. The unrestricted rotation problem remains open. |
+| [463 · Stone-Weierstrass Problem for C*-Algebras (Pure States and Zero)](problems/463/) | Partial progress | Reductions through prime quotients and support projections isolate an obstruction in the pure-state separation problem. |
+| [475 · Hot Spots Conjecture for Convex Planar Domains](problems/475/) | Prior result | Two preprints on nonsmooth planar domains cover the strict hot-spots statement for bounded convex planar domains, including eigenvalue multiplicity. |
+| [499 · Global Regularity of the De Gregorio Model on the Circle](problems/499/) | Partial progress | An exact Fourier recurrence gives a finite upper bound on the time Taylor radius even for a globally smooth solution. Real-time blowup remains unresolved. |
+
+### Combinatorics & discrete geometry
+
+| Problem | Status | Progress |
+|---|---|---|
+| [279 · Partition Regularity of Pythagorean Triples](problems/279/) | Partial progress | A transfer argument treats multiplicative colorings under quadratic refinements. Arbitrary finite colorings remain unresolved. |
+| [301 · Conforti–Cornuéjols Conjecture: Packing Property Implies Max-Flow Min-Cut](problems/301/) | Partial progress | A one-vertex replication test exposes a failure of a proposed matching exchange. |
+| [328 · Frankl Union-Closed Sets Conjecture](problems/328/) | Partial progress | The notes derive a simultaneous weighted criterion, give a lower bound on certificate support, and test symmetry and two-coordinate reductions. |
+| [364 · Existence of the Diagonal Ramsey Growth Constant](problems/364/) | Partial progress | A prime induced subgraph retains a fixed fraction of an exponential-size Ramsey graph. Comparing different clique thresholds remains open. |
+| [367 · Hadwiger-Boltyanski Illumination Conjecture](problems/367/) | Partial progress | Taking Cartesian powers recovers a fractional covering rate. The argument leaves the integral illumination bound unresolved. |
+| [395 · Erdos-Turan Conjecture on Additive Bases](problems/395/) | Partial progress | Digit constructions give repeated sums for a class of additive bases. A separate check identifies a failed estimate in a proposed proof. |
+| [429 · Edge Reconstruction Conjecture for Graphs](problems/429/) | Partial progress | Switching constructions give an obstruction to producing an edge-deck collision. |
+| [431 · Lonely Runner Conjecture](problems/431/) | Partial progress | A residue-class argument gives witnesses for a family of speeds and examples where a prime-square grid misses a continuous witness. |
+| [452 · Berge-Fulkerson conjecture](problems/452/) | Partial progress | A finite boundary certificate gives six covering perfect matchings for bridgeless cubic graphs of cutwidth at most six. |
+| [455 · Caccetta-Haggkvist Conjecture on Directed Girth](problems/455/) | Partial progress | Layered directed graphs exhibit large minimum support for fractional out-neighborhood certificates. |
+| [476 · Rota Basis Conjecture](problems/476/) | Partial progress | Four advance arrangements suffice for the repeated-basis setting analyzed in the note. |
+| [478 · Erdos-Ulam Problem on Dense Rational Distance Sets](problems/478/) | Partial progress | The notes examine Möbius orbits as candidates for dense rational-distance sets. |
+| [481 · Two-Family Classification Conjecture for Ovoids in PG(3,q)](problems/481/) | Partial progress | Exchange and covering arguments constrain perturbations of known ovoids with a fixed polarity. |
+| [491 · Borsuk Partition Conjecture in Dimension 4](problems/491/) | Partial progress | The partition bound is proved for bounded abelian isometry orbits, with the regular simplex handled separately in the note. |
+| [492 · Chvátal's Toughness Conjecture for Hamiltonicity](problems/492/) | Partial progress | Endpoint counts constrain repeated graph constructions proposed as tough non-Hamiltonian examples. |
+
+### Cryptography, coding, information & optimization
+
+| Problem | Status | Progress |
+|---|---|---|
+| [294 · Computability of the Shannon Capacity of Finite Graphs](problems/294/) | Partial progress | A type-class reduction relates Shannon capacity to finite symmetry problems. Effective convergence for arbitrary graphs remains open. |
+
+### Geometry & topology
+
+| Problem | Status | Progress |
+|---|---|---|
+| [487 · Remeslennikov's Profinite Rigidity Conjecture for Free Groups](problems/487/) | Partial progress | A finite metabelian quotient rules out the three-power relation family as candidates for absolute profinite rigidity counterexamples. |
+| [495 · Ballier-Stein conjecture on decidable domino problems](problems/495/) | Full counterexample | A two-generator group has a decidable domino problem and finite subgroups of unbounded order. The linked repository contains the paper and Lean formalization. |
+
+### Logic, foundations & set theory
+
+| Problem | Status | Progress |
+|---|---|---|
+| [203 · Vaught's conjecture](problems/203/) | Partial progress | A doubling criterion gives a dichotomy for a class of complete theories and applies to the elementary theory of an infinitary example. |
+| [212 · Finite Spectrum Problem](problems/212/) | Partial progress | A reduction isolates the full complement question on a sequence of planar spectrum sizes. Further notes test counting and refutation approaches. |
+| [327 · Martin's Conjecture for Definable Turing-Invariant Functions](problems/327/) | Partial progress | A slice criterion gives a local-to-global implication for Part I under additional hypotheses. |
+
+### Mathematical physics
+
+| Problem | Status | Progress |
+|---|---|---|
+| [323 · Finiteness of central configurations for the n-body problem, n >= 4](problems/323/) | Partial progress | Projective lines and collision orders give restrictions on possible families of central configurations. |
+
+### Number theory & arithmetic geometry
+
+| Problem | Status | Progress |
+|---|---|---|
+| [138 · Manins Conjecture on the Asymptotic Density of Rational Points on Fano Varieties](problems/138/) | Prior result | Batyrev and Tschinkel disproved the Zariski-open formulation. Our separate notes test adaptations of that construction to the modern thin-set conjecture for smooth Fano varieties. |
+| [494 · Uniqueness Conjecture for Markov Numbers](problems/494/) | Partial progress | The notes give arithmetic tests on potential pairs of Markov triples with the same largest entry. |
+
+### Probability, ergodic theory & dynamics
+
+| Problem | Status | Progress |
+|---|---|---|
+| [387 · p-adic Littlewood conjecture](problems/387/) | Partial progress | Digit-block relations constrain candidate exceptions to the mixed Littlewood conjecture. |
+| [407 · Decidability of conjugacy for shifts of finite type](problems/407/) | Partial progress | Explicit factorizations test changes to edges between two components. The general conjugacy decision problem remains open. |
+| [447 · Do all triangular billiards have some periodic trajectory?](problems/447/) | Partial progress | Fan itineraries and an exact orbit test a proposed construction for obtuse triangles. |
+| [485 · Cutoff for Vertex-Transitive Expander Graphs](problems/485/) | Partial progress | A nonbacktracking path-count criterion and two failed constructions isolate what a transitive expander counterexample would need. |
+
+### Quantum information & computation
+
+| Problem | Status | Progress |
+|---|---|---|
+| [377 · Entropy Photon-Number Inequality](problems/377/) | Prior result | The finite-energy theorem and a later filtering argument cover the finite-entropy beam-splitter target. |
+| [397 · Permanent Anti-Concentration and Robust Classical Hardness of BosonSampling](problems/397/) | Prior result | A small-ball estimate of Koehler and Leung implies the listed Gaussian permanent anti-concentration statement. |
+
+### Theoretical computer science
+
+| Problem | Status | Progress |
+|---|---|---|
+| [120 · Log-Rank Conjecture in Communication Complexity](problems/120/) | Partial progress | Signed rectangle representations give a communication bound when negative overlaps are small. Finding such a representation for every low-rank matrix remains open. |
+| [221 · Deterministic polynomial-time exact bipartite matching](problems/221/) | Partial progress | The notes reduce the search to a restricted matching family and give a determinant test under symmetry assumptions. |
+| [325 · Fourier Entropy-Influence Conjecture](problems/325/) | Partial progress | The notes separate the entropy cost of naming the first spectral coordinate from that of naming the rest, and test lifts and cyclic examples. |
+| [389 · Evasiveness Conjecture for Graph Properties](problems/389/) | Partial progress | The argument treats monotone graph properties determined by component sizes. |
+| [399 · Trifference Problem: Exponential Rate of Ternary Perfect 3-Hash Codes](problems/399/) | Partial progress | A lower bound on the number of Sherali–Adams rounds limits the box-counting approach. The optimal trifference rate remains unknown. |
+| [411 · Existence of EFX Allocations for Additive Indivisible Goods](problems/411/) | Partial progress | Complaint graphs, insertion searches and rematching examples identify obstacles to building complete additive EFX allocations. |
+| [419 · Output-Polynomial Enumeration of Minimal Hypergraph Transversals](problems/419/) | Partial progress | An explicit family has short transversal lists and exponentially large ordered decision diagrams for every variable order. |
+| [424 · Plurality Is Stablest: Balanced Positive-Correlation Clause](problems/424/) | Partial progress | The notes study the small-correlation expansion under a centroid condition and test selectors based on Gaussian block maxima. |

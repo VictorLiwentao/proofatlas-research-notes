@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,microtype}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\Inf}{\operatorname{Inf}}
+\newcommand{\MI}{\operatorname{I}}
+\title{Fourier entropy of weighted thresholds and modular sums}
+\author{Research note for Wentao Li}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a weighted sum of independent bits, choose a threshold uniformly between its minimum and maximum. Its expected Boolean Fourier entropy is at most $4.16628$ bits, while its expected total influence equals one. For the most significant bit of a modular weighted sum containing an independent binary word, we prove the pointwise entropy--influence inequality with constant four. The estimate follows by diagonalizing translations on a circle and bounding the entropy produced by each step. For arbitrary terminal colorings we identify the term left uncontrolled by this argument and show that controlling the resulting average, even on prime cycles with geometrically spaced steps, would settle the full Friedgut--Kalai conjecture. This working note makes no claim of priority for the averaged estimate.
+\end{abstract}
+\section{The question}
+For $f:\{0,1\}^n\to\{-1,1\}$ and $S\subseteq[n]$, let $\hat f(S)=\E_x f(x)(-1)^{\sum_{i\in S}x_i}$. Write $H(f)$ for the base-two Shannon entropy of the probability law $\mu_f(S)=\hat f(S)^2$. Its mean set size is the total influence $\Inf(f)=\sum_i\Prb_x(f(x)\ne f(x\oplus e_i))$. The Fourier entropy--influence conjecture of Friedgut and Kalai asks if $H(f)\le C\Inf(f)$ for an absolute $C$ and every $f$. Shmalo reports a pointwise bound below $8.937$ for every ordinary linear threshold function, which already implies a constant bound in the averaged threshold setting \cite{shmalo}. The estimate here gives an explicit smaller constant for that average. Other recent work establishes further classes of functions and studies the coordinate restriction method \cite{gmp,potapov}. A disproof needs a family with unbounded ratio.
+
+The distinction between a phase and a Boolean sign matters. The unit-modulus function $F(x)=\prod_i\exp(i\theta(-1)^{x_i})$ has independent Fourier membership bits of probability $q=\sin^2\theta$, using squared moduli. Its spectral entropy to mean-size ratio is $h_2(q)/q$, which is unbounded. To try to realize this effect with two output values we study a walk whose endpoint is colored by a sign.
+
+\begin{theorem}\label{th:threshold}
+Let $T(x)=\sum_i a_i x_i$ have real coefficients and nonzero range length $L=\sum_i|a_i|$. For $t$ uniform on $[\min T,\max T]$ write $f_t(x)=2\mathbf1_{T(x)\ge t}-1$. Then
+\[
+ \E_t\Inf(f_t)=1,\qquad \E_t H(f_t)\le C_0=2/\ln 2 + H(K)<4.16628,
+\]
+where $K$ is positive odd with $\Prb(K=k)=8/(\pi^2 k^2)$.
+\end{theorem}
+
+\section{The cost of one translation}
+Let $G$ be a finite cyclic group or the circle with uniform probability measure. Let $g:G\to\{-1,1\}$ be measurable, choose steps $a_i\in G$, and put $F_z(x)=g(z+\sum_i a_i x_i)$. Write $d(a)=\Prb_z[g(z)\ne g(z+a)]$. A character $\chi$ has weight $w_\chi=|\hat g(\chi)|^2$ and $q_i(\chi)=(1-\Re\chi(a_i))/2$. Let $Z$ be uniform and sample $S$ conditionally on $Z=z$ from $\mu_{F_z}$.
+
+\begin{lemma}\label{l:mix}
+The marginal law of $S$ can also be sampled by drawing a character $J$ with weights $w$ and, given $J$, drawing its membership bits independently with probabilities $q_i(J)$. With $D=\sum_i d(a_i)$,
+\[
+ \E_Z\Inf(F_Z)=D,\quad
+ \E_Z H(F_Z)=\sum_i\E_J h_2(q_i(J))+\MI(J;S)-\MI(Z;S).
+\]
+The two mutual informations use their respective couplings with the same marginal law of $S$.
+\end{lemma}
+\begin{proof}
+As a function of $z$, the Walsh coefficient indexed by $S$ has group Fourier coefficient at $\chi$ equal to
+\[
+ \hat g(\chi)\prod_i\frac{1+(-1)^{\mathbf1_{i\in S}}\chi(a_i)}2 .
+\]
+This follows by translating $g$ for each of the finitely many $x$. Parseval in $z$ proves the mixture statement, including for measurable circle colorings. Also $\E_J q_i(J)=d(a_i)$ by the autocorrelation identity $\sum_\chi w_\chi\Re\chi(a)=1-2d(a)$. Compute $H(S)$ in the two couplings by conditioning. The entropies involving $S$ are finite since its alphabet is finite.
+\end{proof}
+
+\begin{lemma}\label{l:cost}
+For each step, $\E_J h_2(q_i(J))\le(2/\ln2)d(a_i)$.
+\end{lemma}
+\begin{proof}
+In natural units put $b(\theta)=h(\sin^2(\theta/2))$. Its absolutely convergent Fourier expansion is
+\[
+ b(\theta)=\sum_{j\ge1}\frac{1-\cos(2j\theta)}{j(4j^2-1)}.
+\]
+Indeed $b'(\theta)=\sin\theta\log|\cot(\theta/2)|$ off the multiples of $\pi$. The cosine expansion of the logarithm has coefficients $2/k$ for $k$ odd and positive, and zero otherwise. This follows by subtracting the expansions of $\log|1+e^{i\theta}|$ and $\log|1-e^{i\theta}|$, first at radius $r<1$ and then in $L^2$ as $r\uparrow1$. Multiplication by $\sin\theta$ gives coefficient $1/(2j-1)-1/(2j+1)=2/(4j^2-1)$ at $\sin(2j\theta)$. Integration and $b(0)=0$ give the expansion.
+
+Writing $\chi(a_i)=e^{i\theta}$, the mean of $1-\cos(2j\theta)$ is $2d(2ja_i)$. The triangle inequality for the probability of sign disagreement, with invariance under translation, gives $d(2ja_i)\le2j d(a_i)$. Since $\sum_{j\ge1}(4j^2-1)^{-1}=1/2$, summing gives $2d(a_i)$ nats. Division by $\ln 2$ gives bits.
+\end{proof}
+
+The one-step constant is sharp for this conditional entropy. For a half-circle coloring $d(a)=2|a|$ when $|a|\le1/2$. Along $a\to0$, $d(2ja)/d(a)\to2j$ for each fixed $j$. The summable bound used above permits dominated convergence. This sharpness concerns the conditional term only.
+
+\section{What the half-circle coloring proves}
+\begin{proof}[Proof of Theorem~\ref{th:threshold}]
+Reflect bits with negative coefficients and translate the threshold. We may now suppose $a_i\ge0$ and $L=\sum_i a_i>0$. On $G=\T$ take steps $b_i=a_i/(2L)$ and color $[0,1/2)$ positive and its complement negative. The walk adds $T(x)/(2L)\in[0,1/2]$. For $z\in[0,1/2)$ the crossing threshold is $t=2L(1/2-z)$, and for $z\in[1/2,1)$ it is $t=2L(1-z)$. Up to output sign and null boundary events, the random Boolean function is exactly $f_t$ with uniform $t$. Each step has $d(b_i)=2b_i$, so $D=1$.
+
+The coloring has coefficient of modulus $2/(\pi|k|)$ at each odd integer $k$, and zero elsewhere. The law of $S$ conditional on the signed frequency $k$ depends only on $|k|$. Consequently $\MI(J;S)=\MI(|J|;S)\le H(K)$. Lemmas~\ref{l:mix} and~\ref{l:cost}, and $\MI(Z;S)\ge0$, prove the estimate. For the numerical value, differentiation of $\sum_{k\text{ odd}>0}k^{-s}=(1-2^{-s})\zeta(s)$ gives
+\[
+ H(K)=\log_2(\pi^2/8)+
+ 2\left(-\frac{\zeta'(2)}{\zeta(2)\ln2}-\frac13\right)
+ =1.28088538\ldots .
+\]
+\end{proof}
+
+A single threshold can have much greater entropy than the average. For majority on odd $n=2m+1$, each singleton coefficient has modulus $\binom{2m}{m}/4^m$. The singletons alone contribute order $\log n$ to $H$ by Stirling's formula. Its influence also grows. The averaged theorem gives no pointwise FEI conclusion for this example.
+
+\section{A pointwise bound for a modular sum}
+\begin{theorem}\label{t:register}
+Let $m=2^r$, $r\ge1$, and let $x$ and $y$ be disjoint lists of independent uniform bits with $|y|=r$. For any integer weights $a_i$ and integer offset $b$, let $F(x,y)$ be the sign determined by the most significant bit of
+\[
+  b+\sum_i a_i x_i + \sum_{j=0}^{r-1}2^j y_j\pmod m .
+\]
+Then $H(F)\le4\Inf(F)$, uniformly in $r$, the weights and the number of summands.
+\end{theorem}
+\begin{proof}
+Write $(P,Q)$ for the $x$ and $y$ parts of the spectral sample. By Parseval in $y$, the law of $P$ is the average spectral law of the $x$-restrictions with $y$ fixed. The register sum is uniform modulo $m$. This average equals the circle average in Lemma~\ref{l:mix} with a half-circle coloring and steps $a_i/m$, since each arc $[u/m,(u+1)/m)$ produces the same restriction as the grid point $u/m$. As above the latent absolute frequency has entropy $H(K)$, hence
+\[
+ H(P)\le H(K)+(2/\ln 2)\,\E|P|.
+\]
+
+By Parseval in $x$, the law of $Q$ is a mixture of $y$-spectra with fixed $x$. Every such function factors as the character of the top $y$-bit times a one-cut threshold (possibly constant) on the unsigned lower word, up to output sign. This holds because the lower word ranges over half a period. Hence $Q$ always contains the top bit. Put $Q'=Q\setminus\{r-1\}$. For a fixed cut $t$, all nonempty Walsh coefficients of the lower threshold having the same least significant selected bit $j$ have the same modulus. Indeed, in the sum of its Walsh character over the prefix $[0,t)$, complete aligned blocks of length $2^{j+1}$ cancel. In the final incomplete block every higher bit is fixed. Its choice affects only the sign. The constant term in the threshold also vanishes against a nonempty character.
+
+The equality of probabilities within each such group survives mixing over $x$. Set $p=\Prb(Q'\ne\varnothing)$. On this event let $d$ count the available higher bits of the lower word above the least selected bit, and set $d=0$ on the empty event. Given the group, these $d$ bits form a uniform subset, so $\E|Q|=1+p+\E d/2$. Encode $Q'$ by one bit for emptiness. If nonempty, additionally send $d$ in unary (length $d+1$) and the $d$ higher membership bits. This prefix code gives
+\[
+ H(Q)\le 1+p+2\E d=4\E|Q|-3(1+p).
+\]
+Now use $H(P,Q)\le H(P)+H(Q)$, $H(K)<3$ and $2/\ln2<4$. Since $\E(|P|+|Q|)=\Inf(F)$, the result follows.
+\end{proof}
+The register supplies uniform offsets while keeping its own spectral cost bounded. Fixing all of its bits removes the averaging in the first step of the proof.
+\section{An equivalent target on prime cycles}
+\begin{theorem}\label{t:transfer}
+The full FEI inequality with constant $C$ is equivalent to
+\[
+ \E_z H(F_z)\le C\,\E_z\Inf(F_z)
+\]
+for every prime cycle, every sign coloring, and step lists of the form $1,B,B^2,\ldots,B^{n-1}$ with $B$ an even positive integer at least two.
+\end{theorem}
+\begin{proof}
+The forward implication is pointwise. For the converse, fix any Boolean $f$ on $n$ bits. Take even $B\to\infty$, choose a prime $p>B^{n+1}$, and for integers $z\in[0,p-1]$ put $u_i(z)=\lfloor z/B^{i-1}\rfloor\bmod2$. Define $g(z)=f(u(z))$. Write $R=1+B+\cdots+B^{n-1}$. Discard the final $R$ residues, to avoid wrap, and any $z$ with a digit $B-1$ among its lowest $n$ base-$B$ digits. The latter set has relative size at most $n/B+B^n/p$ by splitting into complete periods of length $B^n$ and one remainder. The total discarded proportion tends to zero for fixed $n$. At every remaining $z$, adding any subsum of the steps creates no carry, hence $F_z(x)=f(u(z)\oplus x)$. Such functions have identical squared Walsh spectra. Both $H$ and $\Inf$ lie in $[0,n]$, so both averages converge to the respective quantities of $f$. Take the limit.
+\end{proof}
+
+By Lemmas~\ref{l:mix}--\ref{l:cost}, it would suffice to bound $\MI(J;S)-\MI(Z;S)$ by a universal multiple of $D$ for these prime-cycle walks. Conversely, full FEI would bound this difference since the conditional entropy is nonnegative. Dropping the subtraction gives a false intermediate claim even for one step. On an odd prime cycle color a single site negative and all other sites positive, and take step $1$. Then $D=2/p$. Every one-bit function $F_z$ has a deterministic spectral sample, so $\MI(Z;S)=h_2(2/p)$. Lemma~\ref{l:cost} gives $\MI(J;S)\ge h_2(2/p)-(2/\ln2)(2/p)$, an unbounded multiple of $D$ as $p\to\infty$. The difference itself is harmless in this example. Controlling that difference for general colorings is the open step.
+
+\section{Can a Boolean function realize independent rare frequencies?}
+There is a separate obstruction to reproducing the complex phase example exactly. Suppose one membership bit $\mathbf1_{i\in S}$ is independent of all the others under the squared Walsh law of a Boolean sign. Its marginal probability must be $0$, $1/2$ or $1$. To see this in the nondeterministic case, pair the coefficients at $T$ and $T\cup\{i\}$ for each $T$ missing $i$. Independence makes the ratio of their absolute values constant across nonzero pairs. Both entries are dyadic rationals. Thus the ratio is $b/a$ for coprime positive integers $a,b$, and the pairs of magnitudes are $(a c_T,b c_T)$ with $c_T$ dyadic by B\'ezout's identity. Parseval gives $(a^2+b^2)\sum_T c_T^2=1$. The sum is dyadic, so $a^2+b^2$ is a power of two. Coprime positive integers of opposite parity have odd sum of squares greater than one. If both are odd, their sum of squares is $2\pmod4$, forcing $a=b=1$.
+
+The exact statement has no uniform relative stability for one chosen coordinate. Take even $d$, $p=2^{-d}$, and $g(x)=(-1)^{\sum_{j=1}^{d/2}x_{2j-1}x_{2j}}$. Its Walsh coefficients are $\epsilon_T\sqrt p$ with $\epsilon_T\in\{-1,1\}$ by the two-bit transform and tensorization. Set $F(x,y)=g(x)(-1)^{y\mathbf1_{x=0}}$. Its two coefficients at each $T$ are $\epsilon_T\sqrt p-p$ and $p$, since toggling $y$ changes only the sign at $x=0$. Therefore the marginal membership probability of $y$ is $p$ and its conditional probability, given the entire rest $T$, is
+\[
+ \frac{p}{1-2\epsilon_T\sqrt p+2p}.
+\]
+The conditional-to-marginal ratio tends to one uniformly in $T$, even as $p\to0$. This produces a single rare, nearly independent frequency. To contradict FEI by this mechanism, such frequencies would have to outweigh the cost of the other coordinates. Here each pair-sum coordinate of $g$ has influence $1/2$, and flipping one coordinate can change whether the exceptional input occurs only at the two endpoints of one cube edge. In particular each original coordinate has influence at least $1/2-2p$ in $F$. The example leaves the global question open.
+\begin{thebibliography}{9}
+\bibitem{fk} E. Friedgut and G. Kalai, Every monotone graph property has a sharp threshold, \emph{Proc. Amer. Math. Soc.} 124 (1996), 2993--3002. \href{https://doi.org/10.1090/S0002-9939-96-03732-X}{doi:10.1090/S0002-9939-96-03732-X}.
+\bibitem{ot} R. O'Donnell and L.-Y. Tan, A composition theorem for the Fourier entropy--influence conjecture, ICALP (2013). \href{https://arxiv.org/abs/1304.1347}{arXiv:1304.1347}.
+\bibitem{gmp} M. J. Gonz\'alez, P. MacManus and M. C. Pereyra, Further evidence towards the Fourier entropy--influence conjecture (2026). \href{https://arxiv.org/abs/2606.00246}{arXiv:2606.00246}.
+\bibitem{shmalo} Y. Shmalo, Fourier entropy of threshold functions and their compositions (2026), Theorem A. \href{https://arxiv.org/abs/2610.16069}{arXiv:2610.16069}.
+\bibitem{potapov} V. N. Potapov, On the Fourier entropy--influence conjecture for Boolean plateaued functions (2026). \href{https://arxiv.org/abs/2609.21563}{arXiv:2609.21563}.
+\end{thebibliography}
+\end{document}

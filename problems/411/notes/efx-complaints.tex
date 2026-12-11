@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[letterpaper,margin=.95in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+{\small FAIR DIVISION \hfill RESEARCH NOTE \quad 7 DECEMBER 2026}
+
+{\LARGE\bfseries How many allocations witness an inconsistent EFX complaint?}
+
+\textbf{Question.} Divide $m\ge1$ indivisible goods among $n\ge2$ agents. Agent $i$ values a bundle by summing its nonnegative item values $w_i$. A complete allocation $A$ is EFX if $w_i(A_i)\ge w_i(A_j\setminus\{g\})$ for every $i\ne j$ and every $g\in A_j$, including goods of zero value. Does every instance admit such an allocation? This is Open Problem 2 in the \href{https://arxiv.org/abs/2208.08782}{Amanatidis et al. survey} and \href{https://www.proofatlas.ai/open-problems/\#problem-existence-of-efx-allocations-for-additive-indivisible-goods}{ProofAtlas \#411}. We bound the size of a certificate that a proposed list of complaints is inconsistent. The existence question remains open.
+
+\textbf{From allocations to inequalities.} Suppose someone wants to refute EFX existence. For every complete allocation $A$, they must choose a complaining agent $i$, a different owner $j$, and a good $g\in A_j$. Their claim is a strict linear comparison $w_i\cdot d_A>0$, where
+\[
+ d_A=\ind_{A_j\setminus\{g\}}-\ind_{A_i}\ \in\{-1,0,1\}^m .
+\]
+Call such a list, with one proposed complaint per allocation, a table. The valuations of different agents may be chosen independently, but each agent must use the same item weights throughout the table.
+
+\textbf{Proposition.} A table is impossible to realize by nonnegative additive valuations if and only if there are one agent and at most $m$ distinct allocations labelled by that agent with positive integer multiplicities $c_A$ such that
+\[
+                   \sum_A c_A d_A\ \le\ 0\qquad\text{in every coordinate.}
+\]
+The bound $m$ is attained for every $m\ge3$.
+
+\emph{Proof of the upper bound.} Such a weighted sum makes the strict inequalities impossible: their sum would have to be both positive and nonpositive. Conversely, if the table is impossible, some single agent cannot realize its list $D$ of comparisons. A feasible nonzero nonnegative weight vector can be normalized to the simplex $\Delta=\{w\ge0:\sum_h w_h=1\}$. The convex sets $\{w\in\Delta:w\cdot d>0\}$ for $d\in D$ therefore have empty intersection. Finite Helly in the affine space of dimension $m-1$ selects at most $m$ such sets with empty intersection. Denote the selected vectors by $D'$.
+
+The compact convex hull of $D'$ meets the closed nonpositive orthant. Otherwise strict separation from that cone gives a nonzero nonnegative normal vector $w$ with $w\cdot d>0$ for all $d\in D'$: the supremum over the cone is then zero. This contradicts the choice of $D'$. An intersection point gives a convex combination of the selected vectors that is coordinatewise nonpositive. The constraints on its coefficients are rational, so the nonempty compact feasible polytope has a rational point. Drop zero coefficients and clear denominators.\hfill$\square$
+
+\newpage
+{\large\bfseries A table in which all $m$ allocations are needed}
+
+Give $m$ goods cyclic labels $0,1,\ldots,m-1$ and use $m-1$ agents. In each allocation with an empty bundle, select an empty agent as complainant and any bundle of at least two goods as the target. Removing one good still leaves a nonempty target. This complaint vector has strictly positive coordinate sum.
+
+If every agent has a good, exactly one bundle $D$ has size two. A directed edge $a\to a+1$ of the cycle enters $D$ from outside, with arithmetic modulo $m$. Choose one such edge. The singleton holder of $a$ complains about $D$ after deleting its member other than $a+1$. The complaint vector is $e_{a+1}-e_a$, of coordinate sum zero.
+
+Consider any nonzero nonnegative combination of complaints of one agent that is coordinatewise nonpositive. Its total coordinate sum rules out all complaints made by empty agents. All surviving terms have sum zero, so their combined vector must be zero in every coordinate. If $t_a$ is the total coefficient on edge $a\to a+1$, the coefficient at coordinate $a$ is $t_{a-1}-t_a$. Thus all $t_a$ are equal and positive. Every one of the $m$ edge types is required, and one allocation contributes only one type.
+
+For each fixed agent and each $a$, give that agent the singleton $a$, give another agent $D=\{a+1,a+2\}$, and distribute the remaining goods as singletons. This $D$ has a unique incoming edge from outside, so its complaint is forced by the table rule. Taking one allocation for each $a$ makes the vectors telescope to zero. This proves sharpness, irrespective of how ties were settled in the table.\hfill$\square$
+
+The bad comparisons encode a circle of strict preferences. They do not come from actual additive values. Indeed, with $m=n+1$ goods, let the first $n-1$ agents each take a favourite remaining good and give the last two goods to the last agent. A singleton holder had both those goods available at their choice. Removing any good from a singleton leaves the empty bundle. This allocation is EFX.
+
+\textbf{A finite counterexample test.} If any counterexample on $m$ goods exists, there is one with all individual item values integers between $1$ and $\lfloor m^{m/2}\rfloor$. To see this, use its complaint table. For each agent, the finite strict comparisons survive a sufficiently small positive perturbation of all coordinates. Rescale to enforce $w\cdot d_A\ge1$ and $w_h\ge1$. Minimize $\sum_h w_h$ on this polyhedron. A minimizing vertex exists since nonempty sublevel sets there are bounded. At that vertex choose $m$ independent tight rows. Their entries lie in $\{-1,0,1\}$ and the right-hand side is all ones. Cramer's rule, followed by multiplication by the absolute determinant of the tight matrix, gives positive integer coordinates. Hadamard's inequality bounds every numerator determinant by $m^{m/2}$. The common positive rescaling preserves every complaint. This finite test for each $m$ leaves $m$ unbounded.
+
+\textbf{What would settle \#411.} A full existence proof in this formulation must force at least one such weighted cancellation in \emph{every} complaint table. A single complete table avoiding all of them would give additive valuations witnessing failure. Helly bounds the size of an existing cancellation. The cyclic example proves that checking only pairs, or any fixed number independent of $m$, cannot force one by this criterion.
+
+{\small\textbf{Sources.} \href{https://doi.org/10.1145/2940716.2940726}{Caragiannis et al., \emph{The Unreasonable Fairness of Maximum Nash Welfare} (2016)}. \href{https://arxiv.org/abs/2208.08782}{Amanatidis et al., \emph{Fair Division of Indivisible Goods} (2023)}. \href{https://arxiv.org/abs/2611.41829}{Vishwa Prakash HV, complete approximate EFX for additive utilities (2026 preprint)}. The table arguments above are elementary applications of strict separation and finite Helly; no priority claim is made for this reformulation.}
+\end{document}
