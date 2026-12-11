@@ -2,7 +2,7 @@
 
 Wentao Li’s working record of attempts on the [ProofAtlas Top 500](https://www.proofatlas.ai/open-problems/). The numbers below follow the December 5, 2026 edition. Each entry gives the question, the progress made and links to the available arguments or checks.
 
-**44 entries** · 38 partial results · 1 exploratory computation · 4 prior results · 1 full counterexample. The status describes what the linked record establishes. Partial results can include restricted theorems and obstructions to a proposed proof.
+**44 entries** · 38 partial results · [1 candidate proof](problems/421/) · 4 prior results · 1 full counterexample. The status describes what the linked record establishes. Partial results can include restricted theorems and obstructions to a proposed proof.
 
 The full counterexample is [#495, the Ballier–Stein domino conjecture](problems/495/). Its [paper and Lean development](https://github.com/VictorLiwentao/ballier-stein-domino) have their own repository. See also [Wentao Li’s mathematics catalogue](https://github.com/VictorLiwentao/math).
 
@@ -13,7 +13,7 @@ The full counterexample is [#495, the Ballier–Stein domino conjecture](problem
 | Problem | Status | Progress |
 |---|---|---|
 | [282 · The Word Problem for One-Relation Monoids](problems/282/) | Partial progress | A run comparison decides equality for a restricted family in the monadic case. |
-| [421 · Nonrecursive Combinatorial Interpretation of Kazhdan-Lusztig Polynomials](problems/421/) | Experiment | In a four-letter permutation example, two subexpression masks share endpoint and degree while the computed coefficient is one. Counting all such masks overcounts. |
+| [421 · Nonrecursive Combinatorial Interpretation of Kazhdan–Lusztig Polynomials](problems/421/) | Candidate proof | A [nonrecursive matching rule](problems/421/notes/masks.pdf) selects subexpressions for arbitrary Coxeter systems. The selection test uses cancellation. |
 
 ### Analysis & PDE
 

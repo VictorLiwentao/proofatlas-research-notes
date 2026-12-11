@@ -1,21 +1,37 @@
-# 421 · Nonrecursive Combinatorial Interpretation of Kazhdan-Lusztig Polynomials
+# 421 · Nonrecursive combinatorial interpretation of Kazhdan–Lusztig polynomials
 
-**Experiment** · Algebra, representation & category theory
+**Candidate proof** · Algebra, representation & category theory · December 11, 2026
 
-## Question
+[Read the paper (PDF)](notes/masks.pdf) · [Proof audit and test results](notes/verification.md) · [LaTeX source](notes/masks.tex) · [Brenti’s Problem 1.10](https://www.samuelfhopkins.com/OPAC/files/proceedings/brenti.pdf#page=5)
 
-For every Coxeter system and u less than or equal to v, construct an explicit finite combinatorial set M(u,v) and statistic s with P_{u,v}(q)=sum over a in M(u,v) of q raised to s(a), without a recursive definition of M.
+## Which subexpressions should count?
 
-## Progress
+For the reduced word `12321` of the permutation `4231`, the masks `01010` and `10001` both reach the identity with one down step. Counting both would give a coefficient of two where the correct coefficient is one. The proposed rule selects `10001`. Together with `00000`, it gives $P_{e,4231}(q)=1+q$.
 
-In a four-letter permutation example, two subexpression masks share endpoint and degree while the computed coefficient is one. Counting all such masks overcounts.
+[**Selecting subexpressions for Kazhdan–Lusztig polynomials by colored matchings**](notes/masks.pdf), by Wentao Li and ChatGPT (OpenAI), proposes a rule for every Coxeter system. For a fixed reduced word $\mathbf{s}$ for $v$, the rule selects a finite set of masks $\mathcal{M}_{\mathbf{s}}(u)$ without computing any smaller Kazhdan–Lusztig polynomials. The proposed identity is
 
-Run `python masks.py` with Python 3. For the reduced word (1, 2, 3, 2, 1) of the permutation (4, 2, 3, 1), both masks (0, 1, 0, 1, 0) and (1, 0, 0, 0, 1) reach the identity at the script’s degree 3. Its recursive reference calculation returns coefficient 1 at that degree. Selecting the right masks uniformly over Coxeter systems is the unresolved step.
+$$
+P_{u,v}(q)=\sum_{a\in\mathcal{M}_{\mathbf{s}}(u)} q^{d(a)}.
+$$
 
-## Research files
+Here $d(a)$ counts positions where taking the next letter would shorten the partial product, even when the mask skips that letter.
 
-- [masks.py](masks.py)
+## What the argument establishes
 
-[Source for the question](https://www.samuelfhopkins.com/OPAC/files/proceedings/brenti.pdf)
+Section 2 defines the rule using two finite graphs. The key step in Section 5 shows how a single projection can realize the selected masks as bases at every endpoint. Section 7 gives an equivalent test using partitions of finite multisets.
+
+**Scope of the claim.** Each selected mask contributes positively. Deciding which masks qualify involves cancellation among matchings and encodes a linear independence test. Whether this meets the intended meaning of a combinatorial interpretation is the main question for review. The draft makes no claim of a local, cancellation-free membership test. There is no Lean formalization of this argument.
+
+## Reproduce the example
+
+From this directory, run the following with Python 3.
+
+```sh
+python notes/certificate.py
+```
+
+The [standalone checker](notes/certificate.py) reads [two tables](notes/certificate.tsv), certifies the first graph’s rank and enumerates the relevant matchings of the second graph. It uses only the Python standard library. [Expected output](notes/certificate.log)
+
+The [broader comparison](notes/check.py) uses SymPy and a separate Hecke recurrence. It covers all 66 reduced words in $S_4$ and selected examples in finite and infinite groups. The [verification notes](notes/verification.md) give commands, logs, sources and the limits of these tests. The [original experiment](masks.py) remains available for comparison.
 
 [Return to the problem index](../../README.md)
