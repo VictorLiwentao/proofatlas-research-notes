@@ -13,7 +13,7 @@ The full counterexample is [#495, the Ballier–Stein domino conjecture](problem
 | Problem | Status | Progress |
 |---|---|---|
 | [282 · The Word Problem for One-Relation Monoids](problems/282/) | Partial progress | A run comparison decides equality for a restricted family in the monadic case. |
-| [421 · Nonrecursive Combinatorial Interpretation of Kazhdan–Lusztig Polynomials](problems/421/) | Candidate proof | A [nonrecursive matching rule](problems/421/notes/masks.pdf) selects subexpressions for arbitrary Coxeter systems. The selection test uses cancellation. |
+| [421 · A combinatorial interpretation of Kazhdan–Lusztig polynomials](problems/421/) | Candidate proof | [Research folder](https://github.com/VictorLiwentao/math/tree/main/docs/research-notes/kazhdan-lusztig-polynomials) · [Paper](https://github.com/VictorLiwentao/math/blob/main/docs/research-notes/kazhdan-lusztig-polynomials/masks.pdf) · A nonrecursive rule selects subexpressions by comparing colored matchings. |
 
 ### Analysis & PDE
 
