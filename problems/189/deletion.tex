@@ -1,0 +1,454 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.18in,textheight=8.83in,headheight=14pt,headsep=.24in,centering]{geometry}
+\definecolor{ink}{HTML}{174961}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={The binary deletion channel: a capacity formula and uniqueness of the optimal stationary input},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\wt}{\mathsf w}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\KL}[2]{D\left(#1\,\middle\|\,#2\right)}
+\newcommand{\capd}{C_{\rm del}(d)}
+\newcommand{\sub}[2]{e(#1,#2)}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\past}{\mathcal F}
+\newcommand{\gap}{\mathsf b}
+\setlength{\emergencystretch}{1.6em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title[The binary deletion channel]{The binary deletion channel\\[3pt]A capacity formula and uniqueness of the optimal stationary input}
+\author{Wentao Li}
+\author[ChatGPT (OpenAI)]{ChatGPT (OpenAI)}
+\date{Research draft, December 12, 2026}
+\begin{document}
+\begin{abstract}
+We give an expression for the average-error capacity of the binary deletion channel at every deletion probability. A recursion on the binary tree extends each word by one bit and applies a single information-based reweighting at each depth. Its normalizing constants give an absolutely convergent series with a uniform error bound. The word frequencies of the resulting laws converge to one stationary process. We show that it is the unique stationary input attaining capacity and that the same frequencies occur in every sequence of capacity-achieving codes. Near capacity, successful decoding jointly with a fixed empirical deviation has exponentially small probability. The central argument locates two randomly placed changes of source in the received string by ergodic averages. If two different optimal sources existed, the information in these changes would exceed the finite-length capacity overhead. A second series separates the losses from dependence between adjacent traces and from hiding their boundary.
+\end{abstract}
+\maketitle
+
+\section{The answer and the input process}
+Each transmitted bit is independently deleted with probability $d$, where $0<d<1$. Put $q=1-d$. The receiver sees the surviving bits in order, including their count, with no information about where they occurred. Write $C=\capd$ for the supremum of rates achievable with equiprobable messages and vanishing average decoding error. All logarithms and entropies are in bits, except where $\ln$ is written.
+
+\subsection{One recursion on binary words}
+Let $\sub{x}{y}$ be the number of increasing embeddings of a word $y$ in a word $x$. Set $\sub{x}{\varnothing}=1$. The transition probability on length $j$ inputs is
+\begin{equation}\label{channel}
+ W_j(y\mid x)=\sub{x}{y}q^{|y|}d^{j-|y|}\qquad (|x|=j,\ |y|\le j).
+\end{equation}
+Start at $\wt(\varnothing)=1$. For each $j\ge1$ and every word $x$ of length $j$, write $x^-$ for its length $j-1$ prefix. Compute
+\begin{align}
+ B_j(y)&=\sum_{|u|=j}\wt(u^-)\sub{u}{y},\nonumber\\
+ \wt(x)&=\wt(x^-)\prod_{y:\,\sub{x}{y}>0}
+       \left(\frac{\sub{x}{y}}{B_j(y)}\right)^{W_j(y\mid x)},\label{tree}\\
+ Z_j&=\sum_{|x|=j}\wt(x),\qquad P_j(x)=\wt(x)/Z_j.\nonumber
+\end{align}
+There is one update at each depth. Every factor is positive. Only the immediately preceding level is used, with no choice of initial source, stopping tolerance or optimization at a level.
+
+Put $T_N=N(N+1)/2$, $\gap_j=H(\Bin(j,q))$, and
+\[
+ S_N=\sum_{j=1}^N\log Z_j,\qquad R_N=S_N/T_N.
+\]
+\begin{theorem}[Capacity]\label{capacity}
+For every $0<d<1$,
+\begin{equation}\label{formula}
+ \boxed{\displaystyle
+ \capd=q+\sum_{k=0}^\infty\left(R_{2^{k+1}}-R_{2^k}\right).}
+\end{equation}
+The convergence is absolute and uniform in $d$. At every $N\ge1$ one has
+\begin{equation}\label{sandwich}
+ \frac{S_N-\sum_{j=1}^N\gap_j}{T_N}\ \le\ C\ \le\
+ \frac{S_N+N}{T_N+N},\qquad
+ |R_N-C|\le\frac{2\log(N+1)}{N+1}.
+\end{equation}
+The lower bound uses the laws in \eqref{tree}. The upper bound applies to unrestricted codes. In addition, $I(P_N,W_N)/N\to C$ for the individual level laws.
+\end{theorem}
+
+\begin{theorem}[Identification of the input]\label{unique}
+For each nonempty finite word $w$, let $F_w(x)$ count its overlapping occurrences in $x$, divided by $|x|$, with only complete occurrences counted. The numbers
+\begin{equation}\label{source}
+ \mu_d[w]=\lim_{j\to\infty}\sum_{|x|=j} P_j(x)F_w(x)
+\end{equation}
+are the consecutive-word probabilities of the unique stationary binary law of information rate $C$. It is ergodic and invariant under complement and reversal. Its word probabilities are continuous in $d$ and computable to arbitrary precision given $d$ to arbitrary precision.
+
+For \emph{any} input laws $L_j$ with $I(L_j,W_j)/j\to C$, the random frequencies $F_w(X)$ for $X\sim L_j$ converge in probability to $\mu_d[w]$. In particular this holds for a uniformly chosen codeword of any sequence of reliable codes with rates tending to $C$.
+\end{theorem}
+
+Here $I(P,W)$ denotes mutual information for input law $P$ and channel $W$. The information rate of a stationary source $\mu$ means $\lim_j I(\mu_{[1,j]},W_j)/j$. Theorem~\ref{unique} will follow from a two-boundary argument in Section~\ref{switch}. Theorem~\ref{strong} gives an exponential estimate for deviations on successful decoding, including for the trace itself.
+
+\subsection{Two local observations}
+Let $X$ have law \eqref{source}, let $\past=(X_1,X_2,\ldots)$, let $B$ indicate survival of position one and let $Z'_1,Z'_2,\ldots$ be the infinite string of survivors from $\past$. The prime distinguishes output symbols from the normalizers in \eqref{tree}. We write $Z'_{i:j}$ for a block, possibly empty.
+\begin{theorem}[Local formula]\label{local}
+For every $0<d<1$,
+\begin{equation}\label{localvalue}
+ \boxed{\displaystyle C=qH(Z'_1\mid Z'_{2:\infty})
+                 -I(B\,;\,Z'_{1:\infty}\mid\past).}
+\end{equation}
+Replacing both occurrences of $\infty$ by $m\ge1$ gives a decreasing upper bound $U_m$ satisfying
+\[
+ 0\le U_m-C\le \frac{\log(m+1)}{m}\sum_{j=1}^m\frac1j.
+\]
+\end{theorem}
+The first term measures the unpredictability of one surviving bit given the subsequent survivors. The second measures how much the trace reveals about the first survival decision when the raw sequence is known.
+
+Section~\ref{scale} gives a different formula using pairs of adjacent blocks, with nonnegative losses and an explicit finite approximation for their sum.
+
+\subsection{Relation to existing formulas}
+Dobrushin's coding theorem \cite{Dob} expresses $C$ as the limit of normalized finite-channel capacities. See \cite[Theorem 3 and Section 4]{CR} and \cite[Theorem 2.1 and Lemma 2.2]{KM}. The bound obtained by revealing individual block output lengths is classical \cite[Sections VI and VIII]{FD}. These results already give computability. A fixed-depth Blahut--Arimoto iteration \cite{Arimoto,Blahut} is a standard method for computing the corresponding finite maxima. Recent work includes parallel computation \cite{PR}, uniqueness of the maximizer at a \emph{fixed, framed} block length \cite[Proposition 1]{KF} (see also \cite[Theorem III.1 and Lemma IV.2]{Per}), and uniform numerical bounds for the unframed channel \cite{Pap}. Our conditional entropy calculation builds on the survivor variables of \cite[Section 4]{Pap}.
+
+The coefficients in \eqref{formula} are specified by finite expressions in $d$ with no unknown block optima. We use a single Blahut--Arimoto step on each successively larger alphabet and prove a bound on the sum of the resulting logarithms. Of particular importance is the joint determination of the value and the stationary law, including convergence for inputs generated by other methods. The formula does not simplify capacity to elementary functions. The tables grow exponentially with depth, so we claim no improvement of the best numerical enclosures.
+
+\section{Finite blocks and the growth recursion}
+\subsection{Operational bounds}
+Write $M_j=\max_P I(P,W_j)$. For completeness we give the elementary coding argument behind the bounds we need.
+\begin{lemma}\label{finite}
+For each $j$ and every input law $P$,
+\begin{equation}\label{finitebound}
+ I(P,W_j)-\gap_j\le jC\le M_j\le jC+\gap_j.
+\end{equation}
+In particular $C=\lim_j M_j/j$.
+\end{lemma}
+\begin{proof}
+Giving a decoder the separate outputs on two blocks can only increase information. Conditional independence given the input and entropy subadditivity bound the information with separate outputs by the sum of the two marginal mutual informations. It follows that $M_{a+b}\le M_a+M_b$. Fano's inequality gives $C\le\lim_j M_j/j=\inf_j M_j/j$.
+
+For the other direction use $k$ independent length-$j$ blocks distributed as $P$ for each random codeword, independently over messages. Write $Q=PW_j$. Try every split of the received string with length vector in a typical set for $k$ independent $\Bin(j,q)$ variables, of cardinality at most $2^{k(\gap_j+\epsilon)}$. Accept a message if some such split $(y_1,\ldots,y_k)$ gives
+\[
+ \sum_{i=1}^k\log\frac{W_j(y_i\mid x_i)}{Q(y_i)}
+      \ge k(I(P,W_j)-\epsilon).
+\]
+Reject splits with a zero denominator. For the transmitted word the true split passes with probability tending to one by the law of large numbers. For a wrong word and any fixed split with positive denominators, the likelihood ratio product has conditional expectation one given the received string. Markov's inequality and the union bound give vanishing average error at every rate below $(I(P,W_j)-\gap_j-2\epsilon)/j$. Resolve ambiguous decisions as errors. For lengths not divisible by $j$, append a fixed shorter block and try the at most $j$ possible surviving suffix lengths as well. This constant factor does not affect the exponent. Selection of deterministic codes and then $\epsilon\downarrow0$ prove the bound. Maximizing over $P$ gives the last inequality.
+\end{proof}
+
+\subsection{A stationary maximum}
+For a stationary law $\mu$ write $J_j(\mu)=I(\mu_{[1,j]},W_j)$. The same splitting argument gives subadditivity. Hence
+\[
+ \cI(\mu)=\lim_j J_j(\mu)/j=\inf_j J_j(\mu)/j\le C .
+\]
+In the topology of cylinder probabilities, stationary laws form a compact set and $\cI$ is upper semicontinuous. It is affine on finite mixtures: conditioning on the mixture index changes each $J_j$ by at most the index entropy.
+
+For any $P$ on $j$-bit words let $\bar P$ denote the stationary concatenation of independent $P$-blocks with uniform random phase. Then
+\begin{equation}\label{phase}
+ \cI(\bar P)\ge\big(I(P,W_j)-\gap_j\big)/j .
+\end{equation}
+Indeed, on a long segment reveal the phase and the separate output lengths. The complete blocks contribute their separate mutual informations. The phase costs at most $\log j$ bits, and the boundary fragments cost at most $2\log(j+1)$ bits in additional length information. Each complete block costs $\gap_j$ bits. Divide by the segment length and pass to the limit. Applying \eqref{phase} to finite maximizers and using compactness proves existence of a stationary maximizer. It satisfies
+\begin{equation}\label{every}
+ J_j(\mu)\ge jC\qquad\text{for every }j .
+\end{equation}
+
+\subsection{Changing the alphabet at each step}
+Use $P_0$ concentrated on the empty word. For each $j\ge1$ let $Q_j$ be the product of $P_{j-1}$ and a fair last bit. Denote the output law for $Q_j$ by $V_j$ and put
+\[
+ D_j(x)=\KL{W_j(\cdot\mid x)}{V_j},\qquad z_j=\log Z_j .
+\]
+Since $V_j(y)=q^{|y|}d^{j-|y|} B_j(y)/(2 Z_{j-1})$, with $Z_0=1$, \eqref{tree} gives
+\begin{equation}\label{step}
+  \wt(x)=Q_j(x)2^{D_j(x)},\qquad
+  P_j(x)=Q_j(x)2^{D_j(x)-z_j}.
+\end{equation}
+For any comparison law $L$ on the same level,
+\begin{equation}\label{regret}
+ z_j= I(L,W_j)+\KL{LW_j}{V_j}
+                 +\KL{L}{P_j}-\KL{L}{Q_j}.
+\end{equation}
+This follows by averaging the logarithm in \eqref{step} and decomposing $\E_L D_j(X)$. Taking $L=P_j$ and using data processing, then taking $L=Q_j$, gives
+\begin{equation}\label{level}
+ I(Q_j,W_j)\le z_j\le I(P_j,W_j)\le jC+\gap_j.
+\end{equation}
+
+For the converse use $L=\mu_{[1,j]}$ from a stationary maximizer. Write $\delta_j=\KL{\mu_{[1,j]}}{P_j}$, $\delta_0=0$. The relative entropy chain rule gives
+\[
+ \KL{\mu_{[1,j]}}{Q_j}
+ =\delta_{j-1}+1-H_\mu(X_j\mid X_{1:j-1}).
+\]
+In \eqref{regret} the successive divergences now cancel in the sum. By \eqref{every},
+\[
+ S_N\ge T_N C+\delta_N-N+H_\mu(X_{1:N})
+      \ge T_N C-N+NC .
+\]
+Together with \eqref{level} this proves \eqref{sandwich}. The lower bound can also be achieved up to arbitrarily small rate loss by concatenating independent $P_1,\ldots,P_N$ blocks in that order, repeating and using the typical-split decoder of Lemma~\ref{finite} on the repeated groups. Each group has length $T_N$ and its vector of split lengths has entropy $\sum_{j=1}^N\gap_j$.
+
+Since $Z_1=2^q$, the partial sums in \eqref{formula} are $R_{2^k}$. The uniform error in \eqref{sandwich} is summable on dyadic indices, giving absolute uniform convergence. To control the individual levels, reveal the last bit's survival decision when the input law is $Q_{j+1}$. With that decision the previous output can be split off and the last bit contributes $q$ bits. The disclosure costs at most $h_2(q)$, where $h_2$ is binary entropy. Therefore
+\[
+ z_{j+1}\ge I(P_j,W_j)+q-h_2(q)\ge z_j+q-h_2(q).
+\]
+We have $C\le q$ by revealing all deletions. Thus $e_j=jC-z_j$ increases by at most one at a step, with $e_0=0$, and $e_j\ge-\gap_j$. From the lower bound on $S_N$ it follows that
+\[
+ \tfrac12(e_N^+)^2\le \sum_{j=1}^N e_j^+\le N+\sum_{j=1}^N\gap_j .
+\]
+The first inequality sums the backwards ramp $e_{N-i}\ge e_N-i$. By \eqref{level} this proves $I(P_N,W_N)/N\to C$, completing Theorem~\ref{capacity}.
+
+\section{Why two maximizing sources cannot coexist}\label{switch}
+
+\subsection{The survivor law remembers its input}
+Let $\nu_q(\mu)$ be the one-sided law of successive survivors from the positive half of a stationary process $\mu$. Conditional on each survival, the gap to the next one is geometric on the positive integers with parameter $q$. Since deletion times are independent of the stationary input, $\nu_q(\mu)$ is stationary.
+
+\begin{lemma}\label{inject}
+For fixed $q>0$ the map $\mu\mapsto\nu_q(\mu)$ is injective on stationary laws. If $\mu$ is ergodic, empirical word frequencies from either end of an independently thinned sample converge to the corresponding survivor frequencies in the direction of reading.
+\end{lemma}
+\begin{proof}
+Further independent thinning with survival probability $r/q$ recovers $\nu_r(\mu)$ for $0<r<q$. For a fixed word $w$ of length $k\ge2$ its probability under this law is
+\begin{equation}\label{recover}
+ r^{k-1}\sum_{s_1,\ldots,s_{k-1}\ge1}
+ (1-r)^{\sum_i(s_i-1)}
+ \pr_\mu\{X_0=w_1,\ X_{s_1}=w_2,\ldots,X_{s_1+\cdots+s_{k-1}}=w_k\}.
+\end{equation}
+This is analytic for $|1-r|<1$ by absolute locally uniform convergence. Equality on $(0,q)$ gives equality at $r=1$, which recovers the original word probability. For $k=1$ the probability is unchanged by thinning. Consecutive-word probabilities determine a stationary law.
+
+For the second assertion use the product of the ergodic shift and an independent Bernoulli mask shift, which is ergodic since the latter is mixing. At a raw site record the indicator that it survives and begins the chosen word in the survivor sequence. Its expectation is $q$ times the survivor word probability. Divide the ergodic average by the frequency of retained sites, which tends to $q$. The same argument applies backwards with the reversed word. This gives the almost sure statement for semi-infinite samples and its restriction to every growing prefix of the corresponding sample. See also \cite[Proposition 5.6]{KM}.
+\end{proof}
+
+\begin{lemma}[Locating one junction]\label{junction}
+Let $A$ and $D$ be distinct stationary ergodic binary laws. Take independent segments from $A,D,A$ of lengths $N_1,N_2,N_3$, with $N_1,N_3\in[n,2n]$ and $N_2=8n-N_1-N_3$. Write $Y$ for their concatenated trace and $L_i$ for the three separate survivor counts. For arbitrary random choices of the lengths made before sampling the segments,
+\begin{equation}\label{locate}
+ H(L_1,L_2,L_3\mid Y)=o(\log n).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{inject} there is a word $w$ of some fixed length $k$ with distinct survivor probabilities. Take a score $\phi$ on $k$-bit words equal to the indicator of $w$ minus the midpoint of the two probabilities, changing the sign if necessary so its mean is $\delta>0$ under the first law and $-\delta$ under the second. On the observed string put
+\[
+ S(t)=\sum_{k\le i\le t}\phi(Y_{i-k+1:i}).
+\]
+Use the smallest maximizing $t$ over $0\le t\le\min\{|Y|,\lfloor3qn\rfloor\}$ to estimate $L_1$. With probability tending to one, uniformly over the lengths, this window contains the first junction and ends before the second. Indeed $\E[L_1\mid N]\le2qn$ and $\E[L_1+L_2\mid N]\ge6qn$, and the variances are $O(n)$.
+
+For $t<L_1$, the difference $S(L_1)-S(t)$ is the score of a suffix of the first trace up to at most $k-1$ boundary terms. For $t>L_1$ in the window the difference $S(t)-S(L_1)$ is the score of a prefix of the middle trace up to at most $k-1$ boundary terms. Conditional on the raw lengths, extend the first segment backwards from its right endpoint and the middle segment forwards from its left endpoint, using their stationary laws and independent masks. All the suffixes and prefixes just used are initial strings of those two infinite readings, reversing the first one. We have not conditioned on the survivor counts.
+
+By the almost sure averages in Lemma~\ref{inject}, for every $\epsilon>0$ there is a deterministic $K$ such that with probability at least $1-\epsilon$ all readings of lengths $h\ge K$ on the two sides have the required signs and score magnitudes at least $\delta h/2$. This follows by taking the increasing union of the events of eventual control. The choice of $K$ is uniform over the original lengths by stationarity. Increasing $K$ to absorb the boundary terms proves that the estimation error is bounded in probability. Apply the same construction at the other end, with the reversed laws, to estimate $L_3$.
+
+For one count, an estimate with error exceeding $K$ with probability at most $\epsilon$ gives
+\[
+ H(L_i\mid Y)\le 1+\log(2K+1)+\epsilon\log(8n+1).
+\]
+Take the upper limit after division by $\log n$ and then let $\epsilon$ decrease to zero. Since $L_2=|Y|-L_1-L_3$, \eqref{locate} follows.
+\end{proof}
+
+\begin{theorem}\label{uniqproof}
+There is exactly one stationary maximizing law.
+\end{theorem}
+\begin{proof}
+The set of maximizers is a nonempty compact face of the stationary laws, by Section 2. If it contains more than one point it contains two distinct ergodic maximizers. Indeed a cylinder separates two laws. Maximize and minimize its probability on that face, and in each resulting compact face successively maximize the probabilities of a countable list of all cylinders. The nested intersections are distinct singleton faces, hence extreme stationary laws. Extreme stationary laws are ergodic.
+
+Let $A,D$ be these two laws and form the experiment of Lemma~\ref{junction} with $N_1,N_3$ independent uniform integers in $[n,2n]$. Write $N,L$ for the triples of lengths and counts, $X_i^*$ for each segment, $Y_i$ for its trace, and $X$ for the full input. The decoder sees only $Y$. With $L$ supplied, the trace splits into the three traces. By conditioning on the lengths and using independence within each conditional experiment,
+\begin{align*}
+ H(Y)&\ge H(L)+\sum_i H(Y_i\mid N_i,L_i)-H(L\mid Y),\\
+ H(Y\mid X)&=H(Y\mid X,N)\\
+ &\le H(L\mid N)+\sum_i H(Y_i\mid X_i^*,N_i,L_i).
+\end{align*}
+The equality in the second line uses the fact that the physical channel given $X$ ignores the random junctions. Subtracting, and using independence of $L_i$ and $X_i^*$ given $N_i$, gives
+\begin{equation}\label{gain}
+ I(X;Y)\ge\sum_i I(X_i^*;Y_i\mid N_i)+I(N;L)-H(L\mid Y)
+ \ge 8nC+I(N;L)-H(L\mid Y).
+\end{equation}
+The last step applies \eqref{every} at \emph{every} realized length. The two extra terms distinguish uncertainty about the transmitted lengths from uncertainty about the positions of the junctions in the trace.
+
+For $i=1,3$, $L_i/q$ estimates $N_i$ with mean square error $O_q(n)$. Thus $H(N_i\mid L_i)\le\tfrac12\log n+O_q(1)$. To see this, subtract the rounded estimator and use
+\[
+ H(V)\le\tfrac12\log\big(2\pi e(\operatorname{Var}(V)+1/12)\big)
+\]
+for an integer random variable $V$, obtained by adding independent uniform noise on $[-1/2,1/2]$ and using Gaussian entropy maximization. The two outer experiments are independent, so
+\[
+ I(N;L)\ge I(N_1;L_1)+I(N_3;L_3)\ge\log n-O_q(1).
+\]
+Combining with \eqref{locate} and \eqref{gain} gives $I(X;Y)\ge8nC+(1-o(1))\log n$. Yet Lemma~\ref{finite} and the same integer entropy bound give
+\[
+ I(X;Y)\le 8nC+\gap_{8n}\le8nC+\tfrac12\log n+O_q(1).
+\]
+This contradiction proves uniqueness. Two independent junctions are important: the estimate from just one would have the same leading coefficient as the overhead.
+\end{proof}
+
+\section{Recovering the law from finite words}\label{recoverlaw}
+\begin{proof}[Proof of Theorem~\ref{unique}]
+The unique maximizer is ergodic by the face argument. Complementing or reversing every finite segment preserves the mutual information, since these operations commute with deletion in distribution. Thus the stationary law has both symmetries.
+
+For any $L_j$ as in the theorem, \eqref{phase} gives $\cI(\bar L_j)\to C$. Compactness, upper semicontinuity and uniqueness imply $\bar L_j\to\mu_d$ in cylinder probabilities. At most $|w|-1$ start positions per block cross a junction, so
+\[
+ \left|\bar L_j[w]-\E_{L_j}F_w\right|\le (|w|-1)/j.
+\]
+This proves convergence of the means and gives \eqref{source} by Theorem~\ref{capacity}. If the frequencies failed to converge in probability, along a subsequence a one-sided deviation of some fixed positive size would have probability bounded below. Condition the input law on that event. The mutual information of the original law is at most one bit plus the average information of the two conditional laws. Both conditional values are bounded by $jC+\gap_j$. It follows that the law conditioned on the deviation still has information divided by $j$ tending to $C$, contradicting convergence of its mean frequency. For reliable codes with rates tending to $C$, Fano's inequality gives the required information convergence.
+
+For continuity, \eqref{sandwich} gives $C$ as a uniform limit of continuous functions. If $d_l\to d$ in $(0,1)$, any limit point of $\mu_{d_l}$ satisfies \eqref{every} at $d$ by finite-dimensional continuity. Uniqueness makes it $\mu_d$.
+
+Here is an effective version for a prescribed word. At level $k\ge |w|$ consider the compact simplex of $k$-word laws with equal prefix and suffix marginals of length $k-1$, and impose $I(L_{[1,j]},W_j)\ge jC$ for $1\le j\le k$. The projections to the $w$ probability are nonempty nested compact sets of diameter tending to zero. Otherwise diagonal subsequences would give two consistent stationary laws satisfying \eqref{every} and disagreeing on $w$. Conversely the maximizing law survives every test.
+
+Cover the simplex by rational boxes and discard boxes on which a constraint provably fails, using outward bounds on linear equalities, entropies and $C$ from \eqref{sandwich}. For each fixed $k$, refining the mesh and the numerical precision confines the remaining boxes to every neighborhood of the feasible set: a contrary sequence has a convergent subsequence violating this by continuity. Entropy at zero is handled by the continuous extension of $-x\log x$, with bounds on a small interval about zero from monotonicity. Dovetail the refinements over $k$ until the range of the surviving word probabilities at one level has the desired width. This terminates by the diameter argument and requires only arbitrarily accurate values of $d$.
+\end{proof}
+
+\subsection{A converse for correctly decoded messages}
+For memoryless channels the empirical distribution of good codes has a long history \cite{SV,PV}. Here both the input and the trace have prescribed statistics, even when attention is restricted to successful decodings. Set $F_w(\varnothing)=0$.
+
+\begin{theorem}\label{strong}
+Fix $0<d<1$, a nonempty word $w$ and $\epsilon>0$. There are $\eta,c>0$ such that the following holds for all sufficiently large $n$. For any length-$n$ code of rate at least $C-\eta$ with uniform message $M$, input $X$, trace $Y$ and decoded message $\widehat M$,
+\begin{equation}\label{strongbound}
+ \pr\!\left\{\widehat M=M,\ \max\left\{
+ |F_w(X)-\mu_d[w]|,\,
+ |F_w(Y)-\nu_q(\mu_d)[w]|
+ \right\}>\epsilon\right\}\le 2^{-cn}.
+\end{equation}
+In particular, a family of codes all of whose input words deviate by more than $\epsilon$ has exponentially small success probability at these rates.
+\end{theorem}
+
+\begin{proof}
+First consider only the input. There are $\gamma>0$ and $b_0$ such that for all $b\ge b_0$, any law $P$ on $b$ bits with $|\E_P F_w-\mu_d[w]|\ge\epsilon/2$ satisfies $I(P,W_b)\le b(C-3\gamma)$. Otherwise a sequence of such laws at lengths tending to infinity would approach capacity, by Lemma~\ref{finite}, contradicting Theorem~\ref{unique}.
+
+Fix one such $b$ with $(|w|-1)/b<\epsilon/4$. Divide the input into $a=\lfloor n/b\rfloor$ full blocks and a suffix of length $s<b$. Group messages by the empirical distribution $P$ of the full blocks and the value $u$ of the suffix. We may fix any private encoder randomness first, since the resulting bound is uniform over deterministic encoders. There are at most $2^b(a+1)^{2^b}$ groups. The difference between $F_w(X)$ and $\E_P F_w$ is at most $(|w|-1)/b+2b/n$, by counting boundary crossings and the suffix. Thus every group containing a deviating word satisfies the information bound just proved.
+
+For analysis, keep the outputs of the blocks separate and let the original decoder act on their concatenation. For one of these groups use the common comparison distribution
+\[
+ Q=\left((1-\alpha)PW_b+\alpha R\right)^{\otimes a}
+      \otimes W_s(\cdot\mid u),
+\]
+where $R$ is uniform on words of length at most $b$, $W_0$ outputs the empty word and $0<\alpha<1$ is chosen with $-\log(1-\alpha)\le b\gamma$. For any message in the group the log likelihood ratio of its separated output law against $Q$ is a sum of independent bounded variables. The suffix contributes zero. The upper bound on each summand follows from $\alpha R$, and the lower bound from the smallest positive entry of the fixed channel $W_b$. The mean of the sum is at most
+\[
+ a\big(I(P,W_b)-\log(1-\alpha)\big)\le ab(C-2\gamma).
+\]
+Hoeffding's inequality bounds the probability of exceeding $n(C-\gamma)$ by $2^{-c_0 n}$ with $c_0>0$ uniform over groups for large $n$. Below the threshold, the probability of decoding that message is at most $2^{n(C-\gamma)}$ times its decoding probability under $Q$. The latter probabilities sum to at most one within a group, including for randomized decoders. Summing over groups and dividing by at least $2^{n(C-\gamma/2)}$ messages gives the input claim with $\eta=\gamma/2$, since $b$ is fixed.
+
+For the trace, put $k=|w|$, $\nu=\nu_q(\mu_d)$, and let $T$ count occurrences of $w$ in $Y$. For any $\delta>0$ choose $r$ so that the probability of fewer than $k$ survivors in $r$ sites is below $\delta$. On an $r$-bit string $v$ let $f(v)$ be the probability that the first site survives and the first $k$ survivors within $v$ spell $w$. For any fixed $x$,
+\[
+ \left|\E[T\mid X=x]/n-\sum_{|v|=r}F_v(x)f(v)\right|\le \delta+r/n,
+ \qquad
+ \left|q\nu[w]-\sum_{|v|=r}\mu_d[v]f(v)\right|\le\delta.
+\]
+The first estimate assigns each occurrence to its first raw site. The second uses stationarity, conditioning on survival at that site. Changing one mask bit inserts or removes one symbol, changing $T$ by at most $2k$ and $|Y|$ by at most one. By bounded differences, both quantities divided by $n$ deviate from their conditional means by more than $\delta$ with exponentially small probability, uniformly in $x$.
+
+Choose $\delta<q/2$ with $12\delta/q<\epsilon$. Apply the input claim to all $2^r$ words with tolerance $\delta/2^r$, taking the minimum rate margin. Outside events of exponentially small joint probability with success, $|T/n-q\nu[w]|\le5\delta$ and $\big||Y|/n-q\big|\le\delta$ for large $n$. Dividing gives $|F_w(Y)-\nu[w]|\le 12\delta/q$. Taking the minimum margin also with the original input claim, and reducing $c$ to absorb the finite union, proves \eqref{strongbound}.
+\end{proof}
+
+\section{A formula at one survival decision}\label{sec:local}
+Use the stationary process from \eqref{source}. Write
+\[
+ A_m=H(Z'_{1:m}\mid\past),\qquad
+ V_m^*=I(\past\,;\,Z'_{1:m}),\qquad A_0=V_0^*=0 .
+\]
+Conditional entropy with infinite conditioning variables is understood via conditional probabilities. For the infinite output in a mutual information with the single bit $B$ we use the increasing limit of its finite-prefix quantities.
+
+\begin{proof}[Proof of Theorem~\ref{local}]
+Condition on $B$. If the first position is deleted, the next $m$ survivors come from the shifted raw future. Otherwise their first bit is known given $\past$ and only $m-1$ survivors remain to be sampled. Averaging by stationarity gives
+\[
+ H(Z'_{1:m}\mid\past,B)=dA_m+qA_{m-1},
+ \qquad I(B\,;\,Z'_{1:m}\mid\past)=q(A_m-A_{m-1}).
+\]
+Thus $A_m-A_{m-1}$ is nondecreasing. The survivor law is stationary, so $H(Z'_{1:m})-H(Z'_{1:m-1})=H(Z'_1\mid Z'_{2:m})$ is nonincreasing. Consequently
+\begin{equation}\label{increments}
+ U_m=q(V_m^*-V_{m-1}^*)
+\end{equation}
+is nonincreasing.
+
+To identify its limit, couple the first $m=\lfloor nq\rfloor$ survivors with the trace $Y_n$ of the first $n$ raw positions. Its length $L$ is binomial. Either string is a prefix of the other. Hence
+\[
+ \big|J_n(\mu_d)-V_m^*\big|
+ \le H(L)+\E|L-m|=O(\log(n+1)+\sqrt n).
+\]
+Indeed $I(\past\,;\,Y_n)=J_n(\mu_d)$, and to recover either string from the other it suffices to supply $L$ and the missing bits. This proves $V_m^*/m\to C/q$ since $\lfloor nq\rfloor$ visits every integer. The increments in \eqref{increments} therefore converge to $C$. The conditional entropy limit theorem, or martingale convergence for the conditional probability of a bit, gives \eqref{localvalue}.
+
+For a uniform error bound now take exactly $m$ raw positions and write $L$ for their survivor count. Revealing $L$ in the first $m$ survivors identifies $Y_m$ and the $m-L$ extra survivors. Given $L$ alone these extra survivors have their usual law of that length. Given $\past,L$ they are independent of $Y_m$, since the future mask is fresh. Removing $Y_m$ from the conditioning in the positive entropy term gives
+\[
+ V_m^*\le I(\past\,;\,Z'_{1:m},L)\le J_m(\mu_d)+\E V_{m-L}^* .
+\]
+Put $D_m=V_m^*-mC/q$ and $h_m=\sum_{j=1}^m1/j$, with $D_0=h_0=0$. By Lemma~\ref{finite} and $\E L=mq$,
+\begin{equation}\label{renewal}
+ 0\le D_m\le \gap_m+\E D_{m-L}.
+\end{equation}
+Since $h_m-h_{m-L}\ge L/m$, the function $b_m=q^{-1}h_m\log(m+1)$ satisfies $b_m-\E b_{m-L}\ge\log(m+1)\ge\gap_m$. Induction gives $D_m\le b_m$, moving the term with $L=0$ to the left where the coefficient is $1-d^m>0$. Finally $0\le U_m-C\le qD_m/m$ because the increments are decreasing. This proves the claimed bound.
+\end{proof}
+
+One may also write the answer as a subtraction of nonnegative information losses. The initial survivor is fair by complement symmetry. The chain rule applied to \eqref{localvalue} yields
+\begin{equation}\label{losses}
+ \begin{split}
+ C=q
+ &-q\sum_{j=2}^\infty I(Z'_1\,;\,Z'_j\mid Z'_{2:j-1})\\
+ &-\sum_{j=1}^\infty I(B\,;\,Z'_j\mid\past,Z'_{1:j-1}).
+ \end{split}
+\end{equation}
+The first sum charges predictability of the output and the second charges information about the deletion mask. Both use the same source \eqref{source}. There is no maximization in \eqref{losses}. The combined omitted loss after $m$ is bounded by Theorem~\ref{local}.
+
+For clarity, each fixed-prefix term can be evaluated using finite cylinder probabilities to arbitrary accuracy. Truncate the search for $m$ survivors after $r$ raw positions, using a special failure symbol on the event $\Bin(r,q)<m$. Its probability tends effectively to zero. For conditional entropy given $\past$ the truncated kernel depends on just $X_{1:r}$. Revealing the failure flag costs at most its binary entropy and the missing trace costs at most $m$ times the failure probability in expectation. The same argument with $B$ included handles the second sum.
+
+\section{Which information is lost at each scale?}\label{scale}
+There is a second way to distribute the gap between $q$ and $C$. It uses only finite experiments on adjacent blocks. It also gives a finite-depth evaluation independent of any convergence rate for the individual word probabilities in \eqref{source}.
+
+For a stationary law $\lambda$, pass a block $X$ of $2r$ bits through the channel. Write $U,V$ for the traces of its first and second halves, $Y=UV$ for their concatenation and $L=|U|$. Define
+\[
+ a_r(\lambda)=I(U;V),\qquad b_r(\lambda)=I(X;L\mid Y).
+\]
+Dependence between the traces costs $a_r$. Hiding the location of their join costs $b_r$. For $m=2^s$, set
+\[
+ G_m(\lambda)=q-\sum_{i=0}^{s-1}
+    \frac{a_{2^i}(\lambda)+b_{2^i}(\lambda)}{2^{i+1}} .
+\]
+Recall the stationary concatenations $\bar P_j$ from \eqref{phase}. Define the explicit mixture $\lambda_N=\sum_{j=1}^N(j/T_N)\bar P_j$. Its $m$-word probabilities are finite expressions: choose a block size, choose one of its phases and use independent blocks from that level until the word is covered.
+
+\begin{theorem}[Two losses at each scale]\label{twoloss}
+With the word probabilities specified by \eqref{source},
+\begin{equation}\label{scaleloss}
+ C=q-\sum_{i=0}^\infty
+    \frac{a_{2^i}(\mu_d)+b_{2^i}(\mu_d)}{2^{i+1}} .
+\end{equation}
+All losses are nonnegative. For $m=2^s$ and $N\ge1$,
+\begin{align*}
+ 0&\le G_m(\mu_d)-C\le \gap_m/m,\\
+ -\frac{N+\sum_{j=1}^N\gap_j}{T_N}
+ &\le G_m(\lambda_N)-C\le \gap_m/m .
+\end{align*}
+Thus the omitted tail is at most $(s+1)2^{-s}$. Taking $N=m$ in the second estimate evaluates the combined expression at a similar accuracy using just the first $m$ levels of \eqref{tree}.
+\end{theorem}
+
+\begin{proof}
+By stationarity the two marginal mutual informations are both $J_r(\lambda)$. Given $X$ the masks in the halves are independent. Also $(U,V)$ contains exactly the same data as $(Y,L)$. Therefore
+\[
+ 2J_r(\lambda)-a_r(\lambda)
+ =I(X;U,V)=J_{2r}(\lambda)+b_r(\lambda).
+\]
+Both $\mu_d$ and $\lambda_N$ have a fair one-bit marginal, since \eqref{tree} preserves bit-complement symmetry at every step. Thus $J_1=q$ and the displayed identity gives $G_m(\lambda)=J_m(\lambda)/m$ for both laws. Lemma~\ref{finite} gives both upper bounds. For $\mu_d$, \eqref{every} gives the lower bound and hence \eqref{scaleloss}. For $\lambda_N$, affineness of the rate, \eqref{phase} and \eqref{level} give
+\[
+ \frac{J_m(\lambda_N)}m\ge\cI(\lambda_N)
+ \ge\frac{\sum_{j=1}^N (I(P_j,W_j)-\gap_j)}{T_N}
+ \ge\frac{S_N-\sum_{j=1}^N\gap_j}{T_N}.
+\]
+Use $S_N\ge T_N C-N+NC$ to conclude.
+\end{proof}
+
+As an example let $p=\mu_d[00]+\mu_d[11]$. The first scale uses only two raw bits. The lengths of the two one-bit traces are independent. When both survive, their dependence is $1-h_2(p)$ bits. The join can be ambiguous only if exactly one bit survives. In that case the trace alone leaves one bit of uncertainty about the join, and revealing the input removes this bit precisely when the two bits differ. Hence
+\[
+ a_1=q^2(1-h_2(p)),\qquad b_1=2qd(1-p).
+\]
+In particular the first scale already gives a strictly positive loss for every $0<d<1$. The finite mixture bound controls the sum of the losses, without asserting the same error bound term by term.
+
+\section{Checks and scope}
+The first two levels can be checked without a table. On one bit $Z_1=2^q$. The candidate $Q_2$ is uniform. For $00$ and $11$ the divergence against its output is $2q$ bits: if exactly one bit survives, the bit is known, and if both survive, two bits are known. For $01$ and $10$ only two survivors distinguish the input from the conditional output law at that length. Thus
+\[
+ Z_2=(2^{2q}+2^{2q^2})/2,\qquad
+ \frac{P_2(00)}{P_2(01)}=2^{2qd}.
+\]
+This already favors equal adjacent bits. The expression for $P_2$ describes the finite recursion. It need not be the length-two marginal in \eqref{source}.
+
+The program accompanying the paper checks the embedding recursion against explicit deletion masks, the change of measure in \eqref{regret}, the junction accounting with independent finite sources, the conditional entropy identity for a periodic input, and the decomposition in Section~\ref{scale}. These checks concern finite identities. The limits and the universal converse are established by the arguments above. In particular \eqref{formula} is an exact series with a proof of convergence for all $d$, while \eqref{localvalue} identifies the quantity from the unique optimal stationary source. Neither supplies a bounded-memory description of that source or a polynomial-time high-precision algorithm.
+
+\subsection*{Authorship}
+Wentao Li proposed the research task. ChatGPT (OpenAI) developed the argument, manuscript and companion checks in response.
+
+\begin{thebibliography}{99}
+\bibitem{Arimoto} S. Arimoto, \emph{An algorithm for computing the capacity of arbitrary discrete memoryless channels}, IEEE Trans. Inform. Theory \textbf{18} (1972), 14--20.
+\bibitem{Blahut} R. E. Blahut, \emph{Computation of channel capacity and rate-distortion functions}, IEEE Trans. Inform. Theory \textbf{18} (1972), 460--473.
+\bibitem{CR} M. Cheraghchi and J. Ribeiro, \emph{An overview of capacity results for synchronization channels}, \arx{1910.07199}, version 2, Theorem 3 and Section 4.
+\bibitem{Dob} R. L. Dobrushin, \emph{Shannon's theorems for channels with synchronization errors}, Problems Inform. Transmission \textbf{3} (1967), no. 4, 11--26. \href{https://www.mathnet.ru/eng/ppi1919}{Math-Net.Ru, ppi1919}.
+\bibitem{FD} D. Fertonani and T. M. Duman, \emph{Novel bounds on the capacity of the binary deletion channel}, IEEE Trans. Inform. Theory \textbf{56} (2010), 2753--2765. \href{https://doi.org/10.1109/TIT.2010.2046210}{doi:10.1109/TIT.2010.2046210}. \arx{0810.0785}.
+\bibitem{KM} Y. Kanoria and A. Montanari, \emph{Optimal coding for the deletion channel with small deletion probability}, \arx{1104.5546}, Theorem 2.1, Lemma 2.2 and Proposition 5.6.
+\bibitem{KF} H. Khodaiemehr and C. Feng, \emph{Orbit reduction and learned run distributions for finite-blocklength binary deletion channels}, preprint (2026), \arx{2609.24889}, version 2.
+\bibitem{Pap} D. Papailiopoulos, \emph{Binary deletion channel capacity to within one hundredth of a bit}, preprint (2026), \arx{2609.19412}, Sections 4, 8 and 14.
+\bibitem{Per} F. Pernice, \emph{On the symmetries of the deletion channel}, \arx{2202.03633}, Theorem III.1, its proof, and Lemma IV.2.
+\bibitem{PR} M. Pinto and J. Ribeiro, \emph{Improved capacity upper bounds for the deletion channel using a parallelized Blahut--Arimoto algorithm}, preprint (2026), \arx{2604.05867}, Section 2.3.
+\bibitem{PV} Y. Polyanskiy and S. Verd\'u, \emph{Empirical distribution of good channel codes with nonvanishing error probability}, IEEE Trans. Inform. Theory \textbf{60} (2014), 5--21. Extended version \arx{1309.0141}.
+\bibitem{SV} S. Shamai and S. Verd\'u, \emph{The empirical distribution of good codes}, IEEE Trans. Inform. Theory \textbf{43} (1997), 836--846. \href{https://doi.org/10.1109/18.568695}{doi:10.1109/18.568695}.
+\end{thebibliography}
+\end{document}

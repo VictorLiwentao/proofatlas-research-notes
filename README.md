@@ -2,9 +2,9 @@
 
 Wentao Li’s working record of attempts on the [ProofAtlas Top 500](https://www.proofatlas.ai/open-problems/). The numbers below follow the December 5, 2026 edition. Each entry gives the question, the progress made and links to the available arguments or checks.
 
-**52 entries** · 38 partial results · 7 candidate proofs · 6 prior results · 1 full counterexample.
+**53 entries** · 38 partial results · 8 candidate proofs · 6 prior results · 1 full counterexample.
 
-**Candidate proofs** · [Real Grothendieck constant](problems/241/) · [Curvature on the sphere](problems/259/) · [Kronecker coefficients](problems/292/) · [Planar limit shapes](problems/326/) · [Lieb–Oxford](problems/378/) · [Witsenhausen](problems/380/) · [Kazhdan–Lusztig](problems/421/)
+**Candidate proofs** · [Binary deletion channel](problems/189/) · [Real Grothendieck constant](problems/241/) · [Curvature on the sphere](problems/259/) · [Kronecker coefficients](problems/292/) · [Planar limit shapes](problems/326/) · [Lieb–Oxford](problems/378/) · [Witsenhausen](problems/380/) · [Kazhdan–Lusztig](problems/421/)
 
 A candidate proof is a manuscript for a stated interpretation of the question. The linked notes explain any limits on that interpretation. The status describes what the linked record establishes. Partial results can include restricted theorems and obstructions to a proposed proof.
 
@@ -61,6 +61,7 @@ The full counterexample is [#495, the Ballier–Stein domino conjecture](problem
 
 | Problem | Status | Progress |
 |---|---|---|
+| [189 · Capacity of the binary deletion channel](problems/189/) | Candidate proof | [Paper](problems/189/deletion.pdf) · An explicit series for every deletion probability and a uniqueness argument for the optimal stationary input. |
 | [294 · Computability of the Shannon Capacity of Finite Graphs](problems/294/) | Partial progress | A type-class reduction relates Shannon capacity to finite symmetry problems. See also [five related papers](problems/294/zero-error/). |
 
 ### Geometry & topology

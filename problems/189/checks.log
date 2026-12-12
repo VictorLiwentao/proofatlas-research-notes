@@ -1,0 +1,17 @@
+Exact discrete counts and rational kernels. Absolute tolerance for logs: 1e-11.
+d=1/5: depths 1..7, 21844 word-mask pairs, change of measure, telescope and finite bounds OK
+d=1/5: 16384 split-word-mask triples, junction accounting OK (slack 0.47351649 bits)
+d=1/5: periodic source, survivor identities and monotonicity through m=8 OK
+d=1/5: stationary mixture, two-scale losses and first-scale formulas OK
+d=1/5: first-site truncation and mask sensitivity OK for n=6, r=4
+d=1/2: depths 1..7, 21844 word-mask pairs, change of measure, telescope and finite bounds OK
+d=1/2: 16384 split-word-mask triples, junction accounting OK (slack 0.96429608 bits)
+d=1/2: periodic source, survivor identities and monotonicity through m=8 OK
+d=1/2: stationary mixture, two-scale losses and first-scale formulas OK
+d=1/2: first-site truncation and mask sensitivity OK for n=6, r=4
+d=4/5: depths 1..7, 21844 word-mask pairs, change of measure, telescope and finite bounds OK
+d=4/5: 16384 split-word-mask triples, junction accounting OK (slack 0.80999690 bits)
+d=4/5: periodic source, survivor identities and monotonicity through m=8 OK
+d=4/5: stationary mixture, two-scale losses and first-scale formulas OK
+d=4/5: first-site truncation and mask sensitivity OK for n=6, r=4
+All finite tests passed.
