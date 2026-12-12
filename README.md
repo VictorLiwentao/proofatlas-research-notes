@@ -25,7 +25,7 @@ The full counterexample is [#495, the Ballier–Stein domino conjecture](problem
 | Problem | Status | Progress |
 |---|---|---|
 | [202 · Banach-Mazur Rotation Problem](problems/202/) | Partial progress | An orbit criterion tests compact distortions of Hilbert norms. The unrestricted rotation problem remains open. |
-| [241 · The real Grothendieck constant](problems/241/) | Candidate proof | [Paper](problems/241/grothendieck.pdf) · A rational series gives matching bounds and explicit matrices. The coefficients are too large for numerical use. |
+| [241 · The real Grothendieck constant](problems/241/) | Candidate proof | [Series](problems/241/grothendieck.pdf) · [Finite nonattainment](problems/241/nonattainment/) · The exact evaluation remains open. |
 | [330 · The balanced trilinear Hilbert transform](problems/330/) | Prior result | The listed L⁴ estimate follows from earlier bounds. |
 | [463 · Stone-Weierstrass Problem for C*-Algebras (Pure States and Zero)](problems/463/) | Partial progress | Reductions through prime quotients and support projections isolate an obstruction. See also [outer cyclic actions](problems/463/outer-actions/). |
 | [475 · Hot Spots Conjecture for Convex Planar Domains](problems/475/) | Prior result | Two preprints on nonsmooth planar domains cover the strict hot-spots statement for bounded convex planar domains, including eigenvalue multiplicity. |

@@ -1,6 +1,18 @@
 # 241 · The real Grothendieck constant
 
-**Candidate proof** · Functional analysis · December 12, 2026
+**Functional analysis** · December 12, 2026
+
+The exact evaluation of the classical constant remains open. This folder contains a proposed series and a separate result about equality.
+
+## Can a finite matrix attain the constant?
+
+[Nonattainment paper](nonattainment/nonattainment.pdf) · [Proof audit](nonattainment/verification.md) · [Source and checks](nonattainment/)
+
+The new draft argues that for each fixed number of rows there is a strict gap below the universal ratio, even if the number of columns is unrestricted. Both side lengths must therefore diverge in an extremizing sequence. The proof leaves the dimension of the vectors unrestricted.
+
+## A moment series for the constant
+
+**Candidate proof for the series interpretation**
 
 [Paper](grothendieck.pdf) · [LaTeX](grothendieck.tex) · [Proof audit and source comparison](verification.md) · [Coefficient rules](formula.py) · [Tests](verify.py) · [Output](checks.log)
 
@@ -18,7 +30,7 @@ The manuscript gives a series of rational numbers for that factor. For every dim
 
 **Scope.** This is a proposed answer in the sense of an exact convergent formula. Whether it meets the intended standard for an evaluation of the classical constant is a separate judgment. Computability was already known. The construction is too large for practical decimal evaluation. There is no claimed improvement to published numerical bounds or Lean verification.
 
-## Reproduce the checks
+## Reproduce the series checks
 
 The checks use Python 3.12 and SymPy 1.14.0. The paper uses pdfLaTeX with AMS, Latin Modern and microtype. Check the manifest before rebuilding, as PDF bytes depend on the TeX installation.
 

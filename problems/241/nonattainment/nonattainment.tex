@@ -1,0 +1,303 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.21in,textheight=8.92in,headheight=14pt,headsep=.24in,centering]{geometry}
+\definecolor{ink}{HTML}{174961}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Nonattainment in the real Grothendieck inequality},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\KG}{K_{\mathrm G}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\cl}{\mathsf S}
+\newcommand{\vc}{\mathsf V}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{1.6em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title[Nonattainment in the real Grothendieck inequality]{Nonattainment in the real Grothendieck inequality}
+\author{Wentao Li}
+\author[ChatGPT (OpenAI)]{ChatGPT (OpenAI)}
+\date{Research draft, December 12, 2026}
+\begin{document}
+\begin{abstract}
+We give an argument that every nonzero finite real matrix has Grothendieck ratio strictly below the universal constant. In fact both side lengths must diverge along an extremizing sequence. We start from the exact graded Gaussian rounding law of Heilman, Jones and Malavolta. Equality for a finite matrix would force almost every pair of rounding functions to return a maximizing assignment almost surely. We prove a rigidity theorem for such pairs. Two independent changes of signs at distinct vector directions would produce a nonzero mixed difference of a constant. Avoiding this forces all relevant boundary normals onto one common line of grade one. A dilation argument then forces a pair of ordinary halfspaces, whose correlation cannot average to the required linear kernel.
+\end{abstract}
+\maketitle
+
+\section{Statement and strategy}
+For a real $m$ by $n$ matrix $A$ let
+\[
+ \cl(A)=\max_{\epsilon_i,\delta_j\in\{-1,1\}}
+  \sum_{ij} A_{ij}\epsilon_i\delta_j,\qquad
+ \vc(A)=\max_{\|u_i\|=\|v_j\|=1}
+  \sum_{ij} A_{ij}\ip{u_i}{v_j}.
+\]
+Flipping one side permits absolute values. Vectors in $\R^{m+n}$ suffice by taking spans. The real Grothendieck constant is $\KG=\sup_{A\ne0}\vc(A)/\cl(A)$ over all finite sizes. We use its finiteness \cite{G} and the elementary inequality $\KG>1$, witnessed by the matrix with rows $(1,1)$ and $(1,-1)$ at two orthogonal vectors and their normalized sum and difference.
+
+\begin{theorem}\label{main}
+For every integer $m\ge1$,
+\begin{equation}\label{strict}
+ \sup_{n\ge1}\ \sup_{0\ne A\in\R^{m\times n}}\frac{\vc(A)}{\cl(A)}<\KG .
+\end{equation}
+Consequently both side lengths tend to infinity along every sequence with ratio converging to $\KG$.
+\end{theorem}
+This concerns the number of inputs on each side. It leaves open the exact value of $\KG$ and does not show that the dimensions of the optimizing vectors must diverge.
+
+\subsection{Where finiteness enters}
+Imagine assigning two signs to each of finitely many lines. If a small perturbation changes one sign at line $i$ and a second perturbation independently changes a sign at line $j$, the mixed difference of the score detects the $ij$ interaction. An almost surely constant score forbids this when the interaction is nonzero. A third line can interfere, for example when several directions are coplanar. We show in Section~\ref{crossing} that this can happen on an entire crossing of interfaces only for parallel normals in the ordinary Gaussian coordinates. The countable number of Gaussian variables is handled by conditioning on their tails. The proof uses finiteness of the direction list both at this crossing and in a final one-dimensional argument.
+
+\section{An exact rounding law and its equality case}
+\subsection{Graded Gaussian coordinates}
+Let $(X_k)_{k\ge1}$ be independent standard normal variables. Each has a positive integer grade $p_k$, with countably many variables of each grade. Write $\gamma$ for the product Gaussian law, $\iota X=((-1)^{p_k}X_k)_k$, and call a function odd if $f(\iota X)=-f(X)$. Define
+\begin{equation}\label{noise}
+ (T_t h)(X)=\E_Y h\big((t^{p_k}X_k+\sqrt{1-t^{2p_k}}Y_k)_k\big),
+ \quad -1\le t\le1,
+\end{equation}
+where $Y$ is an independent copy. The operators are self-adjoint. On the product Hermite polynomial of multi-index $\alpha$ they have eigenvalue $t^{\sum_k p_k\alpha_k}$ by the Gaussian generating function. In particular $T_{-t}h=-T_t h$ for odd $h$.
+
+We use the following result as an external input. It is essential here to have one exact law for all correlations, including correlations equal to $\pm1$.
+\begin{theorem}[Heilman, Jones and Malavolta {\cite[Lemma 3.5(ii)]{HJM}}]\label{hjm}
+There is a probability law on pairs of odd measurable sign functions $(f,g)$ of the graded Gaussian coordinates such that
+\begin{equation}\label{law}
+  \E_{(f,g)}\ip{f}{T_tg}_{L^2(\gamma)}=t/\KG\qquad (-1\le t\le1).
+\end{equation}
+\end{theorem}
+The compactification underlying this result is also given in \cite[Theorem 3.8]{Jones}. Here is the separation step, to indicate the role of exactness. The set of averaged coefficient sequences of the graded pairs is convex and compact for coordinatewise convergence by \cite[Lemma 3.3]{HJM}. For any finitely supported real test sequence $b$ on the odd degrees, the corresponding Gaussian multiplier $\sum b_j\Pi_j$ has sign optimum at least $b_1/\KG$. Indeed, test its vector objective on $X/\|X\|$ in $N$ ordinary coordinates, asymptotically equal in $L^2$ to $X/\sqrt N$, and apply Grothendieck's inequality by approximation with finite partitions. Odd parts and independent threshold rounding suffice for the sign optimum. Separation puts the sequence $(1/\KG,0,\ldots)$ in the compact set. The absolute sum of the cross coefficients is at most one by Cauchy--Schwarz, giving the endpoints as well.
+
+\subsection{A finite list of directions}
+For pairwise distinct unoriented lines choose unit representatives $u_1,\ldots,u_N$ in a real Euclidean space $E$. Set $t_{ij}=\ip{u_i}{u_j}$. For each $k$ take an independent standard Gaussian vector $Z_k$ on the finite tensor space $E^{\otimes p_k}$ and put
+\[
+ X_{i,k}=\ip{Z_k}{u_i^{\otimes p_k}},\qquad X_i=(X_{i,k})_{k\ge1}.
+\]
+Each $X_i$ has law $\gamma$. The covariance in coordinate $k$ between $i$ and $j$ is $t_{ij}^{p_k}$, precisely the coupling in \eqref{noise}.
+
+For a real square matrix $B$ on this list put
+\[
+ b=\sum_i B_{ii},\qquad
+ L=\sum_{i\ne j}B_{ij}T_{t_{ij}},\qquad
+ \ell_1=\sum_{i\ne j} B_{ij}t_{ij}.
+\]
+Symmetry of $B$ is not assumed. The following is the main step.
+\begin{theorem}[Rigidity of an exact sign assignment]\label{rigidity}
+Suppose $\ell_1\ne0$ and an odd sign pair satisfies
+\begin{equation}\label{eqcase}
+ \sum_{ij} B_{ij} f(X_i)g(X_j)=\cl(B)\quad\text{almost surely}.
+\end{equation}
+There is a unit vector $a\in\ell^2$ supported on the grade-one coordinates and there are signs $\sigma,\tau$ such that, almost everywhere,
+\[
+ f(X)=\sigma\sgn\ip{a}{X},\qquad
+ g(X)=\tau\sgn\ip{a}{X}.
+\]
+The Gaussian series here converges in $L^2$ and almost surely.
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{main} from Theorem~\ref{rigidity}]
+Suppose a finite $A$ attains equality. Normalize $\vc(A)=1$ and write $v=1/\KG<1$. Take optimal vectors and merge all parallel and antiparallel vectors on either side into a single list of unoriented lines, absorbing the orientation signs in the entries. Sum entries for each ordered pair of lines, using zero for absent pairs, to obtain $B$. Any sign choice for $B$ pulls back to a sign choice for $A$. Thus
+\[
+ 1=\sum_{ij}B_{ij}t_{ij},\qquad
+ \cl(B)\le\cl(A)=v,\qquad |b|\le \cl(B).
+\]
+The last bound follows by using the same independent random signs on both sides and taking the expectation. Hence $\ell_1=1-b>0$. By \eqref{law} the expected score in \eqref{eqcase}, over both sources of randomness, is $v$. Since each score is at most $v$, almost every pair satisfies \eqref{eqcase}. By Theorem~\ref{rigidity} its correlation is $\sigma\tau(2/\pi)\arcsin t$ by the angular formula for two Gaussian signs. The average must therefore be a multiple of $\arcsin t$, which cannot equal $vt$ with $v>0$ on the whole interval. This excludes finite attainment.
+
+To obtain the uniform statement, fix $m$, nonzero $A$ with $\cl(A)=1$, and maximizing left vectors $u_i$. Write its columns as $a_j$. Optimize the right vectors and the right signs separately. For nonnegative column weights $w_j$ consider
+\[
+ \max\ \sum_j w_j\left\|\sum_i (a_j)_i u_i\right\|\quad
+ \text{subject to}\quad \sum_j w_j|\epsilon\cdot a_j|\le1
+ \quad(\epsilon\in\{-1,1\}^m,\ \epsilon_1=1).
+\]
+Discard zero columns. The feasible set is compact, since every remaining column is detected by some sign vector. The all-ones weights are feasible. An extreme optimizer has at most $2^{m-1}$ positive entries by linear dependence of the constraint columns. The resulting weighted matrix has ratio at least the original one. Pad with zero columns to size $m$ by $2^{m-1}$. On that fixed space the sign norm unit sphere is compact and the vector optimum is continuous. Its maximum is strictly below $\KG$ by nonattainment. Transposition and padding give the assertion about both sides.
+\end{proof}
+
+\section{Why the signs have regular interfaces}\label{analytic}
+We prove Theorem~\ref{rigidity} in the remaining sections. Write $H_f=Lf$ and $H_g=Lg$.
+
+\begin{lemma}\label{analytic-lemma}
+For any bounded measurable $h$, $Lh$ is real analytic in each finite initial block for almost every fixed tail. Each affine combination of such functions either vanishes almost everywhere or has a null zero set. If $h$ is a bounded odd function and $Lh=0$, then $h=0$ almost everywhere.
+\end{lemma}
+\begin{proof}
+For each off-diagonal term $|t_{ij}|<1$. First average over the tail noise in \eqref{noise}, leaving a bounded function of the finite block. The remaining convolution with a nondegenerate Gaussian is real analytic, including when some input coefficients are zero. A finite sum has the same property. In a finite block a nonzero real analytic function has a null zero set. The zero event thus agrees modulo null sets with a tail-measurable event after every finite block, so its probability is zero or one by the tail law.
+
+On odd total grades $j$ the eigenvalue of $L$ has the form
+\[
+ \ell_j=\sum_{0<\rho<1} d_\rho \rho^j,\qquad
+ d_\rho=\sum_{i\ne j':\,|t_{ij'}|=\rho} B_{ij'}\sgn(t_{ij'}),
+\]
+where the sum is finite. Since $\ell_1\ne0$, the largest $\rho$ with nonzero weight dominates eventually. Thus a bounded odd kernel element has only finitely many possible total grades. Its conditional expectation on every finite block is a bounded polynomial and hence constant. Oddness makes that constant zero, and martingale convergence finishes the proof.
+\end{proof}
+
+We will also use a consequence for two different tails. If $D,D'$ are positive-probability events on the tail coordinates, then
+\begin{equation}\label{positive}
+ \pr(X_i^{\rm tail}\in D,\ X_j^{\rm tail}\in D')>0\qquad(i\ne j).
+\end{equation}
+Indeed $T_{t_{ij}}\mathbf1_{D'}$ on the tail has positive expectation and the same analytic zero-set argument makes it strictly positive almost everywhere. There is no assumption of a joint density for two infinite tails.
+
+\begin{lemma}[Choice of a state]\label{state}
+If $f\ne\pm g$ almost everywhere in the sense that neither global identity holds, then almost surely $(f(X),g(X))$ is the unique maximizer over $s,t\in\{-1,1\}$ of
+\begin{equation}\label{potential}
+ sH_g(X)+tH_f(X)+bst.
+\end{equation}
+If $g=\lambda f$ almost everywhere for a fixed sign $\lambda$, then $f=\sgn(\lambda H_f)$ almost everywhere.
+\end{lemma}
+\begin{proof}
+For any sign pair the expected score is $\ip{f}{Lg}+b\E fg$, bounded by $\cl(B)$. A change of state on a set $D$ gives the integrated difference of \eqref{potential} there plus $\ip{\Delta f}{L\Delta g}$. If a fixed alternative improved the state by at least $\epsilon>0$ on a set of positive measure, intersect that set with a thin interval of width $h$ in the first Gaussian coordinate. At a Lebesgue point of positive marginal density the resulting set has mass at least $ch$. For every off-diagonal pair the two first coordinates have a bounded joint density. Hence the error term is $O(h^2)$, contradicting optimality for small $h$. This argument permits changes with no parity constraint since every assignment is bounded by the same sign maximum.
+
+Differences of the four expressions in \eqref{potential} are nonzero multiples of $H_f\pm b$, $H_g\pm b$ or $H_f\pm H_g$, up to signs. No such difference can vanish identically in the first case, by oddness and Lemma~\ref{analytic-lemma}. The ties are null. In the second case compare the two opposite states $(s,\lambda s)$ using the same thin-interval argument. The diagonal term stays fixed and $H_f$ has a null zero set.
+\end{proof}
+
+\section{The crossing argument}\label{crossing}
+Fix an initial block of $k$ coordinates. At almost every fixed tail, the state $(f,g)$ in $\R^k$ is locally constant outside the zeros of one nonzero real analytic function $P$. Take the product of all score differences in Lemma~\ref{state}, or use $H_f$ for the two-state case. Use these labels away from the zeros throughout.
+
+An \emph{interface} is a smooth graph in an open box with two different constant labels on the two sides, ignoring the null exceptional set. We need only analytic graphs. The jump, divided by two and considered up to sign, has one of the four types
+\[
+ (1,0),\quad (0,1),\quad (1,1),\quad (1,-1).
+\]
+Normals are considered as unoriented lines as well.
+
+\begin{lemma}[Detecting a change]\label{detect}
+If two open regions with different labels are joined by a line segment parallel to $e$ with endpoints off the exceptional set, there is an interface with normal having nonzero dot product with $e$. Consequently, if all interface normals are in a line $D$, the state depends almost everywhere only on the projection onto $D$.
+\end{lemma}
+\begin{proof}
+Translate the segment slightly in perpendicular directions, keeping its endpoints in the two regions. On each segment $P$ has finitely many zeros, counted with multiplicity, and none at the endpoints. Choose one with minimal total multiplicity and among these with maximal number of distinct roots. Around each root of order $j$ take a disjoint small interval where the $j$th directional derivative does not vanish. These intervals contain all zeros of nearby segments by compactness. Rolle's theorem bounds the multiplicity count in each interval by $j$. Minimality forces equality throughout and maximality prevents splitting. Thus each root persists with the same order. The implicit function theorem applied to the $(j-1)$st directional derivative gives an analytic graph, transverse to $e$. The regions between graphs are connected after shrinking the box. At least one graph separates different labels. For $k=1$ the same argument just takes a change point. For the last assertion apply the first part on lines parallel to a basis of $D^\perp$ and use Fubini.
+\end{proof}
+
+For clarity, the event that a tail admits a given jump type with normal in an open set is measurable in the completed Gaussian space. One can restrict to $C^1$ graphs over closed rational boxes with a chosen coordinate as vertical axis. Require a positive rational margin above and below the graph, and the prescribed labels almost everywhere in both strips of this width. These are Borel conditions on the tail and graph, by integrating the two mismatch indicators. The normal condition can be imposed at an interior point with rational base coordinates by continuity. Projection from the product with the separable $C^1$ space gives a universally measurable event \cite[Theorem 21.10]{Kechris}. In this description $C^1$ interfaces work just as well as analytic ones, and we allow them from now on. In dimension one use graphs over a point.
+
+For the finite block the variable space is $W=\bigoplus_{a=1}^k E^{\otimes p_a}$. The evaluation at site $i$ is
+\[
+ D_i z=(\ip{z_a}{u_i^{\otimes p_a}})_{a\le k}.
+\]
+Each $(D_i,D_j)$ for $i\ne j$ is onto $\R^k\times\R^k$, since the two unit tensors have inner product of absolute value less than one in each coordinate. Condition on the tail tensors. For almost all such choices every site's section has the preceding properties and the score in \eqref{eqcase} is constant for Lebesgue-almost every $z\in W$, by independence and the positive Gaussian density on $W$.
+
+\begin{lemma}[Two interfaces]\label{cross}
+For such fixed tails, suppose there are interfaces at $i\ne j$ with jumps $p=(p_f,p_g)$ and $q=(q_f,q_g)$ and normals $a,a'$ at points of the two interfaces. If
+\begin{equation}\label{couple}
+ B_{ij}p_f q_g+B_{ji}p_g q_f\ne0 ,
+\end{equation}
+then $a,a'$ are parallel and supported on grade-one coordinates.
+\end{lemma}
+\begin{proof}
+Since $(D_i,D_j)$ is onto, both interface points lift simultaneously. The lifted interfaces intersect transversely in a submanifold $M$ of codimension two. Its normal plane at the lift is spanned by $D_i^*a,D_j^*a'$.
+
+Suppose the conclusion fails. For every other site $l$, the restriction of $D_l$ to $M$ is a submersion near the lift. Indeed, failure of surjectivity of the differential would give
+\[
+ D_l^* h=\alpha D_i^*a+\beta D_j^*a',\qquad h\ne0.
+\]
+Both scalars are nonzero by pairwise surjectivity. In each coordinate of grade $s\ge2$ the three tensors $u_l^{\otimes s},u_i^{\otimes s},u_j^{\otimes s}$ are linearly independent. To isolate one, multiply linear forms killing each of the other two but nonzero at the chosen vector, and add factors nonzero there up to degree $s$. Thus $a,a'$ vanish in all these coordinates. In grade one, comparing the coefficients of $u_i,u_j$ in $h_b u_l=\alpha a_bu_i+\beta a'_b u_j$ forces $u_l$ into their plane and makes $a,a'$ proportional, a contradiction.
+
+Shrink the neighborhood so the submersion property holds for all the finitely many other sites. The inverse image on $M$ of each site's exceptional zero set is null in local coordinates by the submersion theorem and Fubini. Choose a nearby point on $M$ avoiding them all. When there is no other site this step is unnecessary. All other labels are now fixed in a neighborhood of that point. The four combinations of sides of the two interfaces occupy open regions, and the intended labels hold there almost everywhere since each $D_i$ is onto. The mixed difference of the four constant scores is zero, whereas expansion gives, up to an overall sign,
+\[
+ 4\big(B_{ij}p_f q_g+B_{ji}p_g q_f\big).
+\]
+This contradicts \eqref{couple}.
+\end{proof}
+
+\begin{proposition}\label{line}
+There is a unit $a\in\ell^2$ supported on grade one such that both $f$ and $g$ are functions of $\ip{a}{X}$.
+\end{proposition}
+\begin{proof}
+Call a jump type active if it occurs for a positive-probability set of tails. Its essential normals are the lines for which every open neighborhood occurs for a positive-probability set of tails with that type. Compactness and a countable base give at least one essential normal for every active type and show that almost surely every interface has such a normal.
+
+Whenever two active types satisfy \eqref{couple} for some $i\ne j$, every pair of their essential normals must be parallel and of grade one. Otherwise disjoint or unsuitable neighborhoods would still violate that closed condition. By \eqref{positive} the two required events on the respective tails occur together with positive probability. Lemma~\ref{cross} gives a contradiction. This includes two copies of the same type.
+
+For all sufficiently large blocks both signs change across some active interface. Indeed, otherwise one sign would be constant on almost every section by Lemma~\ref{detect}, and its conditional expectation on the block would be its mean zero. This cannot hold along arbitrarily large blocks, by martingale convergence. If $fg$ is nonconstant the same reasoning applied to $fg-\E fg$ yields an active single-sign change. If it is $(1,0)$, it couples to every type changing $g$ by an entry $B_{ij}\ne0$ off the diagonal. Such an entry exists since $\ell_1\ne0$. This joins all active types to the same normal line. The case $(0,1)$ follows by transposition. If $g=\lambda f$ only $(1,\lambda)$ occurs. It couples to itself because some $B_{ij}+B_{ji}$ off the diagonal is nonzero, again by $\ell_1\ne0$. Thus all normals lie on a single deterministic grade-one line for every sufficiently large block.
+
+Let $a_k$ be a unit vector on that line, padded by zeros. By Lemma~\ref{detect} the conditional expectations $f_k,g_k$ on the first $k$ variables depend only on $a_k\cdot X$. Fix a block $k_0$ so large that $f_{k_0}\ne0$. For $k\ge j\ge k_0$ the projection of $a_k$ to the first $j$ coordinates is nonzero and parallel to $a_j$. Indeed conditioning $f_k$ on these coordinates gives a function of that projection, and two nonparallel Gaussian linear forms have a positive joint density, so a common measurable function would be constant. Also
+\[
+ 0<\|f_{k_0}\|_2\le\|\operatorname{proj}_{k_0}a_k\|\,\|f_k\|_2
+ \le\|\operatorname{proj}_{k_0}a_k\|.
+\]
+Here conditioning a centered univariate Gaussian function multiplies its degree-$j$ Hermite coefficient by the correlation to the power $j$. Orient the $a_k$ consistently and divide each by the norm of its first $k_0$ coordinates. The resulting vectors have compatible prefixes and bounded norms, so $a_k$ converge in $\ell^2$ to a unit vector $a$.
+
+For each fixed $j\ge1$ the normalized Hermite polynomial of degree $j$ evaluated at $a_k\cdot X$ converges in $L^2$ to the corresponding one at $a\cdot X$, by the same correlation identity. To pass from the varying univariate functions to the limit, project first onto each fixed ordinary Hermite chaos. The projection of $f_k$ there is a bounded scalar multiple of that single polynomial. Since $f_k\to f$ in $L^2$, every such projection of $f$ belongs to the limiting line. Sum the projections and repeat for $g$.
+\end{proof}
+
+\section{Dilation removes the remaining thresholds}\label{dilation}
+Write the pair from Proposition~\ref{line} as $F,G$ applied to the same standard scalar. Both are odd. On odd functions of one variable the off-diagonal operator becomes
+\[
+ (Lh)(x)=\sum_{\rho}d_\rho\,\E h(\rho x+\sigma_\rho Z),
+ \qquad \sigma_\rho=\sqrt{1-\rho^2},\quad Z\sim N(0,1),
+\]
+where only nonzero $d_\rho$ are retained. The support is a nonempty finite subset of $(0,1)$. In particular, $L$ on this univariate odd space is compact by the Hermite eigenvalue formula and $\ell_j\to0$.
+
+The joint evaluations use a \emph{single} standard Gaussian vector on $E$: the series $\sum_{k:p_k=1}a_k Z_k$ has exactly that law. Rescaling it by any $s>0$ gives an equivalent measure in finite dimension. Consequently
+\begin{equation}\label{scale}
+ F_s(x)=F(sx),\qquad G_s(x)=G(sx)
+\end{equation}
+also give score $\cl(B)$ almost surely for every fixed $s>0$. Their off-diagonal expected score
+\begin{equation}\label{positivevalue}
+  \ip{F_s}{LG_s}=\cl(B)-b\E F_s G_s
+\end{equation}
+is bounded below by $\cl(B)-|b|$, which could be zero for the general rigidity theorem. We address that possibility directly.
+
+By Lemma~\ref{state}, $F,G$ are piecewise constant with locally finitely many changes, after null sets are discarded. If $G\ne\pm F$ as global functions, some point $x_0$ changes exactly one of the two labels, since the product is nonconstant. Suppose it is $F$, the other case being symmetric. At $x_0/s$ the two states tie by continuity of the scores for the scaled pair. Thus
+\[
+  (LG_s)(x_0/s)=-b\,G(x_0\pm0)
+\]
+where the two one-sided values of $G$ coincide. The left hand side tends to zero as $s\to\infty$: each expectation is that of the odd $G$ at $\rho x_0+s\sigma_\rho Z$, and translating a Gaussian by a fixed amount changes its law by $o(1)$ in total variation as its width grows. Therefore $b=0$. Now $F_s=\sgn(LG_s)$ and $G_s=\sgn(LF_s)$ almost everywhere for every $s$, and \eqref{positivevalue} equals $\cl(B)>0$.
+
+If $G=\lambda F$, then $F_s=\sgn(\lambda LF_s)$ and $G_s=\sgn(LF_s)$ by Lemma~\ref{state}. In particular $F_s=\sgn(LG_s)$ as well. In this case \eqref{positivevalue} is the constant $\cl(B)-\lambda b=\E|LF|>0$ by Lemma~\ref{analytic-lemma}. We have proved in both cases that the two response rules hold and that the off-diagonal value is a fixed positive number.
+
+\begin{lemma}\label{jumps}
+Both $F$ and $G$ have finitely many jumps on the entire real line.
+\end{lemma}
+\begin{proof}
+Along a common subsequence $s\to\infty$, take weak $L^2$ limits $F_*,G_*$ of the scaled pairs. Compactness gives $\ip{F_*}{LG_*}>0$ by the preceding argument. Neither $LF_*$ nor $LG_*$ is identically zero.
+
+The functions $LG_s$ converge to $LG_*$ uniformly with all fixed orders of derivatives on compact real intervals. Indeed, relative to standard Gaussian measure the kernel at $x$ of the summand for $\rho$ is
+\[
+  \sigma_\rho^{-1}\exp\big(y^2/2-(y-\rho x)^2/(2\sigma_\rho^2)\big).
+\]
+Its derivatives in $x$ vary continuously in $L^2(\gamma_1)$ on compact intervals, by Gaussian domination. Weak convergence is uniform on compact sets of test vectors. The same formula gives analyticity of the limit, even by complexification of $x$ on compact sets.
+
+A nonzero analytic function has finitely many zeros in $[-1,1]$. Around each zero of order $j$ its $j$th derivative stays away from zero on a small interval. Uniform convergence and Rolle's theorem therefore bound the number of zeros of $LG_s$ on $[-1,1]$ uniformly along this subsequence. Every jump of $F$ in $(-s,s)$ forces such a zero, proving finiteness. Exchange the roles of $F,G$ for the other assertion.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{rigidity}]
+Suppose $F$ jumps at $u>0$. For every $s>0$ its response rule gives
+\begin{equation}\label{jump}
+ 0=(LG_s)(u/s)=\sum_\rho d_\rho\,\E G(\rho u+s\sigma_\rho Z).
+\end{equation}
+Let $D$ be the finite set of jumps of $G$ and $\Delta_z$ its nonzero jump at $z$. Oddness makes $D$ symmetric and gives a jump at zero. Write $G$ as a constant plus the sum of its steps. Differentiating \eqref{jump} with respect to $s$ and removing the common factor $1/(\sqrt{2\pi}s^2)$ gives
+\[
+ 0=\sum_{\rho}\sum_{z\in D}
+ d_\rho\Delta_z\frac{z-\rho u}{\sigma_\rho}
+ \exp\left(-\frac{(z-\rho u)^2}{2\sigma_\rho^2s^2}\right),
+\]
+where $\rho$ ranges over the support of the operator and $z$ over $D$. The largest absolute standardized distance occurs uniquely at $z=-\max D$ and the largest $\rho$, since $(\max D+\rho u)/\sqrt{1-\rho^2}$ is strictly increasing. Its coefficient is nonzero. Exponentials with distinct real exponents are linearly independent as functions of $1/s^2$, a contradiction. By symmetry neither function jumps away from zero. Both are odd, proving the theorem.
+\end{proof}
+
+\section{A second way to close the argument}
+There is an independent way to deduce nonattainment from Proposition~\ref{line}, without using the dilation analysis. It uses two results of Braverman, Makarychev, Makarychev and Naor~\cite{BMMN}. For any univariate odd signs $F,G$ the Gaussian correlation admits the holomorphic extension
+\[
+ H(z)=\frac{1}{2\pi\sqrt{1-z^2}}\int_{\R^2} F(x)G(y)
+ \exp\left(-\frac{x^2+y^2-2zxy}{2(1-z^2)}\right)\dd x\dd y
+\]
+to $|z|<1$, with the root positive at zero. In the sum and difference coordinates the reciprocal variances are $1/(1\pm z)$, with real parts at least $1/2$. Thus there is uniform domination up to $z=i$ along the imaginary radius. Oddness eliminates the real part there. Changing variables by $(x,y)=\sqrt2\,(s,t)$ and using \cite[Theorem 1.3]{BMMN} gives
+\[
+ |\operatorname{Im} H(i)|\le\frac{2}{\pi}\log(1+\sqrt2).
+\]
+If all pairs from \eqref{law} were univariate along a common coordinate within each pair, the identity theorem and dominated convergence would give $1/\KG\le(2/\pi)\log(1+\sqrt2)$. This contradicts the strict improvement on Krivine's bound in \cite[Theorem 1.1]{BMMN}. Measurability here can also be read from the Hermite cross coefficients, since the extension at $i$ is their radial limit.
+
+\subsection*{Scope and authorship}
+The argument gives strictness without an explicit gap for a prescribed side length. The exact rounding law is a mathematical input from the cited literature. Wentao Li proposed the research task. ChatGPT (OpenAI) developed this argument and prepared the manuscript in response. The accompanying checks address examples of the identities used in the proof.
+
+\begin{thebibliography}{99}
+\bibitem{BMMN} M. Braverman, K. Makarychev, Y. Makarychev and A. Naor,
+\emph{The Grothendieck constant is strictly smaller than Krivine's bound},
+Forum Math. Pi \textbf{1} (2013), e4. \arx{1103.6161}.
+\bibitem{G} A. Grothendieck, \emph{R\'esum\'e de la th\'eorie m\'etrique des produits tensoriels topologiques}, Bol. Soc. Mat. S\~ao Paulo \textbf{8} (1953), 1--79.
+\bibitem{HJM} S. Heilman, C. Jones and G. Malavolta, \emph{Primal/Dual Method for the Grothendieck Constant}, preprint, version 2 (2026), \arx{2610.10477}.
+\bibitem{Jones} C. Jones, \emph{Regularity lemma for Gaussian polynomials}, preprint, version 2 (2026), \arx{2610.16180}.
+\bibitem{Kechris} A. S. Kechris, \emph{Classical Descriptive Set Theory}, Graduate Texts in Mathematics 156, Springer, 1995.
+\end{thebibliography}
+\end{document}
