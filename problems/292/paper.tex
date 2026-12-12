@@ -1,0 +1,374 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.17in,textheight=8.77in,headheight=14pt,headsep=.24in,centering]{geometry}
+\definecolor{ink}{HTML}{164761}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={A packet rule and a second tableau for Kronecker coefficients},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\T}{\mathcal T}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\K}{\mathcal K}
+\newcommand{\B}{\mathcal B}
+\newcommand{\SSYT}{\operatorname{SSYT}}
+\newcommand{\lead}{\operatorname{lead}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\sh}{\operatorname{sh}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title[Packets and bitableaux]{A packet rule and a second tableau\\for Kronecker coefficients}
+\author{Wentao Li}
+\author[ChatGPT (OpenAI)]{ChatGPT (OpenAI)}
+\date{Research draft, December 12, 2026}
+\begin{document}
+\begin{abstract}
+We give a finite counting rule for arbitrary triples of partitions. The objects are three-dimensional tables that can occur as the largest member of a collection whose marked entries admit a specified grouping into packets of prime size. We construct a weight-preserving bijection from all three-dimensional tables to three semistandard tableaux and one such distinguished table. This yields the Schur expansion of the triple Cauchy product without assuming its positivity. On lexicographic bitableaux the construction gives a second recording tableau compatible with Harman and Wilson's bottom crystal. The grouping test is global. It encodes cancellation modulo a prime and can require factorially many tables. We do not obtain a polynomial-time verifier or membership in $\#\mathrm P$.
+\end{abstract}
+\maketitle
+
+\section{The rule}
+
+A board is a multiset of $n$ triples $(i,j,k)$ of positive integers. Its three margins are the multiplicities of the letters in each coordinate. We take a partition to be weakly decreasing and allow trailing zeros. An empty board is admitted once for $n=0$. Otherwise fix any prime $p>n$ throughout degree $n$, for instance the least such prime.
+
+We order boards with the same margins by the following comparisons, in succession.
+\begin{enumerate}
+\item Prefer a \emph{smaller} sum $\sum ij$.
+\item Next prefer a larger sum $\sum ik$, then a larger sum $\sum jk$.
+\item Finally sort the triples increasingly in lexicographic order and prefer the lexicographically larger list.
+\end{enumerate}
+Here preferred means \emph{larger} in the resulting order. Each sum counts occurrences. The order is preserved by adding the same multiset to both sides.
+
+Each occurrence on a board has one mark for each coordinate in which its letter $s$ exceeds one. The label of the mark records the axis, $s$, and the whole board after changing just that letter to $s-1$. Equal occurrences give separate marks. A packet consists of $p$ marks of identical label.
+
+\smallskip
+\noindent\textbf{Counting rule.}
+Given partitions $\mu,\nu,\lambda$ of $n$, count a board $H$ of these margins once if the following is possible. Take one copy of $H$ and between zero and $p-1$ copies of each smaller board of the same margins. Partition \emph{all} their marks into packets. Write $\K_p(\mu,\nu,\lambda)$ for the resulting set of boards. Choices of copies and groupings are witnesses only.
+
+\begin{thm}\label{main}
+For all triples of partitions of the same size,
+\[
+                  g_{\lambda\mu\nu}=|\K_p(\mu,\nu,\lambda)|.
+\]
+Every counted board gives a semistandard tableau of shape $\lambda$ by placing its pairs $(i,j)$ in row $k$ in increasing lexicographic order.
+\end{thm}
+
+\subsection{The correspondence behind the count}
+Use finite alphabets $[a],[b],[c]$ on the three axes. Let $\SSYT_d(\mu)$ be the tableaux of shape $\mu$ over $[d]$ with weak rows and strict columns. Write $\T_n$ for all boards of size $n$ on these alphabets. We construct the following bijection, preserving the three margins as tableau contents.
+\begin{equation}\label{triple}
+\T_n\ \longleftrightarrow\
+\bigsqcup_{\mu,\nu,\lambda\vdash n}
+\SSYT_a(\mu)\times\SSYT_b(\nu)\times\SSYT_c(\lambda)
+                  \times\K_p(\mu,\nu,\lambda).
+\end{equation}
+We use the symmetric-function definition of the coefficients, as requested in Stanley's Problem 10 \cite{Stanley}. In particular we start with
+\begin{equation}\label{cauchy}
+ [t^n]\prod_{i,j,k}(1-tx_i y_j z_k)^{-1}
+   =\sum_{\mu,\nu,\lambda\vdash n}
+      g_{\lambda\mu\nu}s_\mu(x)s_\nu(y)s_\lambda(z).
+\end{equation}
+The left side enumerates boards. Bijection \eqref{triple} computes each Schur coefficient by grouping outputs, independently of tensor-product multiplicities.
+
+The idea is to record one coordinate at a time. Each recording extracts an ordinary tableau and leaves a new board, on which one more family of marks can be packed. The difficulty is to preserve access to \emph{every} tableau as successive packet conditions accumulate. We resolve this by recoloring twice and showing that a matrix indexed by fillings has the required rank over every allowed prime.
+
+There is a more specific form. For a lexicographic bitableau $T$ of shape $\lambda$, write $i$ above $j$ in each box labelled $(i,j)$. Read the bottom entries by increasing top letter, within each group from the bottom row upward and from left to right. Call this word $w(T)$. In Section~\ref{sec:crystal} we give an algorithm
+\[
+                  T\ \longmapsto\ (P,Q,H),\qquad Q=P_{\rm row}(w(T)),
+\]
+where $P_{\rm row}$ denotes ordinary row insertion. For every pair of tableaux $P,Q$ of shapes $\mu,\nu$, exactly the labels $H\in\K_p(\mu,\nu,\lambda)$ occur, each once. This addresses the equal-fiber insertion question of Harman and Wilson \cite[pp.~20--21]{HW}. The second reading word is obtained from $P$.
+
+\smallskip
+\noindent\textbf{Two readings.} For example, the two bitableaux below have the same bottom insertion tableau. Each ordered pair in a box is written vertically.
+\[
+  \renewcommand{\arraystretch}{1.48}
+  D=\begin{array}{|c|c|}\hline
+     \substack{1\\1}&\substack{2\\1}\\\hline
+     \substack{1\\2}&\multicolumn{1}{c}{}\\\cline{1-1}
+  \end{array}
+  \qquad
+  E=\begin{array}{|c|c|}\hline
+     \substack{1\\1}&\substack{1\\2}\\\hline
+     \substack{2\\1}&\multicolumn{1}{c}{}\\\cline{1-1}
+  \end{array}
+  \qquad
+  \begin{array}{c|cc}
+      &w&v\\\hline
+    D&211&112\\
+    E&121&211
+  \end{array}
+\]
+The second word $v$ is the row word of the new tableau $P$. Its last letter already distinguishes these examples. We compute the grouping test for them next.
+
+\subsection{Scope}
+The distinction between a counting set and an efficient test is important here. The rule groups equal marks. The proof and implementation use linear elimination over $\F$. Thus modular cancellation is present in recognizing the objects, although each accepted board contributes one. In particular the result does not meet a definition of a positive rule that requires polynomial-time recognition, or one prohibiting cancellation inside the test. See Panova \cite[Problems 5.1 and 5.16]{Pan} and Lauda and Panova \cite[p.~1]{LP}. The latter give polynomially verifiable objects when one partition has two rows. Other related approaches include the spanning families of Amanov and Yeliussizov \cite{AY} and the alternating hook expansions of Campbell \cite{Camp}. Our main construction is the assignment of recording tableaux, which is stronger than taking leading coordinates of a kernel.
+
+\newpage
+\subsection{A small example}\label{ex}
+For $\mu=\nu=\lambda=(2,1)$ and $p=5$, there are five boards, in the order below. We abbreviate $(1,2,1)$ to $121$. The three numeric columns are the statistics in the comparison rule.
+\[
+\begin{array}{ccccc r}
+\toprule
+ &\text{triples}&\sum ij&\sum ik&\sum jk&\text{copies}\\
+\midrule
+ A&111,\ 112,\ 221&6&5&5&1\\
+ B&111,\ 111,\ 222&6&6&6&4\\
+ C&112,\ 121,\ 211&5&5&5&3\\
+ D&111,\ 122,\ 211&5&5&6&1\\
+ E&111,\ 121,\ 212&5&6&5&1\\
+\bottomrule
+\end{array}
+\]
+The boards carrying each of the six different labels are
+\[
+       ACE,\quad BD,\quad ACD,\quad BE,\quad AB,\quad CDE .
+\]
+The copy counts within each of these six sets sum to five. Conversely $BD,BE,AB$ force $D=E=A=-B$ modulo five, and $ACE$ forces $C=-2A$, writing a board for its multiplicity. Only $E$ can be the largest board of a nonempty admissible collection. Both $D$ and $E$ pass the two naive tests obtained by reading each letter after sorting by the other. The recording rule will distinguish them.
+
+In this example all six packet types are visible. The mark on axis one of the occurrence $211$ on $D$ produces $111,111,122$. The same label occurs on $B$, by marking $222$, and nowhere else. Taking one copy of $D$ and four of $B$ supplies the packet $BD$.
+
+\section{How to record one axis}\label{sec:algorithm}
+
+A pile is a collection of boards with multiplicities between $0$ and $p-1$. When combining piles, discard complete groups of $p$ identical copies. This is addition in the vector space over $\F$ on the boards. A pile is \emph{balanced} on a set of axes if all marks on those axes admit a partition into packets. No condition is made on other marks.
+
+Fix all margins and a set $J$ of already balanced axes. Let $W$ be the space of piles balanced on $J$. A leader is the largest board present in a nonempty pile in $W$. Write $\LL(W)$ for the set of leaders. For each leader one can normalize its multiplicity to one by repeating the pile an appropriate number of times and discarding groups of $p$. In particular balancing on all three axes gives exactly the counting rule.
+
+Choose one more axis, with alphabet $[d]$ and current content $\alpha$. The following procedure records a tableau and replaces a leader by one balanced on this extra axis.
+\begin{enumerate}
+\item For each balanced pile with specified leader $T$ of multiplicity one, independently recolor the chosen letter of every occurrence in each board in \emph{all} possible ways from $[d]$. An output consists of the new board $U$ and the array $R$ with $R_{ri}$ the number of old letters $i$ that became $r$. Equal occurrences are distinguishable when choosing colors.
+\item Group equal outputs into packets of $p$, retaining the remainder. Order the outputs by their new content $\eta$ in decreasing priority of the first letter, then the second and so on, using larger lexicographic content as larger. For equal content compare the lists
+\[
+ (R_{11},R_{12},\ldots,R_{1d}, R_{21},\ldots,R_{dd})
+\]
+lexicographically, again preferring larger. Break ties by the board order on $U$.
+\item Retain the greatest remaining output of the pile. Among the piles considered in Step 1 take the \emph{least} of these greatest outputs. It is a pair $(R,H)$. In row $r$ of $P$ put $R_{ri}$ copies of $i$ in increasing order. Return $(P,H)$.
+\end{enumerate}
+The recoloring with diagonal $R$ preserves the entire input pile, so there is always an output. The procedure is finite and uses no multiplicity information as input. In particular no choice of a representation basis or matching of two sets by their cardinalities is needed to run it.
+
+\begin{thm}[Recording one axis]\label{record}
+The procedure is a bijection from $\LL(W)$ to all pairs $(P,H)$ for which $P$ is semistandard of content $\alpha$ and $H$ is a leader balanced on the enlarged set of axes, with new margin $\sh P$ and the other margins unchanged.
+\end{thm}
+
+Two points require proof. The maximum of a recoloring must give a tableau, including strictness in its columns. Conversely \emph{every} tableau of the indicated shape must be available with \emph{every} allowed leader. Section~\ref{sec:fill} proves this second assertion by counting permutations of boxes.
+
+\begin{lem}[Matching two orders]\label{two}
+Suppose an injective linear map between spaces with ordered coordinates is given on a subspace $W$ of the source. Taking the least possible output leader for each fixed input leader gives a bijection from the leaders of $W$ to those of the image.
+\end{lem}
+\begin{proof}
+Process input leaders increasingly. Choose any vector of the next leader with coefficient one. Earlier vectors span all possible changes to it that preserve this normalization, by eliminating the greatest nonzero coordinate successively. If its output leader is already stored, add a multiple of that earlier vector to eliminate the collision. Continue until the leader is new. Injectivity excludes a zero output. Any nonzero combination of stored outputs has as its leader one of their distinct leaders. Adding it can never improve the new leader. The resulting list spans the image and has distinct leaders, proving both claims.
+\end{proof}
+
+This also describes an implementation. Process all boards increasingly, first merging collisions among their lists of marks on $J$ and carrying along the source piles. When the marks disappear, the source pile represents a new leader of $W$. Insert its recolorings using Lemma~\ref{two}. A collision requires adding between one and $p-1$ copies of a stored list. The script uses this procedure.
+
+\section{The upper bound on possible recordings}\label{sec:upper}
+
+We give the details over $\F$ to handle ordinary grouping of marks rather than rational weights. For a single axis, let $E_{rs}$ sum all ways of changing one letter $s$ to $r$, with occurrence multiplicity. Balance is the vanishing of $E_{s-1,s}$ for every $s>1$. Since $[E_{rs},E_{st}]=E_{rt}$ for distinct indices, it forces $E_{rs}=0$ on the pile whenever $r<s$. In the commutator the changes on different occurrences cancel in pairs.
+
+\begin{lem}[Two rows]\label{twoRows}
+Suppose a board consists of two rows of letters from an ordered alphabet, sorted within each row. Let $E$ move one letter from the second row to the first in all possible ways. Fix the row lengths $r,s$ and total letter multiplicities. In any order that strictly prefers a smaller letter above a larger one to their interchange, the leaders of $\ker E$ are exactly the arrays with strict columns and $r\ge s$.
+\end{lem}
+\begin{proof}
+Let $F$ move a letter back. Counting moves gives $[E,F]=(r-s)I$ on these rows. If $Ev=0$, then
+\[
+                 EF^qv=q(r-s-q+1)F^{q-1}v.
+\]
+For $r<s$ and $v\ne0$, take the least $q$ with $F^qv=0$. Then $1\le q\le r+1$, and both nonzero integer factors have absolute value at most $r+s<p$, a contradiction. Thus $E$ is injective for $r<s$. Use the diagonal bilinear pairing whose entry for a board is the product of its cell factorials, one factorial per letter per row. These entries are units. The moves $E,F$ are adjoint, since changing counts $(u,v)$ to $(u+1,v-1)$ gives $v(u+1)!(v-1)!=(u+1)u!v!$. For $r\ge s>0$ the reverse move on lengths $(r+1,s-1)$ is injective by interchanging rows, hence $E$ is onto.
+
+For $r\ge s$, the number of strict-column arrays equals the number of arrays of lengths $(r,s)$ less the number of lengths $(r+1,s-1)$, taking that last count as zero if $s=0$. To see this, match the arrays with a column violation to the arrays of lengths $(r+1,s-1)$. Read letters increasingly, taking bottom occurrences before top occurrences at a tie. Let a top occurrence open a parenthesis and a bottom one close it. Match as usual. Strict columns mean there is no unmatched closing parenthesis. Otherwise change the last unmatched closing parenthesis to an opening one. This preserves the tie convention and is reversed by changing the first unmatched opening parenthesis, which exists at the new lengths. Thus the strict arrays number exactly $\dim\ker E$.
+
+Finally take the product, by multiset union, of $\left(\begin{smallmatrix}x\\ y\end{smallmatrix}\right)-\left(\begin{smallmatrix}y\\ x\end{smallmatrix}\right)$ for each strict column $x<y$, and the leftover top entries. Each such pile is in the kernel by the product rule. Its leader is the given array, since sorting an inverted pair strictly increases the order. Distinct leaders and the count prove the lemma.
+\end{proof}
+
+Write $\Phi(Z)$ for recoloring with formal weights $z_{ri}$ attached to changes $i\mapsto r$. The coefficient of $Z^R=\prod_{ri}z_{ri}^{R_{ri}}$ is precisely the pile of output boards for profile $R$. Double coloring gives
+\begin{equation}\label{compose}
+                       \Phi(Z)\Phi(X)=\Phi(ZX).
+\end{equation}
+This identity holds over polynomial rings, with no evaluation on a finite set of scalars. Recolorings commute with moves on the other axes.
+
+Take a nonzero pile $v\in W$. Write $\eta$ for the largest new content appearing in $\Phi(Z)v$, and $f_\eta(Z)$ for the vector of terms of that content. Let $e_{rs}$ be a matrix unit. For adjacent $r<s$ the coefficient of $t$ in $\Phi(I+t e_{rs})$ is $E_{rs}$. By \eqref{compose} the content $\eta+e_r-e_s$ on the right of
+\[
+               \Phi(I+t e_{rs})\Phi(Z)v=\Phi((I+t e_{rs})Z)v
+\]
+vanishes identically, because it was absent before substitution. It follows that $E_{rs}f_\eta(Z)=0$. Thus every coefficient in $f_\eta$ is balanced on the new axis as well.
+
+Now use $I+t e_{sr}$ instead. The only possible first-order contribution on the left to content $\eta$ would come from the absent larger content. On the right the first-order term is
+\[
+                      \sum_i z_{ri}\,\partial_{z_{si}} f_\eta(Z)=0 .
+\]
+This is the two-row move on the exponent arrays. For the leading profile $R$, take a nonzero board coordinate of its coefficient and fix the other rows of the profile. The row-major comparison prefers the diagonal pair, so Lemma~\ref{twoRows} applies to each adjacent pair. Consequently $\eta$ is a partition and the recording has strict columns. The largest output board for $R$ is a leader with the stated balance. This proves necessity in Theorem~\ref{record}.
+
+\section{Why every recording occurs}\label{sec:fill}
+
+Let $h$ be a pile balanced on $J$ and on the new axis, with leader $H$ and new-axis content $\mu$, a partition. Let $\mu'_q$ be the length of column $q$ in its diagram. For a $d\times d$ matrix $Y$ put
+\[
+             D_\mu(Y)=\prod_{q=1}^{\mu_1}
+             \det Y_{[\,\mu'_q\,],[\,\mu'_q\,]} .
+\]
+This polynomial will control the highest output of two successive recolorings. The counting rule itself uses no determinants.
+
+\begin{lem}\label{top}
+The largest new content of $\Phi(Y)h$ is $\mu$. Its part of content $\mu$ equals $D_\mu(Y)h$.
+\end{lem}
+\begin{proof}
+For $r<s$, $\Phi(I+t e_{rs})h=h$ because the term of degree $j\ge1$ is $E_{rs}^j h/j!$. Changing $j$ different occurrences in sequence counts each choice $j!$ times, and $j\le n<p$. Thus upper unitriangular matrices fix $h$. Over the field of rational functions in the entries of $Y$ use Gaussian elimination to write $Y=LDU$ with $L,U$ unitriangular, lower and upper respectively, and $D$ diagonal. The diagonal factor contributes $\prod_i D_{ii}^{\mu_i}=D_\mu(Y)$, by the leading principal minors. The lower factor strictly decreases lexicographic content whenever any letter changes. This proves the polynomial identity.
+\end{proof}
+
+The next lemma is the point at which a possible loss of tableaux modulo $p$ has to be excluded. Merely counting the allowable profiles would give only an upper bound. We include the integer argument for the relevant Young symmetrizer identity \cite{Fulton}.
+
+\begin{lem}\label{rank}
+Let $Z,X$ be independent $d\times d$ matrices of indeterminates and fix content $\alpha$ of size $n$. In $D_\mu(ZX)$ retain terms with column totals $\alpha$ in $Z$, equivalently row totals $\alpha$ in $X$. Form the matrix of coefficients, with rows indexed by $Z$-monomials and columns by $X$-monomials. Its rank over $\F$ is at least the number of semistandard tableaux of shape $\mu$ and content $\alpha$.
+\end{lem}
+\begin{proof}
+Let $\mathcal R,\mathcal C$ be the groups permuting the boxes of $\mu$ within rows and columns, respectively. In the integer group ring of the symmetric group of the boxes put
+\[
+        A=\sum_{\rho\in\mathcal R}\rho,\qquad
+        B=\sum_{\gamma\in\mathcal C}\operatorname{sgn}(\gamma)\gamma .
+\]
+We first show that
+\begin{equation}\label{young}
+                 (AB)^2=m AB,\qquad m\in\mathbb Z,\quad m\mid n!.
+\end{equation}
+For any permutation $\pi$, $A\pi B$ is zero if two boxes of a column go into the same row. Swapping the two on the right and their images on the left pairs equal terms of opposite sign. Otherwise each column of height $s$ goes to rows $1,\dots,s$ in some order. Indeed row one needs a box from every column, then row two needs a box from every remaining column, and so on. Thus $\pi=\rho\gamma$ for some $\rho\in\mathcal R$, $\gamma\in\mathcal C$, and $A\pi B=\operatorname{sgn}(\gamma)AB$. Expanding the middle $BA$ proves the scalar identity. Left multiplication by $AB$ on the rational group ring has trace $n!$, since only the identity belongs to both groups. The scalar cannot vanish, since a square-zero operator has trace zero. The identity now gives $m\,\operatorname{rank}(AB)=n!$ in this regular action. In particular $m$ is a unit modulo $p$.
+
+Work next on the vector space on all fillings of $\mu$ of content $\alpha$ by letters in $[d]$, with box permutations acting by permuting places. We have
+\[
+               \operatorname{rank}(ABA)=\operatorname{rank}(AB)
+\]
+because $ABA$ factors through $AB$ on the left, and $(ABA)B=m AB$ in this action. For a filling $S$, write $R(S)_{ri}$ for the number of $i$'s in row $r$. The vector $AB S$ has constant coefficients on each row orbit. For semistandard $S$ its largest orbit in row-major profile order is that of $S$ itself. In each column the smallest letter must occupy the first row to maximize the profile, then the next smallest goes into the second row, and so on. Equivalently, sorting any inverted pair strictly increases the profile. The coefficient per filling in that orbit is $\prod_{ri}R(S)_{ri}!$, a unit. Distinct semistandard fillings have distinct profiles. Their vectors $AB S$ are therefore independent.
+
+It remains to identify the coefficient matrix. With $r(u)$ the row of a box $u$ and $B_{S,T}$ the entries of the signed column sum, ordinary determinant expansion gives
+\[
+ D_\mu(ZX)=\sum_{S,T} B_{S,T}
+      \prod_{u} z_{r(u),S(u)}
+      \prod_{u} x_{T(u),r(u)} .
+\]
+Indeed expand one column determinant at a time and choose an intermediate letter for each factor of the matrix product. Keeping content $\alpha$ restricts both fillings as above. The coefficient at profiles $R,S'$ is the sum of the entries of $B$ over the corresponding pair of row orbits. In $ABA$ this sum is repeated for each pair of fillings in those orbits and multiplied by their two row stabilizer sizes. These sizes are products of factorials of cell counts, hence units. Repeating rows and columns and multiplying them by units preserves rank. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{record}]
+Consider the coefficients in $X$ of $\Phi(X)h$ with new content $\alpha$. They belong to the original space $W$, since all previously imposed moves commute with the coloring. Recolor each coefficient by $Z$. By \eqref{compose} and Lemma~\ref{top}, none has a term above content $\mu$, and their parts at content $\mu$ are the corresponding $X$-coefficients of
+\[
+                              D_\mu(ZX)\,h .
+\]
+Consequently the space of scalar polynomials in $Z$ multiplying $h$ here has dimension at least the number of semistandard tableaux of shape $\mu$ and content $\alpha$, by Lemma~\ref{rank}. Each nonzero such polynomial arises at the greatest content of a recolored pile. By Section~\ref{sec:upper} its greatest profile must be one of exactly those tableaux. A space of dimension $k$ has $k$ distinct possible leaders, by elimination. Hence every tableau occurs, in every case with leading board $H$.
+
+The full recoloring map is injective by its diagonal term. Lemma~\ref{two} therefore assigns each of these possible output leaders to exactly one input leader, as claimed.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{triple} and Theorem~\ref{main}]
+Start with no axes balanced. Every board is a leader. Apply Theorem~\ref{record} on axis three, then two, then one, saving the recorded tableau each time. At each step the saved tableau has the original content of that axis, and its shape becomes the new margin there. The other margins do not change. The final leader admits precisely the grouping specified by the counting rule. Reversing the three bijections proves \eqref{triple}. Summing weights and comparing with \eqref{cauchy} proves the count, taking each alphabet at least $n$ to see every shape.
+
+For the tableau assertion, the following sorting observation will also be used below. If marks on an axis are balanced, sort the pairs of the other two letters in each row indexed by that axis. Use the following label orders.
+\[
+\begin{array}{ccl}
+ \text{axis}&\text{row index}&\text{label order}\\
+ \midrule
+ 3&k&i\text{ increasing, then }j\text{ increasing}\\
+ 2&j&i\text{ decreasing, then }k\text{ increasing}\\
+ 1&i&j\text{ decreasing, then }k\text{ increasing}
+\end{array}
+\]
+For each line the board order prefers the smaller label in the earlier row. For instance, for axis two a larger $i$ in the earlier row minimizes $\sum ij$, and in a tie a smaller $k$ there maximizes $\sum jk$. For axis three the priorities are $\sum ik$ and then $\sum jk$. For axis one they are $\sum ij$ and then $\sum ik$ with the prescribed directions. Fix everything outside a pair of adjacent rows of the leading board, as well as the combined label multiplicities in those rows. The move between the rows respects this splitting. Lemma~\ref{twoRows} forces strict columns. The third-axis assertion is the claimed semistandardness.
+\end{proof}
+
+\section{The second reading word}\label{sec:crystal}
+
+Write $\B_\lambda(a,b)$ for semistandard tableaux of pairs in $[a]\times[b]$ ordered lexicographically. Encode a box $(i,j)$ of row $k$ by the triple $(i,j,k)$. For these tableaux, row numbers are determined from the board and order within a row is prescribed. A word is \emph{ballot} here if every suffix contains at least as many $r$'s as $r+1$'s for each $r$.
+
+\begin{lem}\label{double}
+Leaders balanced on axes two and three, of margins $(\alpha,\nu,\lambda)$, correspond exactly to $T\in\B_\lambda(a,b)$ of weights $(\alpha,\nu)$ with $w(T)$ ballot.
+\end{lem}
+\begin{proof}
+The sorting observation gives inclusion. In fact when $w(T)$ is read backward the labels $(i,k)$ are traversed in the second line of the table, with larger $j$ first at each tie. The prefix inequalities for $j,j+1$ are equivalent to strict columns between those rows, just as in Lemma~\ref{twoRows}.
+
+For equality, record axes three and two in \eqref{triple}, leaving the third recording step undone. The number of leaders in the statement is the coefficient of $x^\alpha s_\nu(y)s_\lambda(z)$ in the triple product of \eqref{cauchy} at degree $n$. By ordinary Cauchy on the alphabets $(x_i y_j)$ and $(z_k)$, it equals the coefficient of $x^\alpha s_\nu(y)$ in $s_\lambda[(x_i y_j)]$. The bottom crystal of Harman and Wilson \cite[Theorem 2 and \S4]{HW} gives exactly this count. In detail, fixing the top entries leaves a skew semistandard tableau for each top letter. Their row words concatenate to $w(T)$. The ordinary tensor product of skew tableau crystals decomposes into straight tableau crystals, one for each ballot word with its given filling. Thus the inclusion is an equality.
+\end{proof}
+
+\begin{thm}[Bitableau correspondence]\label{bit}
+There is a weight-preserving bijection
+\[
+ \B_\lambda(a,b)\ \longrightarrow\
+ \bigsqcup_{\mu,\nu\vdash n}
+       \SSYT_a(\mu)\times\SSYT_b(\nu)\times\K_p(\mu,\nu,\lambda)
+\]
+whose second tableau is obtained by ordinary insertion of $w(T)$. It intertwines the bottom crystal with the second factor.
+\end{thm}
+\begin{proof}
+Apply the bottom raising operators to $T$ until reaching the highest element $T_0$ of its component. Explicitly, for letters $r+1,r$ in the bottom word, view $r+1$ as an opening and $r$ as a closing parenthesis. Match in the usual way, ignoring other letters. Change the leftmost unmatched opening to $r$ whenever possible. By the skew tableau tensor product rule \cite{HW,BS}, this process stays in the bitableaux and has a unique final element in each component. On that component $Q=P_{\rm row}(w(T))$ runs bijectively over the straight tableaux of shape $\nu$, the bottom weight of $T_0$. This is the standard word-crystal form of row insertion, with $T_0$ corresponding to the tableau of constant rows $1,2,\dots$.
+
+Apply Theorem~\ref{record} to the board of $T_0$ on axis one with $J=\{2,3\}$, as allowed by Lemma~\ref{double}. It returns $(P,H)$ with $P$ of the original top content and $H\in\K_p(\sh P,\nu,\lambda)$. Each step is bijective with the stated output. The bottom operations affect only $Q$.
+\end{proof}
+
+The row word of $P$, from the bottom row upward, is a second word $v(T)$ on the top entries. It is a rearrangement of those entries. If an ordering of actual boxes is wanted, use the next unused box of the requested letter in row order. This reading can depend on the entire bitableau. Top operations are performed on $P$ and transported back by the bijection. They commute with the prescribed bottom operations because they act on different factors. This gives a product crystal in the sense of \cite[p.~11]{HW}. It does not assert a fixed permutation of boxes or a single-box top move.
+
+Both $w(T)$ and $v(T)$ are ballot exactly at the highest elements of the product. These elements of weights $(\mu,\nu)$ are precisely the counted boards. Indeed, if a leader already admits a fully balanced pile, Lemma~\ref{top} gives greatest new content $\mu$ for that pile, with diagonal profile and the original leader. The diagonal term is present for every candidate pile, so the least possible maximum is exactly this output. Conversely a ballot row word of $P$ forces $P$ to have constant rows. Its diagonal profile preserves the input pile and hence its leader. In Section~\ref{ex} the two bottom-highest boards $D,E$ receive top tableaux of respective rows $(112)$ and $(11,2)$. The second words are $112$ and $211$, and only the latter is ballot.
+
+\section{Addition, certificates and size}\label{sec:size}
+
+\begin{prop}\label{add}
+If $H,H'$ are accepted for the same prime $p$ and their total size is below $p$, their multiset union is accepted for the sum of the margins.
+\end{prop}
+\begin{proof}
+Take all pairs of boards from the two witnessing piles and unite the boards in each pair, keeping their occurrences distinct. Marks from the first pile can be packed by keeping the second board fixed, and conversely. A group of $p$ identical boards can then be removed, since it contributes a multiple of $p$ to every label. The largest union occurs exactly once by compatibility of the order with addition.
+\end{proof}
+
+Thus adding a fixed accepted board gives an injection. More generally if the two sets have positive sizes $r,s$, add the least board of the second set to each board of the first in order, then the greatest board of the first to the remaining $s-1$ of the second. This gives $r+s-1$ strictly increasing boards in the summed margins. Take $p$ above the total size before computing both sets. No assumption of prime independence of individual boards is required.
+
+\subsection{Two kinds of certificate}
+A failing candidate $T$ has a dual certificate. Take the mark labels that arise on boards at most $T$. Choose between zero and $p-1$ copies of each label. For every copy, place one token on a board for each of its marks of that label. One can group the tokens separately on each board into packets of $p$, leaving just one extra token on $T$ and none elsewhere.
+
+To verify the alternative, let $M$ have the boards up to $T$ as columns and their mark labels as rows, with the incidence multiplicities as entries. Success asks for a vector in $\ker M$ with $T$-coordinate one over $\F$. Failure says that the coordinate functional vanishes on $\ker M$, so it is a linear combination of the rows. The coefficients give exactly the dual certificate. This identifies the role of finite-field elimination in the rule.
+
+\subsection{An unavoidable large witness for this test}
+Take margins $((1^n),(1^n),(n))$. The boards are the permutations $\pi$ written as $(i,\pi(i),1)$. Each mark on axis one has exactly two possible source boards, interchanged by swapping the values at adjacent positions. Thus the multiplicities of adjacent permutations in a balanced pile sum to zero modulo $p$. Adjacent swaps connect all $n!$ boards. Any nonempty witness needs every one of them. Conversely assigning multiplicity one to the parity of the largest board and $p-1$ to the opposite parity satisfies the axis-one and axis-two conditions, and axis three has no marks. Exactly one leader is counted.
+
+Even with unary input the literal witness is factorial in size. The parity description itself is short, so this gives no lower bound against succinct certificates.
+
+\subsection{Fewer recolorings}
+An old letter $i$ need only take colors $1,\ldots,i$. The greatest profile of \emph{every} nonzero input pile records a semistandard tableau, so a letter in row $r$ is at least $r$. Thus the restriction preserves all terms of every greatest profile and hence every subsequent minimum.
+
+\subsection{Recovering a preimage}
+Recover the input margins by replacing the recorded shape by the tableau's content. Run the insertion of Section~\ref{sec:algorithm} on this fiber and look up the output profile and board. Lemma~\ref{two} gives exactly one source leader. For \eqref{triple} repeat in reverse axis order. For Theorem~\ref{bit}, undo the top recording once. A path from the constant-row tableau to $Q$ in its ordinary tableau crystal then specifies the bottom lowering moves on $T_0$. The crystal isomorphism makes the answer independent of path.
+
+\newpage
+\section{Worked output and reproducibility}
+Consider the staircase of size six, with $\mu=\nu=\lambda=(3,2,1)$. Here $p=7$. The following table lists all the contributing boards. The last two columns give sizes for one witness per board produced by elimination. Repetitions contribute to the copy count. Each copy has nine marks.
+\[
+\begin{array}{@{}lrr@{}}
+\toprule
+\text{Largest board} &\text{Copies}&\text{Packets}\\
+\midrule
+111\ \ 121\ \ 132\ \ 211\ \ 223\ \ 312&602&774\\
+111\ \ 121\ \ 132\ \ 211\ \ 222\ \ 313&462&594\\
+111\ \ 121\ \ 131\ \ 212\ \ 222\ \ 313&1106&1422\\
+121\ \ 121\ \ 132\ \ 211\ \ 213\ \ 312&462&594\\
+121\ \ 121\ \ 132\ \ 211\ \ 212\ \ 313&595&765\\
+\bottomrule
+\end{array}
+\]
+For example, the first board has rows $(11,12,21)$, $(13,31)$ and $(22)$ in pair notation. Running \texttt{python demo.py 3,2,1 3,2,1 3,2,1 --witness} prints the full collections and checks the multiplicity of every label.
+
+The programs accompanying this paper use only integer arithmetic and exact fractions. They compare the grouped-mark rule with the independent character sum, obtaining symmetric-group characters from the Frobenius alternant. All ordered partition triples through size four were checked, and through size six when each partition has at most three rows, using the first two primes above each size. For $(3,2,1)$ on all axes and $p=7$, there are 391 boards, 22 bottom-highest bitableaux, 18 passing both naive readings, and five accepted boards.
+
+The second check enumerates the bitableaux for both alphabets of size three and shapes of at most three rows through size five. It checks all fibers, including empty ones, and commutation of the two sets of operators including undefined edges. The third check enumerates piles directly on small inputs, independently of elimination. A fourth checks the three successive recordings in \eqref{triple} on every board for alphabets of size two through degree five and alphabets of sizes $(3,2,2)$ in degrees two through four. These checks illustrate the constructions. The arguments in Sections 2--5 establish the uniform statements.
+
+\smallskip
+\noindent\textbf{Provenance.} This draft was produced in Wentao Li's research project. ChatGPT developed the construction, proofs, and checking programs in this session. The bottom crystal and the insertion question are due to Harman and Wilson.
+
+\begin{thebibliography}{9}
+\bibitem{AY} A. Amanov and D. Yeliussizov,
+\emph{Highest weight vectors of tensors}, version 2, 2026. \arx{2504.15413}.
+\bibitem{BS} D. Bump and A. Schilling,
+\emph{Crystal Bases. Representations and Combinatorics}, World Scientific, 2017.
+\bibitem{Camp} J. M. Campbell, \emph{Kronecker coefficients via the Giambelli identity for Schur functions}, 2026. \arx{2604.23286}.
+\bibitem{Fulton} W. Fulton, \emph{Young Tableaux. With Applications to Representation Theory and Geometry}, London Mathematical Society Student Texts 35, Cambridge University Press, 1997.
+\bibitem{HW} N. Harman and A. N. Wilson, \emph{Kronecker coefficients, crystals, and bitableaux}, 2025. \arx{2507.14026}. See also \href{https://arxiv.org/pdf/2507.14026v1\#page=20}{pp.~20--21}.
+\bibitem{LP} A. Lauda and G. Panova, \emph{Two-row Kronecker coefficients via Gaussian forests}, 2026. \arx{2612.11653}.
+\bibitem{Pan} G. Panova, \emph{Computational complexity in algebraic combinatorics}, 2023. \arx{2306.17511}.
+\bibitem{Stanley} R. P. Stanley, \emph{Positivity problems and conjectures in algebraic combinatorics}, in \emph{Mathematics: Frontiers and Perspectives}, American Mathematical Society, 2000, 295--319. \href{https://math.mit.edu/~rstan/papers/problems.pdf\#page=14}{Author's version, Problem 10}.
+\end{thebibliography}
+\end{document}

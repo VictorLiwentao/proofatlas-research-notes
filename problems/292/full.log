@@ -1,0 +1,5 @@
+full map n=1, inputs=18, pairs including zero=18, bottom arrows=72, squares=288
+full map n=2, inputs=162, pairs including zero=324, bottom arrows=648, squares=2592
+full map n=3, inputs=978, pairs including zero=2166, bottom arrows=3912, squares=15648
+full map n=4, inputs=5310, pairs including zero=12168, bottom arrows=21240, squares=84960
+full map n=5, inputs=24174, pairs including zero=47610, bottom arrows=96696, squares=386784

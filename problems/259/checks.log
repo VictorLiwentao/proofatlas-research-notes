@@ -1,0 +1,9 @@
+Gaunt product vs intrinsic derivatives: 25/25 curvature coordinates.
+Hermite paths vs Gaussian moments: 25 linear blocks, 25 squares and reward agree.
+First matrix at K = 0, diagonal: [-17181016/51597, -93572422/51597, -69676592/51597, -60413776/154791, -60413776/154791, -60413776/154791]
+K coordinates (1, 0, 0, 0) give s_1 = 0.
+K coordinates (1, 0, 0, 1/2) give s_1 = 0.
+K coordinates (-1, 0, 0, 0) give s_1 = 0.
+Floor > 1 with mean curvature-function coefficient -1 and no first harmonics.
+Round sphere s_64 lower bound, from a polynomial density, exceeds 1143297249/1600000000
+All exact checks passed.

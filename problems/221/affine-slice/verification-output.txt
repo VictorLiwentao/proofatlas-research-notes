@@ -1,0 +1,21 @@
+BBBRRR......
+.RBRRR......
+BBBRRR......
+...BBBRRR...
+....RBRRR...
+...BBBRRR...
+......BBRRRR
+.......RBRRR
+......BBRRRR
+RRR......BBR
+RRR.......RB
+RRR......BBR
+12 + 12 vertices, 68 edges. All 8,190 nonempty Hall tests passed (slack 3, capped at 12).
+Numbers of perfect matchings at costs 0, 1, 2: [16, 32, 48]
+One exact-two permutation: (0, 1, 2, 3, 4, 5, 6, 8, 7, 9, 11, 10)
+All 67 coefficients vanish over Z. Three nonzero profile contributions have ratio -2 : 1 : 1.
+Control: exchanging row labels 0 and 1 gives a nonzero polynomial, P(1) = 3202129768468027695054626004046095240187084800000000000000
+Degree 1: one even permutation cycle of length 2, maximum label 1, all moments zero.
+Degree 2: one even permutation cycle of length 8, maximum label 12, all moments zero.
+Degree 3: one even permutation cycle of length 106, maximum label 384, all moments zero.
+Degree 4: one even permutation cycle of length 3256, maximum label 30720, all moments zero.

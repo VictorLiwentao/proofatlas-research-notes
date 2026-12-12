@@ -1,0 +1,10 @@
+mycielski.pdf compiled without warnings.
+graph-limits.pdf compiled without warnings.
+delay.pdf compiled without warnings.
+perturbation.pdf compiled without warnings.
+universality.pdf compiled without warnings.
+Delay: 792,576 two-block comparisons and 625 C5 messages passed.
+Lattices: 60 matrices, 49,044 nonempty principal minors passed.
+Graph limits: 2,343 layer-deletion maps passed. Shift covers through N=9 passed.
+Mycielski: exact binomial, rational bounds and all 2,047 shifted minors passed.
+Universality: 400 slice-rank estimates and parity obstruction passed.

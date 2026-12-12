@@ -1,0 +1,9 @@
+flat-faces.pdf compiled without warnings.
+interfaces.pdf compiled without warnings.
+small-intervals.pdf compiled without warnings.
+Last-visit displacement and index bounds on 262144 walks with mesh choices, 67716 with deleted marks.
+Exact block likelihood, second moment and sequential domination on 3060 configurations.
+Four edge-disjoint detours of lengths 1, 3, 3 and 9.
+Explicit speedup witness checked using rational bounds. Bulk R = 8, D = 361, exponent = 2166.
+Circuit moment constants checked by a convergent-series bound.
+Small-interval covariance identity and inequality passed 120 exact tests on 128 edge assignments apiece.

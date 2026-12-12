@@ -1,0 +1,233 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,tikz,xcolor}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.62in,headheight=14pt,headsep=.24in,centering]{geometry}
+\usepackage[expansion=false]{microtype}
+\definecolor{ink}{HTML}{134B70}
+\definecolor{rust}{HTML}{A24825}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\nn}[1]{\lVert #1\rVert_\infty}
+\newcommand{\Sph}{\mathcal S}
+\newcommand{\D}{\mathcal D}
+\newcommand{\PiN}{\mathcal P_n}
+\newcommand{\mc}{\mathfrak m}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\setlength{\emergencystretch}{1.3em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\hypersetup{pdftitle={Certifying strict speedup at a planar interface},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\axis}{\mathcal I}
+\newcommand{\T}{T^{*}}
+\newcommand{\cmin}{c_{\rm b}}
+\begin{document}
+\title[Strict speedup at a planar interface]{Certifying strict speedup\\ at a planar interface}
+\author{Wentao Li}
+\author[ChatGPT (OpenAI)]{ChatGPT (OpenAI)}
+\date{Research draft, December 11, 2026}
+\begin{abstract}
+We give a necessary and sufficient test for independent edge weights on two half-planes and their separating column to produce faster vertical travel than either homogeneous medium. Each positive instance admits a witness consisting of finitely many strict probability inequalities on finite graphs. The tests also give two-sided approximations of the interface time constant and weak continuity without tail assumptions. Strict speedup is also equivalent to a uniform positive density of interface visits on every sufficiently cheap simple path. The proof uses circuit representatives for upper bounds, a last-visit argument for lower bounds and disjoint excursion estimates for the density assertion.
+\end{abstract}
+\maketitle
+\section{Two questions and one criterion}
+Let $\axis=\{0\}\times\Z$. Give each unoriented nearest-neighbour edge of $\Z^2$ an independent finite weight in $[0,\infty)$. Use $F_-$ if an endpoint has negative first coordinate, $F_+$ if an endpoint has positive first coordinate, and $F_0$ on the remaining edges. Write $T$ for passage time and $\tau(P)$ for the cost of a finite path with multiplicity. Define
+\[
+ c=\lim_{n\to\infty}T(0,ne_2)/n \quad \text{in probability},\qquad
+ \cmin=\min(c_-,c_+),
+\]
+where $c_i$ denotes the homogeneous vertical time constant of $F_i$. Existence and finiteness are proved below. Our question is when $c<\cmin$. It describes the vertical pyramid of \cite[Theorem 1.4]{ADS} in the ordinary nondegenerate shape setting. The formulation in costs includes zero time constants.
+
+Ahlberg, Damron and Sidoravicius \cite[Introduction]{ADS} ask for the pairs giving strict speedup when $F_0=F_+$, and separately for the column laws giving strict speedup when $F_-=F_+$. The first question is also \cite[Question 38]{ADH}. We give a countable union of explicit finite tests. The finite graphs can be large, and there is no asserted stopping rule when equality holds.
+
+\subsection{The tests}
+Use $\nn{\cdot}$ for sup norm. Fix $C=10^{12}$ and $B(r)=20000r\,2^{-r}$ for $r=8,16,32,\ldots$. Search the following parameters.
+\begin{itemize}
+\item Choose rational $K\ge1$ with $F_i([0,K))>9/10$ for all three laws. Choose rationals $0<q_0<q$, a listed radius $r$, and positive integers $m,b$ with $m>5r$ and $b\ge m+2$. In $[-b,b]^2$ compute
+\[
+ u=\Prob(\text{there is no path from }0\text{ to }me_2
+                \text{ of cost }<q_0m).
+\]
+Require
+\begin{equation}\label{up}
+ q_0+1000Kr^2/m+CK\sqrt{u+2B(r)}<q .
+\end{equation}
+\item For each homogeneous law $F_i$, $i=-,+$, choose rational $\delta>0$ and positive integers $H,\ell$ with $H\ge4q/\delta$. Set
+\begin{equation}\label{param}
+ R=H\ell,\quad D=(2H+3)^2,\quad
+ \theta=\frac{\delta}{2(q+\delta)},\quad
+ \beta=(4D)^{-\lceil D/\theta\rceil}.
+\end{equation}
+Let $C_0=\{0,\ldots,\ell-1\}^2$ and $C_0^+$ be its sup-norm enlargement by $R$. Require
+\begin{equation}\label{lo}
+ \Prob_i\left(\begin{array}{l}
+ \exists x\in C_0,\ y\in C_0^+,\ \nn{y-x}=R,\ \text{and a path in }C_0^+\\
+ \text{from } x \text{ to } y \text{ of cost }\le q(y_2-x_2)+\delta R
+ \end{array}\right)<\beta .
+\end{equation}
+\end{itemize}
+
+\begin{theorem}\label{main}
+For arbitrary $F_-,F_+,F_0$ as above, $c\le\cmin$. The following conditions are equivalent.
+\begin{enumerate}
+\item $c<\cmin$.
+\item Some choice passes all the tests.
+\item For some $v>c$, $\alpha>0$ and $\gamma>0$, for all sufficiently large $n$ the probability that a simple path from $0$ to $ne_2$ has cost $\le vn$ and at most $\alpha n$ visits to $\axis$ is at most $e^{-\gamma n}$.
+\end{enumerate}
+When $c=\cmin$, for each $v>c$ there exist with probability tending to one simple paths of cost $\le vn$ with $O(\log^2 n)$ interface visits.
+\end{theorem}
+
+The tests are inequalities in product measures of events on explicitly given finite graphs. Simple paths suffice, so these events are finite Boolean combinations of rational linear inequalities. The constants are deliberately conservative.
+
+\begin{corollary}\label{open}
+The strict-speedup triples form a weakly open set in the product of the three spaces of laws. For rational finite-support laws one can enumerate certificates by rational arithmetic.
+\end{corollary}
+\begin{proof}
+The failure event in the upper test and the event in \eqref{lo} are closed in the finite weight coordinates. Their probabilities are upper semicontinuous by weak convergence of finite products. The mass test uses a relatively open interval. Take the union of the strict tests. For rational data square \eqref{up} after checking positivity of the right side minus the first two terms.
+\end{proof}
+
+\section{Circuit representatives and the upper test}
+We make quantitative the regularization suggested in \cite[Remark 1.3]{ADS}. Call edges of weight $<K$ open. Fix a vertex $z$ and dyadic $r\ge8$. Require an open circuit about $z$ in the square annulus of inner radius $r$ and outer radius $2r$, and an open left-right crossing of
+\[
+ z+[0,5r]\times[-r/2,r/2] .
+\]
+More explicitly the circuit comes from the four long crossings of $[-2r,2r]\times[r,2r]$ and its rotations, translated by $z$. The four crossings intersect at the corners and contain a simple circuit enclosing the open inner square. Choose paths by a fixed translated ordering. The horizontal crossing starts inside the inner square and ends beyond the circuit of radius $2r$ (whose outer radius is $4r$). It also crosses the circuit at scale $r$ of any neighbouring vertex. Each path can be taken simple.
+
+For clarity, failure of one rectangle gives a dual closed crossing of length at least $r-1$, starting from at most $10r$ possible boundary positions. The union bound over self-avoiding paths, with at most $4\cdot3^{j-1}$ possibilities at length $j$, shows that the failure probability of any of the five rectangles is $\le10^4r\,2^{-r}$. This bound uses only independent closed probabilities $\le1/10$. Summing over all larger dyadic scales including $r$ bounds the probability of any failure by $B(r)$.
+
+Let $U_z$ be the least listed scale from which every test succeeds. It is finite almost surely. Take $z^*$ to be a fixed translation-covariant vertex of the circuit at $U_z$ and put $\T(x,y)=T(x^*,y^*)$. The choice need not be local. For neighbours $x,y$ with $R=\max(U_x,U_y)$ the circuits at successive scales can be joined along the specified horizontal crossings up to $R$, and then to each other at $R$. The paths between representatives stay within $6R$ in sup norm of $x$ and have length $\le1000R^2$. Indeed each circuit has at most $(4r+1)^2$ edges and each crossing at most $(5r+1)(r+1)$, and the sum of the squared dyadic scales through $R$ is $\le4R^2/3$. Thus
+\[
+ \|\T(x,y)\|_2\le CK,\qquad
+ \E U_x^4\le 8^4+\sum_{r=8,16,\ldots}(2r)^4 B(r)<10^{12}.
+\]
+The last estimate follows, for example, by bounding the sum by the series over all positive integers and using $r^5\le120\binom{r+4}5$. The chosen joining walks have the same $L^2$ bound $C$ on length.
+
+Vertical shifts act ergodically on the independent field. The subadditive ergodic theorem \cite{Kingman} gives almost sure and $L^1$ convergence of $\T(0,ne_2)/n$ to the infimum of its normalized means. The difference from $T(0,ne_2)$ is bounded in absolute value by the two endpoint connection costs. Each is finite almost surely with a fixed distribution, so the normalized difference tends to zero in probability. This proves the asserted limit and gives
+\begin{equation}\label{king}
+ c\le \E\T(0,me_2)/m,\qquad \|\T(0,me_2)\|_2\le CKm.
+\end{equation}
+In a homogeneous medium the same proof works in any integer direction. Subadditivity, translation invariance and the linear bound give the continuous seminorm $\mu_i$ on real vectors by rational extension. Reflection and coordinate symmetry imply $\mu_i(x)\ge c_i\nn x$.
+
+Suppose the upper test passes. Except with probability $\le u+2B(r)$ both representative scales are at most $r$ and a successful box path exists. Since $m>5r$ this path must cross both representative circuits in order. Attaching to the two representatives along their circuits costs at most $1000Kr^2$. Use Cauchy--Schwarz on the complement and \eqref{king} to obtain $c<q$. Conversely if $c<q$, choose $q_0$ strictly between them, fix $K$, take $r$ large, then $m$ large. By convergence in probability the probability of failure without a box restriction tends to zero. Every successful path is finite, so increasing $b$ makes the finite failure probability arbitrarily close to the unrestricted one. This proves completeness of \eqref{up}.
+
+\section{The lower test}
+The following argument specializes the last-visit construction in our radial tests \cite{radial}. Work in one homogeneous medium. Call a cell $C_j=\ell j+C_0$ bad if the translate of the event in \eqref{lo} occurs. Cells of one index color modulo $2H+3$ in each coordinate have disjoint enlarged boxes and independent events. For any sequence of $k+1$ distinct cells starting at the origin cell and taking index steps of sup norm at most $H+1$, if at least $\theta k$ of its first $k$ cells are bad then some color has at least $\theta k/D$ bad cells. For a given sequence a union over subsets of the $k$ positions all of one color bounds the probability by $2^k\beta^{\theta k/D}$. Summing over the at most $D^k$ sequences gives at most $2^{-k}$. Almost surely every sufficiently long sequence has fewer bad cells.
+
+Mark the initial vertex of any path from 0 to $ne_2$, then successive first exits to sup distance $R$ from each mark. Starting with the last mark in the origin cell, retain the exit piece to its next mark, skip ahead to the last mark in that new cell, and repeat until the last mark of the path. The retained start cells and terminal cell are distinct and obey the step bound. If $d_i$ are the $k$ retained displacements, then
+\[
+ \nn{ne_2-\sum_i d_i}\le(k+1)\ell+R.
+\]
+There is an initial within-cell gap, a gap per join, and a final remainder of norm less than $R$. Thus $k\to\infty$ uniformly in the path. A good piece costs at least $q(d_i)_2+\delta R$. Replacing this bound by zero at a bad start loses at most $(q+\delta)R$. Discarded costs are nonnegative. Almost surely for all large $n$ every path costs at least
+\[
+ qn-q((k+1)\ell+R)+kR(\delta-\theta(q+\delta))\ge qn-q(\ell+R).
+\]
+Convergence in probability implies $c_i\ge q$.
+
+Conversely if $q<c_i$ choose $0<\delta<(c_i-q)/2$ and fix $H$ as in \eqref{param}. For each pair in \eqref{lo} the threshold is a fixed linear amount below $\mu_i(y-x)$ by symmetry. The full-lattice lower-deviation estimate \cite[Proposition 2.2, (2.5)]{ADS} is exponentially small in $R$, with no tail moment condition. There are only $O_H(R^3)$ pairs. Hence \eqref{lo} passes for large $\ell$. Taking $q$ strictly between $c$ and $\cmin$ proves the equivalence of the first two conditions.
+
+We will use one consequence. The homogeneous constant is continuous for weak convergence of laws. The proof of \eqref{up} with all three laws identical characterizes $c_i<q$ by open tests. For $c_i>q$ use \eqref{lo} with any rational $q'$ strictly between them and take the union over $q'>q$. This also gives $c_{F+\eps}\to c_F$ as the deterministic additive shift $\eps$ decreases to zero, including $c_F=0$.
+
+\section{Excursions and visits}
+\subsection{A cheap path in the faster half-plane}
+Select the faster side, say the right one. We prove for any $v>c_+$ that with probability tending to one a path costs at most $vn$ and has $O(\log^2 n)$ visits. Fix $\eta>0$ with $c_++4\eta<v$. By continuity take a positive shift $\eps$ so the homogeneous right law with $\eps$ added has constant $c'\le c_++\eta$.
+
+Put $h=\lceil\delta n\rceil$ for a small fixed $\delta>0$. Join $0$ to $he_1$ by joining successive circuit representatives horizontally, including the original endpoint connections. Make the translated construction at height $n$. The four endpoint costs divided by $n$ tend to zero in probability. For the two off-axis endpoints this follows uniformly in their locations because $\Prob(U_z>r)\le B(r)$ and on $U_z\le r$ a connection costs at most the total weight in a fixed-radius box. The three laws are tight. The two horizontal chains between representatives have total expected cost at most $2CK h$. Thus the limsup of the probability of exceeding $\eta n$ on those chains is at most $2CK\delta/\eta$.
+
+For the visit bound take a dyadic $r$ between $\log^2 n$ and $2\log^2 n$ for large $n$. With probability tending to one every representative scale on either chain is at most $r$ by a union bound. Use direct local coordinate routes for the endpoint connections. All axis visits lie within $6r$ of heights $0$ or $n$. We will erase loops, so only distinct visited vertices need counting.
+
+Between $he_1$ and $he_1+ne_2$, divide the vertical displacement into $J$ equal pieces rounded at the ends, with $J$ fixed large enough that $(c'+\eta)/J<\eps\delta/2$. Extend the right-hand field to an iid whole-plane field and add $\eps$ everywhere. By convergence in probability all $J$ minima are at most $(c'+\eta)$ times their respective lengths with probability tending to one. Every minimizing path remains in $x_1>0$, since a visit to the axis would cost at least $\eps h$. Minima exist because of the positive shift. Removing the shift can only save cost. Concatenate, erase loops, and let $\delta\downarrow0$ after taking the limsup in $n$. The bound on axis visits has an absolute constant independent of $\delta$. This proves the claim and $c\le\cmin$. When equality holds it excludes condition 3 of Theorem~\ref{main}.
+
+\subsection{Exponential penalty for few visits}
+Suppose $c<v<d<\cmin$. An excursion between consecutive visits to $\axis$ is a single axis step or a path whose interior is entirely on one side. For any fixed signed integer height change $j\ne0$, starting height and choice of side, let $X$ be the infimum over such paths, with $\inf\emptyset=\infty$. The side paths are bounded below by the corresponding homogeneous whole-plane minimum under an iid extension. From \cite[(2.5)]{ADS} there are $A,\gamma>0$ uniform over these choices such that
+\[
+ \Prob(X<d|j|)\le A e^{-\gamma|j|}
+\]
+for either side. Axis steps only allow $|j|=1$. Choose $\lambda>0$ with $\lambda d<\gamma$. For a larger constant $B$ independent of $j$ all three types satisfy
+\[
+ \E e^{-\lambda X}\le B e^{-\lambda d |j|}.
+\]
+
+Fix the $k$ signed changes $j_1,\ldots,j_k$ summing to $n$ and the types of all pieces. These determine all endpoints. For a simple path the pieces have disjoint edge sets. Therefore
+\begin{equation}\label{prod}
+ \Prob(\text{a simple path of this type costs }\le vn)
+ \le e^{\lambda vn}\prod_{i=1}^k \E e^{-\lambda X_i}.
+\end{equation}
+To see the disjointness step, integrate the indicator of the existence of simultaneous edge-disjoint witnesses with $e^{-\lambda\tau(P_i)}>t_i$ over $[0,1]^k$. Any path in the event contributes a box of volume at least $e^{-\lambda vn}$. For fixed thresholds the disjoint-occurrence inequality \cite{BK} bounds the probability by the product of the marginal probabilities. This holds for arbitrary independent real weights by representing them by monotone quantiles of independent uniforms and rounding the uniforms upwards in dyadic precision. Almost surely the approximations converge at all the sampled quantiles, since discontinuities are countable. On finite edge sets the rounded strict events have monotone finite-bit certificates supported on the witnessing paths. Pass to the limit, then exhaust by finite boxes. Integration gives \eqref{prod}.
+
+Put $b=(d-v)/2$. Since $\sum_i|j_i|\ge n$, summing \eqref{prod} over all possible changes and types gives at most
+\[
+ e^{-\lambda b n}
+ \left(3B\sum_{j\ne0}e^{-\lambda b|j|}\right)^k .
+\]
+For sufficiently small $\alpha>0$ the sum over $1\le k\le\alpha n$ decays exponentially. This proves condition 3 and completes Theorem~\ref{main}.
+
+\section{Two-sided approximation of the interface constant}
+One can test the mixed constant itself from below, despite the lack of horizontal stationarity. This strengthens the openness statement in Corollary~\ref{open}.
+\begin{theorem}\label{computable}
+The map $(F_-,F_+,F_0)\mapsto c$ is continuous for weak convergence, without uniform integrability assumptions. For rational finite-support triples a single algorithm returns nested rational bounds converging to $c$. For fixed $0<q<c$ some choice of \eqref{param} makes \eqref{lo} pass for every cell in the mixed medium, with one common mesh. Conversely such a test implies $c\ge q$.
+\end{theorem}
+\begin{proof}
+For the mixed test translate both sets in \eqref{lo} by $\ell j$, retaining the actual local edge laws. There are only finitely many distinct probabilities to check. Vertical translations preserve them and indices with $|j_1|>H+1$ are in the corresponding homogeneous case. The counting proof in Section 3 uses just independence for separated cells and a common upper bound for bad probabilities, so the test implies $c\ge q$.
+
+For completeness we first prove that for each fixed $A>0$, with probability tending to one, all $|i|,|j|\le AR$ satisfy
+\begin{equation}\label{axis}
+ T(ie_2,je_2)\ge c|i-j|-\eps R
+\end{equation}
+for any prescribed $\eps>0$. This is a one-sided uniform estimate. For $\T$ the normalized absolute errors at any fixed finite mesh of indices spaced at most $\rho R+1$ apart tend to zero in probability by vertical stationarity and the ergodic limit. To fill the gaps put $L_i=\T(ie_2,(i+1)e_2)$. Birkhoff's theorem applied in both directions to this integrable stationary sequence gives
+\[
+ \max_{-AR\le i\le j\le AR}
+ \left|\sum_{k=i}^{j-1}(L_k-\E L_0)\right|=o(R)
+ \qquad\text{almost surely}.
+\]
+Indeed each sum is a difference of two partial sums whose maximum absolute value is $o(R)$. The triangle inequality therefore controls interpolation by $2(\E L_0+c)\rho R+o(R)$ in probability. Choose $\rho$ small enough.
+
+To pass to ordinary endpoints choose dyadic $r$ between $\log^2 R$ and $2\log^2 R$. Except with vanishing probability all $U_{ie_2}$ under consideration are $\le r$. If $|i-j|>5r$, a path between the original points hits both representative circuits in order. Attaching along them gives $\T(ie_2,je_2)\le T(ie_2,je_2)+1000Kr^2$. If $|i-j|\le5r$, nonnegativity suffices. This proves \eqref{axis}.
+
+Extend the two bulk fields separately to homogeneous fields on the whole lattice, keeping their actual edges. In a box of radius $AR$ the uniform bound
+\[
+ T_i(x,y)\ge \mu_i(y-x)-\eps R
+\]
+holds in each extension with probability tending to one by \cite[(2.5)]{ADS}, taking its scale parameter to be a fixed sufficiently large multiple of $R$ and summing over the polynomial number of pairs. Consider any mixed path in that box. If it meets the axis, cut at the first and last such visits. Each outer piece has the law's edge assignment on a single side, so the homogeneous estimate bounds its cost below by $c$ times its sup displacement minus $\eps R$ since $c\le\cmin$. For the middle piece use \eqref{axis}. If the path avoids the axis use the single bulk estimate. By the triangle inequality every such path costs at least
+\[
+                  c\nn{y-x}-3\eps R .
+\]
+For $q<c$ choose $\delta,\eps>0$ with $q+\delta+3\eps<c$, then fix $H$ and take $\ell$ large. All distinct near-axis tests can be placed in one such box with fixed $A$. Their bad probabilities tend to zero, and the same holds for the two homogeneous tests. This proves completeness.
+
+Consequently the open upper and lower tests characterize $c<q$ and $c>q$ respectively, for the latter using a slightly larger rational test level. This proves continuity, including at zero by nonnegativity. For rational finite laws enumerate all candidate tests in parallel and retain the smallest certified upper bound and largest certified lower bound so far, with initial lower bound zero and upper bound the maximum weight. Every probability is a finite rational sum and every strict comparison is decidable by rational arithmetic. Completeness forces the interval lengths to zero. For a requested positive error stop when the length is smaller than the error.
+\end{proof}
+
+\begin{corollary}[Lower deviations]\label{mixedtail}
+For each $0\le q<c$ there are constants $A,\gamma>0$ such that $\Prob(T(0,ne_2)\le qn)\le Ae^{-\gamma n}$ for every positive integer $n$.
+\end{corollary}
+\begin{proof}
+Use the common test with level $q'\in(q,c)$. For all large $n$ the lower bound $q'n-q'(\ell+R)$ is strictly above $qn$. The retained displacement inequality forces $k\ge n/(R+\ell)-1$. Thus the event implies a bad sequence at some such $k$, even if the passage infimum is unattained. Summing $2^{-k}$ proves the claim.
+\end{proof}
+
+\section{An explicit column classification}
+\begin{corollary}
+For deterministic bulk weight $a>0$ on both sides, strict speedup occurs exactly when $F_0([0,a))>0$.
+\end{corollary}
+\begin{proof}
+If no edge costs less than $a$, no speedup is possible. Otherwise choose $b<a$ with $\rho=F_0([0,b])>0$ and an integer $k$ with $(a-b)k>2a$. Travel on the column one step to the right. On each disjoint vertical block of $k$ steps switch to the axis and back if all $k$ axis edges cost at most $b$. This saves at least $(a-b)k-2a$ on an independent fraction $\rho^k$ of blocks in the limit. The two terminal connections cost at most $2a$. Hence $c\le a-\rho^k((a-b)k-2a)/k<a$.
+\end{proof}
+This argument shows why the mean of the column law alone cannot decide the question. Even an arbitrarily small mass below the bulk weight gives strict improvement in this example.
+
+\begin{thebibliography}{9}
+\bibitem{ADS} D. Ahlberg, M. Damron and V. Sidoravicius. Inhomogeneous first-passage percolation. \emph{Electron. J. Probab.} \textbf{21} (2016). \doi{10.1214/16-EJP4412}. Numbering and questions from \arx{1311.4058v1}.
+\bibitem{ADH} A. Auffinger, M. Damron and J. Hanson. \emph{50 Years of First-Passage Percolation}. AMS, 2017. Question 38 in \arx{1511.03262v2}.
+\bibitem{BK} J. van den Berg and H. Kesten. Inequalities with applications to percolation and reliability. \emph{J. Appl. Probab.} \textbf{22} (1985), 556--569.
+\bibitem{Kingman} J. F. C. Kingman. Subadditive ergodic theory. \emph{Ann. Probab.} \textbf{1} (1973), 883--909.
+\bibitem{radial} W. Li and ChatGPT (OpenAI). \href{https://github.com/VictorLiwentao/first-passage-shapes}{Radial tests and interpolation for planar first-passage shapes}. Research draft, December 11, 2026. The finite lower bound is proved again here.
+\end{thebibliography}
+\end{document}

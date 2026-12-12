@@ -1,0 +1,254 @@
+\input{head}
+\newcommand{\thb}{\overline{\vartheta}}
+\newcommand{\xf}{\chi_f}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title[Mycielski graphs and spectral points]{A spectral point that does not determine\\ its value on a Mycielski graph}
+\author{Wentao Li}
+\author[ChatGPT (OpenAI)]{ChatGPT (OpenAI)}
+\date{Research draft, December 11, 2026}
+\hypersetup{pdftitle={A spectral point that does not determine its value on a Mycielski graph},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\begin{document}
+\begin{abstract}
+A graph spectral point can take equal values on two graphs and unequal values on their Mycielskians. Two vertex-transitive graphs have value five at a single
+spectral point, but their Mycielskians have values on opposite sides of
+$5.01$. The proof interpolates between the complementary Lov\'asz
+number and the fractional chromatic number. It uses a different
+estimate on each layer before taking large OR powers. The same
+failure of determination holds at every fixed height at least two.
+\end{abstract}
+\maketitle
+
+\section{The counterexample}
+
+Write $\thb(G)=\vartheta(\overline G)$ and $\xf(G)$ for the fractional
+chromatic number. All graphs are finite and simple. We use the
+convention of Csonka and Simonyi \cite{cs}. For $r\ge1$, the graph
+$M_r(G)$ consists of layers $0,\ldots,r-1$ indexed by $V(G)$, and an
+apex $z$. Layer zero induces $G$. Between consecutive layers we join
+copies of adjacent vertices of $G$. The apex is adjacent to every
+vertex in the last layer. These are all the edges. Write $M=M_2$.
+
+A spectral point $\phi$ takes nonnegative real values, is normalized by $\phi(K_1)=1$, and is monotone
+under graph homomorphisms, additive under the complete join and
+multiplicative under the OR product. Two distinct tuples in an OR
+product are adjacent when they are adjacent in some coordinate.
+This is the spectrum of \cite{zuiddam} after complementing graphs.
+
+\begin{theorem}\label{th:negative}
+For some spectral point $\phi$ and a finite vertex-transitive graph $G$,
+\[
+ \phi(G)=\phi(K_5)=5,\qquad
+ \phi(M(G))<5.01<\phi(M(K_5)).
+\]
+For any integer $a\ge5$ and any finite nonempty set of heights
+$R\subseteq\{2,3,\ldots\}$, one can choose a single $\phi,G$ with
+$\phi(G)=\phi(K_a)=a$ and
+$\phi(M_r(G))<\phi(M_r(K_a))$ for every $r\in R$.
+\end{theorem}
+
+This gives a negative answer to Csonka and Simonyi
+\cite[\S5, Question 5]{cs}. It leaves the fractional Haemers
+conjecture of \cite{csonka} undecided. Separately, Traverso Gianini
+\cite{traverso} answered their Question 2 affirmatively for
+$\thb$ at every height. The ordinary Mycielski formulas for $\thb$
+and $\xf$ make them natural candidates for interpolation. The key
+is that their interpolation need not behave like either endpoint.
+
+We use two characterizations of $\thb$ from
+\cite[Theorems 6 and 7]{cs}. For a graph with an edge, $\thb(G)$ is
+the least $t\ge2$ allowing unit vectors with edge inner product
+$-1/(t-1)$, called a strict vector $t$-coloring. For any nonzero
+symmetric matrix $A$ supported on the edges and zero on the diagonal,
+Lov\'asz's formula \cite{lovasz} gives
+$\thb(G)\ge1+\lambda_{\max}(A)/|\lambda_{\min}(A)|$.
+
+\section{Interpolating the two bounds}
+
+For $0<\delta<1$ use Vrana's interpolation
+\cite[Theorems 1.1--1.2]{vrana} between $\thb$ and $\xf$.
+The \emph{same} spectral point satisfies all three bounds below.
+\begin{align}
+ \thb(H)\le\phi_\delta(H)&\le\thb(H)^{1-\delta}\xf(H)^\delta,
+       \label{eq:interpolate}\\
+ \phi_\delta(H)&=\thb(H)^{1-\delta}\xf(H)^\delta
+          \quad\text{if $H$ is vertex-transitive}.\label{eq:trans}
+\end{align}
+Indeed, take the maximum over probability distributions of the
+weighted geometric mean of the two probabilistic refinements, as
+in \cite[proof of Lemma 5.1]{lwz}, applied to complements. The upper
+bound follows by separately maximizing the two terms. The pointwise
+order $\thb\le\xf$ passes to the refinements by restriction to the
+same type classes and taking roots, giving the lower bound.
+On a vertex-transitive graph the uniform distribution maximizes both
+terms by symmetry and log concavity.
+
+\begin{lemma}\label{lem:bound}
+Let $H$ have $\thb(H)=4$ and $\xf(H)=b$. If $a=4^{1-\delta}b^\delta\ge5$,
+then for all $r\ge2$,
+\[
+ \phi_\delta(M_r(H))\le a\cdot 2^\delta.
+\]
+\end{lemma}
+\begin{proof}
+A strict vector 4-coloring $w_v$ gives unit vectors
+$u_v=h/2+\sqrt{3/4}\,w_v$ with a common unit vector $h$
+orthogonal to all $w_v$. Adjacent vertices have orthogonal $u_v$.
+Use $u_v$ at layer zero, and let $e$ be an additional orthogonal
+unit vector. At layer one use
+\[
+ a_v=\sqrt{4/5}\,u_v+\sqrt{1/5}\,e,\qquad
+ z'=(h-e)/\sqrt{2} .
+\]
+Assign $z'$ to all vertices in layer two, then alternate the $a_v$
+layer and the constant $z'$ layer, treating the apex as layer $r$.
+For an odd apex layer one may use any single $a_v$ there.
+Indeed $\ip{a_v}{z'}=0$ for every vertex. Layer zero to layer one
+uses $\ip{u_v}{u_w}=0$ on edges. The squared overlaps with $h$
+are $1/4$ on the base and at least $1/5$ elsewhere.
+
+There is a random independent set of $M_r(H)$ covering each base
+vertex with probability at least $1/(2b)$ and each other vertex with
+probability $1/2$. With probability $1/2$ use a random independent
+set from a normalized optimal fractional coloring of the base and
+all positive even layers. Otherwise take all odd layers. Again the
+apex has parity $r$.
+
+Partition the $n$th OR power by the number $j$ of base coordinates.
+For the induced graph $L_j$ on a part, tensor the orthogonal
+representations and handles, and independently sample the independent
+sets in each coordinate. The handle characterization
+\cite[Definition 5]{cs} and the resulting fractional coloring give
+\[
+ \thb(L_j)\le 4^j 5^{n-j},\qquad
+ \xf(L_j)\le(2b)^j 2^{n-j}.
+\]
+In particular \eqref{eq:interpolate} bounds $\phi_\delta(L_j)$ by
+\[
+ (a\cdot2^\delta)^j\bigl(5^{1-\delta}2^\delta\bigr)^{n-j}
+ \le(a\cdot2^\delta)^n .
+\]
+The whole power maps into the complete join of the $n+1$ parts.
+Additivity on joins, multiplicativity on powers and $n$th roots
+give the lemma as $n$ tends to infinity.
+\end{proof}
+
+\section{An explicit separation}
+
+For an odd prime $p$, let $G_p$ have the binary words of length $3p$
+as vertices, joining words at Hamming distance exactly $2p$.
+
+\begin{lemma}\label{lem:family}
+The graph $G_p$ is vertex-transitive and
+\[
+ \thb(G_p)=4,\qquad b_p:=\xf(G_p)\ge\frac{(32/27)^p}{3p+1}.
+\]
+\end{lemma}
+\begin{proof}
+Bitwise translation acts transitively. Normalized sign vectors
+have inner product $1-4p/(3p)=-1/3$ on edges. This gives a strict
+vector four-coloring. Repeating each of the four blocks
+$000,011,101,110$ exactly $p$ times gives a four-clique.
+
+For the fractional bound restrict to words of weight $k=(3p-1)/2$
+and identify them with subsets. If $\mathcal A$ is an independent
+family there, no two distinct members have intersection congruent
+to $k$ modulo $p$. Indeed the only possible such size below $k$
+is $k-p$, which would give distance $2p$. For $A\in\mathcal A$
+consider the polynomial over $\mathbb F_p$
+\[
+ 1-\left(\sum_{i\in A}x_i-k\right)^{p-1}.
+\]
+On the incidence vectors of $\mathcal A$ this is the indicator of
+$A$. After multilinearization the polynomials remain linearly
+independent and have degree at most $p-1$. This is the
+Frankl--Wilson polynomial method \cite{fw}. Thus
+\[
+ |\mathcal A|\le\sum_{j=0}^{p-1}\binom{3p}{j}
+ \le 2^p(1+1/2)^{3p}=(27/4)^p.
+\]
+The layer has at least $2^{3p}/(3p+1)$ vertices. Dividing by the
+independence bound gives the result by summing the fractional
+coloring constraints on this layer.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:negative}]
+Fix $a,R$ as in the statement. Choose $p$ large enough that $b_p>a$ and put
+\[
+ \delta_p=\frac{\log(a/4)}{\log(b_p/4)} .
+\]
+Then $\delta_p\to0$ and \eqref{eq:trans} gives exactly
+$\phi_{\delta_p}(G_p)=a=\phi_{\delta_p}(K_a)$.
+By Lemma~\ref{lem:bound}, $\phi_{\delta_p}(M_r(G_p))\le a\cdot2^{\delta_p}$.
+
+For any fixed $r$, $\thb(M_r(K_a))>a$. In a strict vector
+$a$-coloring the $a$ base vectors sum to zero, by their Gram matrix.
+A vector in the next layer has inner product $-1/(a-1)$ with each
+of the other $a-1$ labels. It must have inner product one with its
+own label, so it is the same unit vector. This propagates to the
+last layer, where the apex would have inner product $-1/(a-1)$ with
+all $a$ vectors of sum zero. This contradiction and attainment prove
+strictness. Thus for sufficiently large $p$,
+\[
+ \max_{r\in R}\phi_{\delta_p}(M_r(G_p))
+ \le a\cdot2^{\delta_p}
+ < \min_{r\in R}\thb(M_r(K_a))
+ \le \min_{r\in R}\phi_{\delta_p}(M_r(K_a)).
+\]
+Finiteness of $R$ is used in the strict middle inequality.
+
+\emph{An exact threshold for the ordinary construction.}
+Take $a=5$, $r=2$ and $p=1009$, prime by trial division.
+Since $(32/27)^5>2$ and $3p+1<2^{12}$, Lemma~\ref{lem:family} gives
+$b_p>2^{188}$. Since $(5/4)^3<2$, we have $\delta_p<1/500$.
+Bernoulli's inequality gives $(501/500)^{500}>2$, whence
+$5\cdot2^{\delta_p}<5.01$.
+
+To bound the other side take a symmetric edge matrix on $M(K_5)$
+of weights $8/9$ inside the base and $1/3$ on all remaining edges.
+On label vectors orthogonal to the all-ones vector it reduces to
+copies of the first block below, and on normalized layer indicators
+and the apex it reduces to the second block in the display below.
+\[
+ \begin{pmatrix}-8/9&-1/3\\-1/3&0\end{pmatrix},
+ \qquad
+ B=\begin{pmatrix}32/9&4/3&0\\4/3&0&\sqrt5/3\\0&\sqrt5/3&0\end{pmatrix}.
+\]
+Indeed on the two label layers the edge blocks are $(8/9)(J-I)$,
+$(1/3)(J-I)$ and $0$, where $J$ is the five-by-five all-ones
+matrix. It has eigenvalue five on constants and zero on their
+orthogonal complement. The apex couples only to the constant
+shadow vector, with coefficient $\sqrt5/3$.
+The first block has least eigenvalue $-1$. The matrix $B+I$ is
+positive definite, with leading principal minors $41/9,25/9,20/81$.
+For $x=401/100$,
+\[
+ \det(xI-B)=(x-32/9)(x^2-5/9)-16x/9=-5981519/81000000<0.
+\]
+Hence the largest eigenvalue exceeds $4.01$. The eigenvalue formula
+gives $\thb(M(K_5))>5.01$, as required.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{cs} B. Csonka and G. Simonyi,
+Shannon capacity, Lov\'asz theta number and the Mycielski construction,
+\arx{2312.09224v1}, Definitions 5 and 12, Theorems 6--7 and \S5.
+\doi{10.1109/TIT.2024.3394775}.
+\bibitem{csonka} B. Csonka, The fractional Haemers bound of the Mycielski
+construction, \arx{2507.09811v2}. \doi{10.1109/TIT.2026.3716065}.
+\bibitem{fw} P. Frankl and R. M. Wilson, Intersection theorems with
+geometric consequences, \emph{Combinatorica} \textbf{1} (1981), 357--368.
+\bibitem{lovasz} L. Lov\'asz, On the Shannon capacity of a graph,
+\emph{IEEE Trans. Inform. Theory} \textbf{25} (1979), 1--7.
+\bibitem{lwz} A. Luchnikov, J. Wittebol and J. Zuiddam,
+Universality of asymptotic graph homomorphism, \arx{2512.05357v1},
+proof of Lemma 5.1.
+\bibitem{vrana} P. Vrana, Probabilistic refinement of the asymptotic
+spectrum of graphs, \arx{1903.01857v1}.
+\doi{10.1007/s00493-020-4324-5}.
+\bibitem{zuiddam} J. Zuiddam, The asymptotic spectrum of graphs and the
+Shannon capacity, \arx{1807.00169v2}. \doi{10.1007/s00493-019-3992-5}.
+\bibitem{traverso} J. P. Traverso Gianini,
+\href{https://github.com/jtraverso/generalized-mycielski-theta}{The Lov\'asz theta number of generalized Mycielski graphs},
+preprint v1.0, December 2, 2026.
+\end{thebibliography}
+\end{document}

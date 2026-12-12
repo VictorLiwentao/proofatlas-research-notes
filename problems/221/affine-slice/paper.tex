@@ -1,0 +1,202 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1.04in,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173B56}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Cancellation in the affine-slice determinant for exact matching},pdfauthor={Wentao Li and OpenAI ChatGPT}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Cancellation in the affine-slice determinant}
+\fancyhead[R]{\small\color{ink}Li \enspace / \enspace OpenAI ChatGPT}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sS}{\mathfrak S}
+\newcommand{\F}{\mathcal F}
+\newcommand{\V}{\mathcal V}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\N}{\tbinom{n}{2}}
+\newcommand{\emphhead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Cancellation in the affine-slice determinant\\[4pt] for exact matching\par}
+\vspace{12pt}
+{\large Wentao Li \quad and \quad OpenAI ChatGPT}\par
+\vspace{5pt}
+December 11, 2026
+\end{center}
+\begin{abstract}
+A bipartite brace on 24 vertices has 48 perfect matchings with exactly two red edges, yet their signed Vandermonde sum vanishes identically. The cancellation reduces to one coefficient in a product of four binomials. This refutes the affine-slice nonvanishing assertion of Du, Theorem 1.2 in version 3. We also prove that a universal linear combination making every matching contribution positive at a common sufficiently large shift needs all $n!$ row orders. A separate construction defeats every monomial substitution whose exponents have bounded total degree in the vertex labels. The general deterministic polynomial-time decision problem remains open in this work.
+\end{abstract}
+
+\section{The counterexample}
+A red--blue bipartite graph $G$ has both sides labelled by $0,\ldots,n-1$. Let $\rho_{ij}$ be one on red edges and zero on blue edges. Write $\F_t$ for the perfect matchings of red count $t$, regarded as permutations. The proposed test in \cite[\S1.2]{Du} uses
+\begin{equation}\label{eq:det}
+P_t(\lambda)=[y^t]\det\!\left[\mathbf 1_{ij\in E}(\lambda+i)^j y^{\rho_{ij}}\right]
+=\sum_{\sigma\in\F_t}\sgn(\sigma)\prod_i(\lambda+i)^{\sigma(i)},
+\end{equation}
+with zero entries off the edge set. Nonvanishing certifies feasibility. The issue is the converse.
+
+\begin{theorem}\label{th:main}
+There is a connected $3$-extendible bipartite graph with $n=12$, $|\F_2|=48$ and $P_2=0$ in $\mathbb Z[\lambda]$. For each $r\ge 2$ there are $r$-extendible examples with the same count and target.
+\end{theorem}
+
+Here $r$-extendible means that every matching of at most $r$ edges extends to a perfect matching. We use the usual brace condition of connectedness and $2$-extendibility. This is also the equivalent condition specified just after \cite[Definition 3.1]{Du}. The displayed Hall inequality there needs the usual cap at $n$, since $|S|=n-1$ would otherwise require $n+1$ neighbors. We verify the stronger capped inequality directly.
+
+\emphhead{Construction.} Divide each side into the same four consecutive triples, numbered $0,1,2,3$. Within corresponding triples use the following arrays in order, where $B$ is blue, $R$ is red and a dot is a missing edge:
+\[
+ A,\ A,\ D,\ D,\qquad
+ A=\begin{pmatrix}B&B&B\\ \cdot&R&B\\B&B&B\end{pmatrix},
+ \qquad D=\begin{pmatrix}B&B&R\\ \cdot&R&B\\B&B&R\end{pmatrix}.
+\]
+Add all nine red edges from left triple $s$ to right triple $s+1$ modulo four. Add no other edges. Each array gives the middle row two choices. The outer rows can always exchange the two columns left over. That exchange creates the same factor for both choices.
+
+\newpage
+\subsection{Why the coefficient vanishes}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Let $c_s$ count the edges going from triple $s$ to its successor in a perfect matching. Counting internal edges from the left and from the right gives $3-c_s=3-c_{s-1}$. Thus a matching using any joining edge uses at least four red edges. Only the diagonal blocks contribute at red count two.
+
+If the middle row takes the last column, the cost is zero. If it takes the middle column, the cost is one in $A$ and two in $D$. Each choice leaves two assignments of the outer rows. The cost profiles at the target are
+\[
+ (1,1,0,0),\qquad (0,0,2,0),\qquad (0,0,0,2).
+\]
+They give $3\cdot 2^4=48$ matchings. One example is
+$(0,1,2,3,4,5,6,8,7,9,11,10)$.
+
+In a block beginning at $b$, put $u=\lambda+b$ and take out the row factors $(u+i)^b$ for $i=0,1,2$. With $d=1$ for $A$ and $d=2$ for $D$, expansion along the middle row gives
+\begin{align*}
+\det\begin{pmatrix}
+1&u&u^2y^{d-1}\\
+0&(u+1)y&(u+1)^2\\
+1&u+2&(u+2)^2 y^{d-1}
+\end{pmatrix}
+&=(u+1)y^d\big((u+2)^2-u^2\big)-2(u+1)^2\\
+&=2(u+1)^2(2y^d-1).
+\end{align*}
+The ratio of the two signed contributions is independent of $u$. Hence for a common nonzero polynomial $C(\lambda)$ the target coefficient is
+\[
+ P_2(\lambda)=C(\lambda)[y^2](2y-1)^2(2y^2-1)^2
+             = C(\lambda)\,(4-2-2)=0.
+\]
+The three terms correspond in order to the three profiles above.
+
+To check extendibility, identify right vertices with their partners under the diagonal matching, ignoring color. The resulting digraph has all loops. Deleting fewer than three vertices leaves a vertex in each block, so forward edges still give strong connectivity. If $S$ is nonempty and $|N(S)|<\min(12,|S|+3)$, the loops give $S\subseteq N(S)$. Removing $N(S)\setminus S$ would leave no path from $S$ to a surviving vertex outside $N(S)$, a contradiction. After prescribing $k\le3$ disjoint edges, each remaining left subset has size at most $12-k$ and loses at most $k$ neighbors. Hall's theorem applies.
+
+For arbitrary $r$, enlarge each block to size $\max(3,r)$ or larger using new blue diagonal edges with fresh labels starting at 12. Keep the old labels. Make each forward join complete and red. The balance argument still holds, the added diagonal edges only multiply $P_2$ by a monomial in the row bases, and deleting fewer than $r$ vertices leaves all four blocks nonempty. The same Hall argument finishes the proof.
+\end{proof}
+
+\emphhead{Scope.} The false implication is the affine-slice assertion in \cite[Theorem 1.2]{Du}. The construction also refutes its use as a necessary test on a single brace. The separate question of finding a deterministic polynomial-time algorithm \cite{Amarilli} allows other substitutions and other algorithms.
+
+\newpage
+\section{Changing the row labels}
+The counterexample depends on the order of the labels. Exchanging the labels of rows $0$ and $1$ already gives a nonzero polynomial. There are two useful ways to quantify this dependence.
+
+\subsection{Several shifts can still fail together}
+If the three row bases in the preceding determinant are $u-h,u,u+h$, its value is
+$2hu^2(2y^d-1)$. In particular the four blocks may use unrelated midpoints and steps. There is a consequence even for tests chosen before the graph is known.
+
+\begin{corollary}\label{cor:color}
+Fix $m,q\ge 1$. In each of $m$ tests partition the row labels into at most $q$ classes. Within each class use a base $a+bi$ for row $i$, with parameters allowed to vary by class and test. Keep the column powers $0,\ldots,n-1$ fixed. For every sufficiently large $n$, one labelled brace makes all $m$ tests vanish identically at target two despite having 48 such matchings.
+\end{corollary}
+\begin{proof}
+Color each row by its tuple of classes. By van der Waerden's theorem \cite{vdW}, four disjoint intervals of length $W(q^m,3)$ each contain a monochromatic three-term progression. Use their increasing triples for the four row blocks and the first twelve column labels for the column blocks. Pair the other rows and columns by fixed blue edges, distributed among blocks. Add the four complete red forward joins. In each test every triple has bases in arithmetic progression. After row factors are removed, the same coefficient cancels, up to a common sign for reordering. The balance and extension arguments use only the paired block sizes.
+\end{proof}
+
+\subsection{How much averaging enforces a common sign?}
+For $n\ge2$ write $N=\N$, $s_\pi=\sgn(\pi)$ and $V=\prod_{i<j}(j-i)$. Set
+\[
+ K_{\pi\sigma}(\lambda)=\prod_{i=0}^{n-1}(\lambda+\pi(i))^{\sigma(i)},\qquad
+ T_{\pi\sigma}=s_\pi K_{\pi\sigma}s_\sigma\qquad(\pi,\sigma\in\sS_n).
+\]
+Row $\pi$ of $T$ gives the contributions with that row labelling and the orientation sign restored. For every $\sigma$, the Vandermonde identity gives $\sum_\pi T_{\pi\sigma}=V$. Thus adding all orders recovers $V|\F_t|$. Can a shorter linear combination make all contributions positive simultaneously?
+
+\begin{theorem}\label{th:avg}
+For every $n\ge2$ and all sufficiently large real $\lambda$, $T(\lambda)$ is invertible and its inverse is entrywise strictly positive. Consequently, if $T(\lambda)^{\mathsf T} w$ is nonnegative and nonzero, then every entry of $w$ is strictly positive. In particular, all $n!$ row orders are necessary for universal positivity at such a shift.
+\end{theorem}
+
+The weights may depend on the shift. The theorem concerns one linear combination required to work for all permutations. Testing several orders separately, or choosing weights after inspecting the graph, imposes different conditions.
+
+\newpage
+\subsection{The last degree of the permutation filtration}
+\begin{proof}[Proof of Theorem~\ref{th:avg}]
+Regard a permutation as the vector of its values. In $\RR^{\sS_n}$ let $\V_d$ consist of restrictions of polynomials of total degree at most $d$ in these values. Put $\V_{-1}=0$ and $E_d=\V_d\ominus\V_{d-1}$. We first show
+\begin{equation}\label{eq:top}
+ \V_N=\RR^{\sS_n},\qquad E_N=\RR s.
+\end{equation}
+For each $\pi$ the polynomial $\prod_{i<j}(x_i-\pi(j))$ is nonzero at $\pi$ and zero at every other permutation, as seen at the first differing coordinate. Omit the factor comparing the last two positions. The remaining product is supported on exactly the two permutations agreeing with $\pi$ up to those positions, with equal nonzero values. Reordering coordinates gives the sum of the two point masses across any transposition, up to a scalar. Thus a vector orthogonal to $\V_{N-1}$ changes sign under every transposition. Conversely $s$ is orthogonal to $\V_{N-1}$, since a monomial of degree less than $N$ has two equal exponents and its signed sum cancels by swapping them. This proves \eqref{eq:top}.
+
+Let $t=1/\lambda>0$ and $H(t)=t^N K(1/t)=\sum_{k=0}^N t^k H_k$. For a multi-index $a$ write $|a|=\sum_i a_i$, $a!=\prod_i a_i!$ and $\pi^a=\prod_i\pi(i)^{a_i}$. Then
+\[
+ (H_k)_{\pi\sigma}=\sum_{|a|=k}\pi^a\prod_i\binom{\sigma(i)}{a_i}.
+\]
+In particular $H_k$ has image in $\V_k$ and kills $E_d$ for $k<d$. If $0\ne v\in E_d$, orthogonality removes all lower terms of the binomial polynomials, giving
+\begin{equation}\label{eq:gram}
+ v^{\mathsf T} H_d v=\sum_{|a|=d}\frac1{a!}\left(\sum_\pi v_\pi\pi^a\right)^2>0.
+\end{equation}
+Equality would make $v$ orthogonal to all of $\V_d$. This is the step that keeps the lower degrees from contributing at the scale of the sign vector.
+
+Let $D(t)$ act on $E_d$ by $t^d$. As $t\downarrow0$, $H(t)D(t)^{-1}$ tends to a block upper triangular map $L$ whose restriction to $E_d$ is $H_d|_{E_d}$. Each diagonal block is invertible by \eqref{eq:gram}. The last block acts by $V$ because $K(\lambda)s=Vs$ by the Vandermonde determinant. Writing $\Pi_N=ss^{\mathsf T}/n!$ gives
+\[
+ K(1/t)^{-1}=t^N D(t)^{-1}\big(H(t)D(t)^{-1}\big)^{-1}
+ \longrightarrow \Pi_N L^{-1}=\frac{ss^{\mathsf T}}{n!\,V}.
+\]
+Conjugation by $\operatorname{diag}(s)$ leaves a limit with every entry $1/(n!V)>0$. There are finitely many entries, so all are positive for sufficiently large $\lambda$. Apply $T^{-\mathsf T}$ to the assumed nonnegative vector to obtain the conclusion.
+\end{proof}
+
+\newpage
+\section{A different obstruction for polynomial exponents}
+Another natural substitution gives edge $ij$ the weight
+\begin{equation}\label{eq:weight}
+ y^{\rho_{ij}}\prod_{\ell=1}^m z_\ell^{p_\ell(i,j)},
+\end{equation}
+where the $p_\ell$ are integer-valued on the labels and have total degree at most $d$. Negative exponents are allowed in the Laurent ring. The following example makes the two terms agree before any evaluation of the variables.
+
+\begin{theorem}\label{th:cycle}
+For every $d\ge1$ there is a labelled bipartite brace with exactly two perfect matchings of red count zero whose determinant coefficient vanishes simultaneously for all substitutions \eqref{eq:weight}, with no bound on $m$. The number of vertices on each side can be taken to be
+\[
+ 1+\prod_{k=2}^d (k+1)2^k
+\]
+for $d\ge2$. The two matchings differ on one cycle.
+\end{theorem}
+
+\begin{proof}
+A signed bipartite cycle has edges labelled alternately $+1,-1$. Its two perfect matchings consist of its positive and negative edges. We build one with an even number $h$ of vertices per side, the same subset of $\{0,\ldots,L\}$ as labels on each side, positive edges at $(0,0)$ and $(L,L)$, and
+\begin{equation}\label{eq:moments}
+ \sum_{(i,j)}\varepsilon_{ij} i^a j^b=0
+ \qquad(a,b\ge0,\ a+b\le d).
+\end{equation}
+Start at $d=1$ with the four-cycle on labels $0,1$, positive on the diagonal. Its row and column sums vanish.
+
+Suppose we have the cycle through degree $k-1$. Form a list containing $\binom{k+1}{j}$ copies of the scale $j$ for each $1\le j\le k+1$. Give odd scales sign $+$ and even scales sign $-$. There is one more positive copy than negative, since the term at zero is omitted. Order the copies alternately, starting and ending positive. Their signed $k$th powers sum to zero by the finite difference identity
+\[
+ \sum_{j=1}^{k+1}(-1)^{j-1}\binom{k+1}{j}j^k=0.
+\]
+For each copy with scale $j$ and sign $\eta$, map an old edge $(u,v)$ to $(a+ju,a+jv)$ with sign $\eta\varepsilon_{uv}$. Start with $a=0$ and advance $a$ by $jL$ after each copy. Consecutive label intervals meet in just one endpoint. The edge at that endpoint occurs twice with opposite signs, so delete both occurrences.
+
+Removing a common edge from two cycles and joining the two remaining paths gives one cycle. At the shared vertices the surviving signs are opposite. Applying this successively leaves the two extreme diagonal edges positive. With $M=2^{k+1}-1$ copies, the new half-length is $M(h-1)+1$, still even, and the new width is $L(k+1)2^k$.
+
+\newpage
+For total degree below $k$, each transformed sum is zero by induction. In degree $k$ all terms involving the translation have lower degree in $(u,v)$, so only $\eta j^k$ times the old moment survives. These terms cancel by the finite difference identity. Deleting oppositely signed edges preserves all the sums. This proves \eqref{eq:moments} and the width formula.
+
+Use the cycle edges as blue edges and add a forced blue diagonal pair for each unused label between $0$ and $L$. Color every remaining edge of the complete bipartite graph red. The graph is a brace. Its two all-blue matchings differ by an $h$-cycle as permutations, hence have opposite signs since $h$ is even. By \eqref{eq:moments} the sums of each $p_\ell$ on the two matchings agree. Their monomials are identical and cancel. For $d=1$ one may add a forced blue pair before completing in red.
+\end{proof}
+
+\emphhead{One input for both tests.}
+Take the four arrays of Theorem~\ref{th:main}, append the blue cycle and the unused blue pairs from Theorem~\ref{th:cycle} to the first block with labels shifted by 12, and use just the four complete red forward joins as additional edges. The resulting brace has $48\cdot2=96$ exact-two matchings. The affine-slice test fails by the four arrays. Every test \eqref{eq:weight} fails by the cycle, since translation preserves the degree bound. In both cases the joining edges are excluded by balance. This statement concerns the union of the two test families. Multiplying the two types of weights on each edge gives a different test.
+
+\emphhead{Verification and provenance.}
+The accompanying \texttt{verify.py} reads the full $12\times12$ matrix, checks the neighborhood inequalities on both sides, enumerates all matchings through cost two and expands every term of \eqref{eq:det} over the integers. It also checks the cycle construction through degree four. The constructions and proofs above are independent of those finite checks. The cyclic joining argument builds on Li's earlier research note \cite{Li}. ChatGPT developed the counterexample, the extensions and the verification code in this research session.
+
+\begin{thebibliography}{9}\small
+\bibitem{Amarilli} A. Amarilli. \href{https://a3nm.net/work/research/questions/\#complexity-of-the-exact-bipartite-matching-problem}{Complexity of the exact bipartite matching problem}. In \emph{List of open questions}, accessed December 11, 2026.
+\bibitem{Du} Y. Du. \emph{Bipartite Exact Matching in P}. \href{https://arxiv.org/pdf/2604.01571v3}{arXiv:2604.01571v3}, April 9, 2026, pp. 3--4 and 12--13. The \href{https://arxiv.org/abs/2604.01571v4}{December 7 update} reports a flaw in the proof.
+\bibitem{Li} W. Li. \href{https://github.com/VictorLiwentao/proofatlas-research-notes/blob/8bb72b7b19f8f713d8e14b938b554853de9984a5/problems/221/notes/brace-reduction.md}{\emph{Exact bipartite matching on braces}}. Research note, December 11, 2026.
+\bibitem{vdW} B. L. van der Waerden. Beweis einer Baudetschen Vermutung. \emph{Nieuw Archief voor Wiskunde} (2) \textbf{15} (1927), 212--216.
+\end{thebibliography}
+\end{document}

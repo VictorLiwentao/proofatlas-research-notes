@@ -2,7 +2,11 @@
 
 Wentao Li’s working record of attempts on the [ProofAtlas Top 500](https://www.proofatlas.ai/open-problems/). The numbers below follow the December 5, 2026 edition. Each entry gives the question, the progress made and links to the available arguments or checks.
 
-**44 entries** · 38 partial results · [1 candidate proof](problems/421/) · 4 prior results · 1 full counterexample. The status describes what the linked record establishes. Partial results can include restricted theorems and obstructions to a proposed proof.
+**51 entries** · 38 partial results · 6 candidate proofs · 6 prior results · 1 full counterexample.
+
+**Candidate proofs** · [Curvature on the sphere](problems/259/) · [Kronecker coefficients](problems/292/) · [Planar limit shapes](problems/326/) · [Lieb–Oxford](problems/378/) · [Witsenhausen](problems/380/) · [Kazhdan–Lusztig](problems/421/)
+
+A candidate proof is a manuscript for a stated interpretation of the question. The linked notes explain any limits on that interpretation. The status describes what the linked record establishes. Partial results can include restricted theorems and obstructions to a proposed proof.
 
 The full counterexample is [#495, the Ballier–Stein domino conjecture](problems/495/). Its [paper and Lean development](https://github.com/VictorLiwentao/ballier-stein-domino) have their own repository. See also [Wentao Li’s mathematics catalogue](https://github.com/VictorLiwentao/math).
 
@@ -13,16 +17,24 @@ The full counterexample is [#495, the Ballier–Stein domino conjecture](problem
 | Problem | Status | Progress |
 |---|---|---|
 | [282 · The Word Problem for One-Relation Monoids](problems/282/) | Partial progress | A run comparison decides equality for a restricted family in the monadic case. |
-| [421 · A combinatorial interpretation of Kazhdan–Lusztig polynomials](problems/421/) | Candidate proof | [Research folder](https://github.com/VictorLiwentao/math/tree/main/docs/research-notes/kazhdan-lusztig-polynomials) · [Paper](https://github.com/VictorLiwentao/math/blob/main/docs/research-notes/kazhdan-lusztig-polynomials/masks.pdf) · A nonrecursive rule selects subexpressions by comparing colored matchings. |
+| [292 · A counting rule for Kronecker coefficients](problems/292/) | Candidate proof | [Paper](problems/292/kronecker.pdf) · A tableau correspondence covers all triples. The grouping test uses modular cancellation. Membership in #P remains open. |
+| [421 · A combinatorial interpretation of Kazhdan–Lusztig polynomials](problems/421/) | Candidate proof | [Research folder](https://github.com/VictorLiwentao/math/tree/main/docs/research-notes/kazhdan-lusztig-polynomials) · [Paper](https://github.com/VictorLiwentao/math/blob/main/docs/research-notes/kazhdan-lusztig-polynomials/masks.pdf) · A nonrecursive mask rule and a [separate canonical basis question](problems/421/canonical-leaves/). |
 
 ### Analysis & PDE
 
 | Problem | Status | Progress |
 |---|---|---|
 | [202 · Banach-Mazur Rotation Problem](problems/202/) | Partial progress | An orbit criterion tests compact distortions of Hilbert norms. The unrestricted rotation problem remains open. |
-| [463 · Stone-Weierstrass Problem for C*-Algebras (Pure States and Zero)](problems/463/) | Partial progress | Reductions through prime quotients and support projections isolate an obstruction in the pure-state separation problem. |
+| [330 · The balanced trilinear Hilbert transform](problems/330/) | Prior result | The listed L⁴ estimate follows from earlier bounds. |
+| [463 · Stone-Weierstrass Problem for C*-Algebras (Pure States and Zero)](problems/463/) | Partial progress | Reductions through prime quotients and support projections isolate an obstruction. See also [outer cyclic actions](problems/463/outer-actions/). |
 | [475 · Hot Spots Conjecture for Convex Planar Domains](problems/475/) | Prior result | Two preprints on nonsmooth planar domains cover the strict hot-spots statement for bounded convex planar domains, including eigenvalue multiplicity. |
 | [499 · Global Regularity of the De Gregorio Model on the Circle](problems/499/) | Partial progress | An exact Fourier recurrence gives a finite upper bound on the time Taylor radius even for a globally smooth solution. Real-time blowup remains unresolved. |
+
+### Applied & computational mathematics
+
+| Problem | Status | Progress |
+|---|---|---|
+| [380 · Witsenhausen’s two-controller problem](problems/380/) | Candidate proof | [Paper and Lean development](https://github.com/VictorLiwentao/witsenhausen-counterexample) · A limit formula gives the cost and selects policies at ties. |
 
 ### Combinatorics & discrete geometry
 
@@ -48,12 +60,13 @@ The full counterexample is [#495, the Ballier–Stein domino conjecture](problem
 
 | Problem | Status | Progress |
 |---|---|---|
-| [294 · Computability of the Shannon Capacity of Finite Graphs](problems/294/) | Partial progress | A type-class reduction relates Shannon capacity to finite symmetry problems. Effective convergence for arbitrary graphs remains open. |
+| [294 · Computability of the Shannon Capacity of Finite Graphs](problems/294/) | Partial progress | A type-class reduction relates Shannon capacity to finite symmetry problems. See also [five related papers](problems/294/zero-error/). |
 
 ### Geometry & topology
 
 | Problem | Status | Progress |
 |---|---|---|
+| [259 · The Nirenberg problem on the two-sphere](problems/259/) | Candidate proof | [Paper](problems/259/nirenberg.pdf) · A spectral limit tests prescribed curvature. The test is infinite. |
 | [487 · Remeslennikov's Profinite Rigidity Conjecture for Free Groups](problems/487/) | Partial progress | A finite metabelian quotient rules out the three-power relation family as candidates for absolute profinite rigidity counterexamples. |
 | [495 · Ballier-Stein conjecture on decidable domino problems](problems/495/) | Full counterexample | A two-generator group has a decidable domino problem and finite subgroups of unbounded order. The linked repository contains the paper and Lean formalization. |
 
@@ -70,6 +83,7 @@ The full counterexample is [#495, the Ballier–Stein domino conjecture](problem
 | Problem | Status | Progress |
 |---|---|---|
 | [323 · Finiteness of central configurations for the n-body problem, n >= 4](problems/323/) | Partial progress | Projective lines and collision orders give restrictions on possible families of central configurations. |
+| [378 · The optimal Lieb–Oxford constant](problems/378/) | Candidate proof | [Paper](problems/378/lieb-oxford.pdf) · An explicit series pairs universal estimates with an optimality construction. |
 
 ### Number theory & arithmetic geometry
 
@@ -82,8 +96,10 @@ The full counterexample is [#495, the Ballier–Stein domino conjecture](problem
 
 | Problem | Status | Progress |
 |---|---|---|
+| [326 · Realizable limit shapes in the plane](problems/326/) | Candidate proof | [Paper](problems/326/fpp-shapes.pdf) · Countably many radial tests and interpolation theorems for random travel times. |
 | [387 · p-adic Littlewood conjecture](problems/387/) | Partial progress | Digit-block relations constrain candidate exceptions to the mixed Littlewood conjecture. |
 | [407 · Decidability of conjugacy for shifts of finite type](problems/407/) | Partial progress | Explicit factorizations test changes to edges between two components. The general conjugacy decision problem remains open. |
+| [439 · Strict convexity in planar first-passage percolation](problems/439/) | Prior result | Earlier work implies the listed claim. Three related manuscripts treat flat faces, interfaces and concentration. |
 | [447 · Do all triangular billiards have some periodic trajectory?](problems/447/) | Partial progress | Fan itineraries and an exact orbit test a proposed construction for obtuse triangles. |
 | [485 · Cutoff for Vertex-Transitive Expander Graphs](problems/485/) | Partial progress | A nonbacktracking path-count criterion and two failed constructions isolate what a transitive expander counterexample would need. |
 
@@ -99,7 +115,7 @@ The full counterexample is [#495, the Ballier–Stein domino conjecture](problem
 | Problem | Status | Progress |
 |---|---|---|
 | [120 · Log-Rank Conjecture in Communication Complexity](problems/120/) | Partial progress | Signed rectangle representations give a communication bound when negative overlaps are small. Finding such a representation for every low-rank matrix remains open. |
-| [221 · Deterministic polynomial-time exact bipartite matching](problems/221/) | Partial progress | The notes reduce the search to a restricted matching family and give a determinant test under symmetry assumptions. |
+| [221 · Deterministic polynomial-time exact bipartite matching](problems/221/) | Partial progress | A [counterexample to the affine-slice determinant test](problems/221/affine-slice/) leaves the general search problem open. |
 | [325 · Fourier Entropy-Influence Conjecture](problems/325/) | Partial progress | The notes separate the entropy cost of naming the first spectral coordinate from that of naming the rest, and test lifts and cyclic examples. |
 | [389 · Evasiveness Conjecture for Graph Properties](problems/389/) | Partial progress | The argument treats monotone graph properties determined by component sizes. |
 | [399 · Trifference Problem: Exponential Rate of Ternary Perfect 3-Hash Codes](problems/399/) | Partial progress | A lower bound on the number of Sherali–Adams rounds limits the box-counting approach. The optimal trifference rate remains unknown. |

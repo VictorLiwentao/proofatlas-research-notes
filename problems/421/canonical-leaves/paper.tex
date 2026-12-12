@@ -1,0 +1,343 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,xcolor}
+\usepackage[letterpaper,margin=1.05in,top=0.95in,bottom=0.96in,headheight=14pt]{geometry}
+\definecolor{ink}{HTML}{174C68}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Selecting canonical light leaves by descent coordinates},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\F}{\mathcal F}
+\newcommand{\M}{\mathcal M}
+\newcommand{\C}{\mathrm{CLL}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\BS}{\mathrm{BS}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\bw}{\mathbf w}
+\newcommand{\by}{\mathbf y}
+\newcommand{\gdim}{\operatorname{gdim}}
+\newcommand{\HH}{\underline H}
+\newcommand{\red}{\overline}
+\newcommand{\vect}{\operatorname{vec}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks
+\raggedbottom
+\title{\vspace{-2.2em}Selecting canonical light leaves\\by descent coordinates}
+\author{Wentao Li \qquad ChatGPT (OpenAI)}
+\date{Research draft \enspace$\cdot$\enspace December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Libedinsky and Williamson ask which canonical light leaves give a basis after restriction to a distinguished indecomposable summand. We give a finite test on subexpressions of a fixed reduced word. Its main ingredient is a unitriangular pairing between leaf maps and monomials indexed by the positions at which the running product has a descent. Consequently the first independent restricted leaves can be read from the image of the favourite projector in monomial coordinates, without constructing any leaf maps. We recover this particular projector by simultaneous linear constraints on the prefixes. The proof uses the Soergel character theorem. The test applies to arbitrary Coxeter systems in the standard real realization and uses global linear algebra.
+\end{abstract}
+
+\section{Which leaves form a basis?}
+
+A count of the right size need not select a basis. In type $A_3$, for the reduced word $13231$ and endpoint the identity, the masks $01010$ and $10001$ have the same defect. The coefficient in question is one. After the projection of Libedinsky and Williamson, the first leaf is zero and the second spans the required line. In affine type $\widetilde A_2$ one can instead have two nonzero leaves spanning the same line. We want a uniform way to distinguish these cases.
+
+Let $(W,S)$ be a Coxeter system, $\by=(s_1,\ldots,s_n)$ a reduced expression for $y$, and $x\le y$. For a binary mask $a$ put
+\[
+ w_i(a)=s_1^{a_1}\cdots s_i^{a_i},\qquad
+ D(a)=\{i:w_{i-1}(a)s_i<w_{i-1}(a)\},\qquad d(a)=|D(a)|,
+\]
+with $w_0(a)=1$. Write $\F_x=\{a:w_n(a)=x\}$. A descent counts whether or not the letter is taken. Deodhar's defect is the number of skipped ascents minus the number of skipped descents, hence
+\[
+ \delta(a)=n-\ell(x)-2d(a) \qquad (a\in\F_x).
+\]
+Order masks at an endpoint by increasing $\sum_{i\in D(a)}2^{i-1}$, denoting the order by $\prec$. At the last differing bit the products immediately after the bit agree. The products just before it are the shorter and longer elements of a right $s_i$-pair, so exactly one mask has a descent there. All later descent indicators agree. This proves there are no ties.
+
+We use the real realization of \cite[\S3.1]{EW} on the finite support of the word. Write $B_w$ for an indecomposable Soergel bimodule and $\BS(\by)$ for the word bimodule. For any source $M$ put
+\[
+ \mathcal D_x(M)=
+ \big(\Hom^\bullet(M,B_x)/\Hom^\bullet_{<x}(M,B_x)\big)\otimes_R\RR .
+\]
+Here $R$ is the polynomial ring of the realization, the quotient kills maps factoring through sums of shifts of $B_z$ for $z<x$, and $\RR=R/R_{>0}$. The inclusion $i_y:B_y\hookrightarrow\BS(\by)$ of the favourite projector in \cite[\S2.6]{LW} induces the surjection $\pi(f)=f i_y$.
+
+\begin{theorem}\label{main}
+Let $\M_x(\by)$ be the set defined in Section~\ref{rule}. In each defect, this set indexes the first linearly independent rows in the ordered family
+\[
+ \big(\pi(\C_{\by,a})\big)_{a\in\F_x}
+ \quad\text{in }\mathcal D_x(B_y),
+\]
+where a row is retained exactly when it is outside the span of its predecessors of the same defect. The retained rows give a homogeneous basis. In particular
+\[
+ \boxed{\displaystyle P_{x,y}(q)=\sum_{a\in\M_x(\by)}q^{d(a)}.}
+\]
+\end{theorem}
+
+This is a proposed solution to \cite[Problem 1.2]{LW} in the sense of canonicity specified in their Remark 3.1. The word is fixed. We use the degree $-1$ down map of their Lemma 3.3, with a grading correction to the normalization in the arXiv version explained in Section~\ref{leaves}. Rescaling any leaf by a nonzero scalar preserves the answer.
+
+\paragraph{Relation to earlier rules.}
+Brenti \cite[Problem 1.10]{B} asks for a combinatorial interpretation of the counting identity. Henriksson's December 8 drafts \cite{H1,H2} already propose general mask rules. In particular \cite{H2} proves an endpoint monomial basis theorem and explicitly sets aside the identification with projected canonical light leaves. Our December 11 draft \cite{prior} selects projected \emph{monomials} using a generic complement. Neither equality of graded dimensions nor a basis of projected monomials identifies the desired leaf rows. Here we prove a triangular comparison of the two ordered families and use the specific inclusion $i_y$. Our rule is global, can involve cancellation and does not explain positivity independently of \cite{EW}. We make no claim of priority for a general mask formula.
+
+\section{A test using the word alone}\label{rule}
+
+Use the letters $J$ occurring in $\by$. The standard parabolic subgroup on $J$ contains the interval $[1,y]$ by the subword property. Its Hecke algebra has the same Kazhdan--Lusztig elements there by bar invariance and triangularity. This permits even $S$ infinite. Put
+\[
+ h_{st}=2\cos(\pi/m_{st}),\qquad h_{ss}=-2,\qquad h_{st}=2\text{ if }m_{st}=\infty.
+\]
+All scalar calculations can take place in the real number field $K=\QQ(h_{st}:s,t\in J)$. Give $X_s$ and $z_i$ weight one. For each $0\le j\le n$ use the commutative algebra over $R_0=K[X_s:s\in J]$ with relations
+\begin{equation}\label{relation}
+ z_i^2=z_i\Big(X_{s_i}+\sum_{k<i}h_{s_k s_i}z_k\Big)\qquad(1\le i\le j).
+\end{equation}
+It is free with basis $z_A=\prod_{i\in A}z_i$ for $A\subseteq [j]$ by successive monic division. Write $Z_s$ for multiplication by $\sum_{i\le j:s_i=s}z_i$.
+
+\paragraph{Prefix tables.}
+A table $T$ at level $j$ is an $R_0$-linear map with one scalar slot for each coefficient of $X^\mu z_B$ in $Tz_A$ with $|\mu|+|B|=|A|$, and all other entries zero. Let $L_j(T)$ list all coefficients of $T1$ and $[T,Z_s]z_A$ for all $s,A$. Impose the following conditions on tables $P_0,\ldots,P_n$ simultaneously. Take $P_0=1$, and for $j\ge1$ write
+\[
+ E_j(z_A z_j^\epsilon)=(P_{j-1}z_A)z_j^\epsilon
+ \quad(A\subseteq[j-1],\ \epsilon=0,1).
+\]
+Require
+\begin{align}
+ P_j1=1,\qquad [P_j,Z_s]&=0,\qquad E_j P_j=P_j E_j=P_j,\label{corner}\\
+ E_j T P_j&=0\qquad\text{for }T\in\ker L_j .\label{kill}
+\end{align}
+One may use a basis of the kernel. Equivalently, introduce a scalar matrix $Q_j$ and require
+\begin{equation}\label{factor}
+ \vect(E_j T P_j)=Q_j L_j(T)
+\end{equation}
+for every single-slot table $T$ (one slot equal to one, the rest zero). Indeed a linear map vanishing on a kernel factors through the image, and the factor extends to the ambient vector space. We prove uniqueness of the $P_j$ in Section~\ref{projector}. No uniqueness of the $Q_j$ is needed.
+
+\paragraph{The mask test.}
+Let $V$ be evaluation with rows $f\in\F_x$, putting $X_s=1$ and
+\[
+ z_i(f)=f_i\Big(1+\sum_{k<i}h_{s_k s_i}z_k(f)\Big).
+\]
+Equivalently sum over all strictly decreasing paths starting at $i$, including the one-vertex path, multiplying the bits at visited positions and $h_{s_k s_l}$ for edges $l\to k$. Put $c_f=V(z_{D(f)})$. Retain $a\in\F_x$ with $d=d(a)$ exactly when \eqref{corner}, \eqref{factor} and the following vector equation admit a solution over $K$.
+\begin{equation}\label{test}
+ \sum_{|A|=d} b_A V(P_n z_A)
+ = c_a+\sum_{\substack{f\in\F_x\\ d(f)<d\text{ or }(d(f)=d,\ a\prec f)}}t_f c_f.
+\end{equation}
+The unknowns in the last equation are $b_A,t_f$ and the common tables. The empty word retains its unique mask. Neither the polynomials nor any previously selected sets appear in the test. It uses prefix variables, and solving for the tables in increasing order of $j$ is convenient. Section~\ref{finite} gives a bounded finite-set interpretation of the simultaneous test.
+
+\section{Recovering the favourite projector}\label{projector}
+
+We recall the necessary facts of Soergel theory \cite{S,EW,LW}. Work first over $\RR$. Let $R=\operatorname{Sym}(\mathfrak h^*)$ with linear forms in degree two. The simple roots $\alpha_s$ are independent, as are the coroots $\alpha_s^\vee$, and $\alpha_t(\alpha_s^\vee)=-h_{st}$. Complete $X_s=\alpha_s$ to a basis by extra variables $Y$. With shifts $M(k)^i=M^{i+k}$ one has $B_s=R\otimes_{R^s}R(1)$. The shifted tensor product for a word of length $j$ has lowest degree $-j$ spanned by the all-ones tensor, denoted by $1$.
+
+\begin{lemma}\label{presentation}
+Forgetting the shift, the word bimodule is the algebra \eqref{relation} extended to $R$. Right linearity of a left-linear table is equivalent to commuting with the $Z_s$. Over the fraction field of $R$ the word splits into mask coordinates. At a mask $f$ the coordinate of $z_i$ is $f_i w_{i-1}(f)\alpha_{s_i}$ and right multiplication by $\lambda\in\mathfrak h^*$ acts by $w_j(f)\lambda$.
+\end{lemma}
+\begin{proof}
+Write $\lambda_i$ for a linear form in tensor position $i$, starting at zero. Use
+\[
+ z_i=\tfrac12\big((\alpha_{s_i})_{i-1}-(\alpha_{s_i})_i\big).
+\]
+Invariants pass through the tensor sign. Splitting a linear form into its invariant part and a multiple of $\alpha_{s_i}$ gives
+$\lambda_i=\lambda_{i-1}-\lambda(\alpha_{s_i}^{\vee})z_i$.
+Passing $\alpha_{s_i}^2$ through the same sign gives
+$z_i^2=z_i(\alpha_{s_i})_{i-1}$, which is \eqref{relation}. These elements generate. The resulting surjection between free left modules of rank $2^j$ is an isomorphism, since $R$ is free over $R^s$ with basis $1,\alpha_s$. The right action by $\lambda$ is multiplication by
+$\lambda_0-\sum_{s\in J}\lambda(\alpha_s^\vee)Z_s$ in operator notation. Independence of the coroots gives the assertion about commutation.
+
+Over the fraction field, at a prefix with product $u$, the next quadratic has distinct roots $0$ and $u\alpha_{s_i}$. The second choice changes the right action to $us_i$. This proves the coordinate formulas by induction. Distinct endpoints have different right characters by faithfulness, so every bimodule map preserves endpoint spaces.
+\end{proof}
+
+For $r<t=rs$, the character theorem and the product formula for the Kazhdan--Lusztig basis give
+\begin{equation}\label{split}
+ B_r B_s\simeq B_t\oplus\bigoplus_{z<t} B_z^{\,m_z},
+ \qquad \Hom^0(B_u,B_v)=
+ \begin{cases}\RR\,\id&u=v,\\0&u\ne v.\end{cases}
+\end{equation}
+The first decomposition has \emph{no shifts}. The second assertion follows from the Hom formula and almost orthonormality \cite[(2.1)]{LW}. The bottom line of the product lies in $B_t$ since $B_z$ starts in degree $-\ell(z)$. The projection onto $B_t$ inside this product is therefore uniquely determined. Iterating this construction from the left is precisely the favourite projector.
+
+\begin{proposition}\label{unique}
+The equations \eqref{corner}--\eqref{kill} determine exactly one family $P_j$. On extension to $R$, $P_j$ is the favourite projector on the prefix of length $j$.
+\end{proposition}
+\begin{proof}
+Suppose the assertion known through $j-1$, starting with the identity on the empty word. The table $E=E_j$ represents $P_{j-1}\otimes\id_{B_{s_j}}$. Indeed right linearity allows the two terms defining $z_j$ to pass through the tensor map. Its image is the product in \eqref{split} for the previous prefix and the new letter. Let $P^*$ be the top projector there extended by zero outside $E$. It preserves $1$. For every commuting degree-zero table $T$ killing $1$, the compression $ETE$ kills the top block, since its action there is scalar. Thus $ETP^*=0$.
+
+We must justify that the slots with no $Y$ suffice. Specialize the entries of $P^*$ at $Y=0$ and extend back to $R$, obtaining $P'$. The matrices $Z_s$ and $E$ involve only $X$. Thus $P'$ is still a bimodule idempotent in the $E$ corner and fixes $1$. By \eqref{split} it is the identity on the single top block and block diagonal with respect to top and lower parts. Hence $P'-P^*$ is idempotent. All its entries belong to the ideal $(Y)$. By taking powers they belong to every power of this ideal, so the difference is zero. This also covers a singular Cartan matrix.
+
+Over the reals the equations now have the solution $P^*$. For any solution $P$, take $T=E-P^*$ in \eqref{kill}. It is an allowed table by the preceding paragraph. Thus $(E-P^*)P=0$. Equation \eqref{split} and $P1=1$ force $P=P^*$. Finally $\ker L_j$ extends from $K$ by ordinary scalar extension of a finite matrix. Once $E$ is fixed over $K$, the equations with a kernel basis are linear over $K$. A unique real solution descends to $K$ by row reduction. This completes the induction.
+\end{proof}
+
+\section{A triangular pairing for actual leaves}\label{leaves}
+
+This section allows any expression $\bw$, including nonreduced ones. In each $B_u$ fix its bottom vector $c_u$ using a reduced expression and bottom-preserving inclusion as in \cite[\S3.1]{LW}. Its top coordinate is the all-taken mask of that expression. Write $\tau_u$ for this coordinate on $B_u$, with $\tau_u(c_u)=1$. The coordinate is polynomial valued by Lemma~\ref{presentation}. The generic $u$-component is one-dimensional, so the normalization determines it independently of the chosen reduced model.
+
+\paragraph{The four maps.}
+Given $r<t=rs$, write $p:B_rB_s\to B_t$ and $i:B_t\to B_rB_s$ for the bottom-preserving maps in \eqref{split}, and $m:B_s\to R$ for multiplication of degree $1$. Write $\gamma=(\id\otimes m)i$. Define $\beta:B_tB_s\to B_t$ by first applying $i\otimes\id$, then merging the last two $B_s$ factors by
+\[
+ a\otimes b\otimes c\longmapsto a\,\partial_s(b)\otimes c,\qquad
+ \partial_s(b)=\frac{b-sb}{\alpha_s},
+\]
+and finally applying $p$. This merge is well-defined by $R^s$-linearity of $\partial_s$. The degree of $\beta$ is $-1$. With $z=(\alpha_s\otimes1-1\otimes\alpha_s)/2$ in the last factor,
+\begin{equation}\label{beta}
+ \beta(c_t\otimes 1)=0,\quad
+ \beta(c_t\otimes z)=c_t,\quad
+ \gamma(c_t)=c_r .
+\end{equation}
+The second equality follows from $\partial_s(\alpha_s/2)=1$.
+
+For a prefix leaf $f$ first take $f\otimes\id$ and then the indicated map.
+\[
+\begin{array}{ccll}
+ \toprule
+ \text{prefix endpoint}&\text{step}&\text{skip }(0)&\text{take }(1)\\
+ \midrule
+ r&\text{up}&\id\otimes m&p\\
+ t&\text{down}&\beta&\gamma\beta\\
+ \bottomrule
+\end{array}
+\]
+Starting with the empty identity gives $F_e=\C_{\bw,e}$ of degree $\delta(e)$. Here and below $e$ denotes a mask. The degrees are respectively $1,0,-1,0$.
+
+\paragraph{Normalization in the source.}
+The sentence following (3.3) in \cite[p.~8, arXiv v1]{LW} would have $\beta$ carry the bottom tensor to $c_t$. This is incompatible with the degree $-1$ Hom space of Lemma 3.3 there. The source bottom is in degree $-\ell(t)-1$, so its image would lie below the target bottom. Equation \eqref{beta} normalizes on the next available degree. All three maps $p,\beta,\gamma$ lie in the one-dimensional spaces of that lemma and are nonzero. The resulting independence test is unchanged by any nonzero choices in those spaces.
+
+\begin{lemma}[Descent pairing]\label{pair}
+For $e,a\in\F_x$ put $\lambda_e=\tau_x F_e$. Then $\lambda_e(z_{D(a)})$ is homogeneous of polynomial weight $d(a)-d(e)$, with negative weight meaning zero. If $d(a)=d(e)$, then
+\[
+ \lambda_e(z_{D(a)})=
+ \begin{cases}
+ 0 & e\prec a,\\
+ 1 & e=a
+ \end{cases}
+ \quad\text{in the indicated cases.}
+\]
+In particular the equal-weight blocks are lower unitriangular.
+\end{lemma}
+
+\begin{proof}
+The input has degree $2d(a)-|\bw|$, the leaf has degree $|\bw|-\ell(x)-2d(e)$ and $\tau_x$ removes the shift by $\ell(x)$. This gives the weight assertion. For a descent $i$ of $a$ let $r_i=w_{i-1}(a)s_i$ be the shorter element. Introduce the adjusted column
+\begin{equation}\label{adjusted}
+ b_a=\prod_{i\in D(a)}\big(z_i-(1-a_i)r_i\alpha_{s_i}\big),
+\end{equation}
+where roots in the correction terms act on the \emph{left}. We show $\lambda_e(b_a)=0$ for $e\prec a$ and $\lambda_a(b_a)=1$ without a weight restriction.
+
+At the final letter $s$ let $r=\min(x,xs)$ and $t=rs$. In split coordinates only prefix endpoints $r,t$ can contribute to final endpoint $x$. If the column is down, its last factor has the following values on those two possibilities:
+\[
+\begin{array}{c|cc}
+ &\text{prefix }r&\text{prefix }t\\ \hline
+ x=r\quad(a_n=1),\quad z_n &0&-r\alpha_s\\
+ x=t\quad(a_n=0),\quad z_n-r\alpha_s&0&-r\alpha_s .
+\end{array}
+\]
+Indeed the bit is forced by the prefix and $x$. An up row has prefix target $B_r$, with no $t$-component by the subword property. Thus an up row paired with a down column gives zero.
+
+When both steps are up, the last column factor is absent. The $r$-component of the prefix output is a scalar multiple of the component of $c_r$, since this component is one-dimensional. Both up maps preserve the bottom tensor. Thus the final pairing equals the prefix pairing.
+
+When both steps are down, the last factor kills the $r$-component by the displayed table. More explicitly, let $v$ be the prefix leaf applied to the adjusted prefix column and put $k=\tau_t(v)$ over the fraction field. Then $v-kc_t$ has zero $t$-component. After tensoring with the adjusted last factor, its entire $x$-component vanishes. This uses bimodule linearity to pass the two terms in $z_n$ through the prefix map. We may therefore replace $v$ by $kc_t$. Equation \eqref{beta} kills the correction term and sends $kc_t\otimes z$ to $kc_t$, followed by $\gamma$ if needed. Again the pairing equals the prefix pairing.
+
+Equal last directions force equal last bits. Removing them preserves the comparison on the prefixes. If the last directions differ and $e\prec a$, the row is up and the column down, already treated. This proves the adjusted assertion by induction from the empty word. Finally $b_a-z_{D(a)}$ is a sum of smaller monomials times positive-weight left coefficients. For $d(e)=d(a)$ the leaf functional vanishes on every such smaller monomial by the weight assertion. This proves the result.
+\end{proof}
+
+\section{From the pairing to the selected basis}\label{finish}
+
+Let $U_x$ be the image of the word bimodule in its $x$-coordinates over $R$, before specializing the roots. For this image we use polynomial weights, omitting the overall word shift. A map of word bimodules induces a map of endpoint images by Lemma~\ref{presentation}, since the target is torsion-free. The same construction applies to split summands.
+
+\begin{lemma}\label{basis}
+The columns $z_{D(a)}$ restricted to $x$, for $a\in\F_x$, form a homogeneous $R$-basis of $U_x$. Their values $c_a$ at $X_s=1$ form a basis of $K^{\F_x}$.
+\end{lemma}
+\begin{proof}
+Each $\lambda_e$ factors through $U_x$ because it uses only endpoint $x$ after localization. Order masks by increasing $d$ and within weight by $\prec$. Lemma~\ref{pair} gives a block upper triangular pairing over $R$ with determinant one. Thus the columns are independent and span over the fraction field, since there are exactly $|\F_x|$ coordinates. For any vector in $U_x$, applying the inverse pairing to its list of polynomial leaf values gives polynomial coefficients. This proves spanning over $R$.
+
+Specialization as coordinate vectors needs a separate check. Order rows and adjusted columns \eqref{adjusted} just by $\prec$. At the last differing bit an earlier row has shorter prefix and the column has longer prefix. The local two-row calculation in Lemma~\ref{pair} makes that factor zero on the earlier row. On the diagonal each descent gives a signed real root. Every real root has simple-root coefficients either all nonnegative or all nonpositive, with at least one nonzero. Thus the adjusted evaluation matrix stays invertible at $X_s=1$. Its columns are combinations of the unadjusted basis just proved, so the latter stays invertible as well. Its entries are in $K$.
+\end{proof}
+
+\begin{lemma}\label{dual}
+Leaf evaluation gives a perfect pairing of $\mathcal D_x(\BS(\bw))$ with $\red U_x=U_x/R_{>0}U_x$. In weight $d$ on the column side the dual defect is $|\bw|-\ell(x)-2d$. Restriction by $i_y$ corresponds to restriction of these functionals to the image of the induced $P_n$ on $\red U_x$.
+\end{lemma}
+\begin{proof}
+Pair any map with a column by taking its top $x$-coordinate and reducing the resulting polynomial at the origin. A map through a shift of $B_z$ for $z<x$ contributes zero, as $B_z$ has no $x$-component. Positive-degree coefficients on either side also contribute zero. For right multiplication on the Hom side the twist by $x$ preserves the positive ideal. Lemma~\ref{pair} gives $|\F_x|$ independent functionals after reduction.
+
+For the reverse bound, split $B_x$ off the word module for a reduced expression of $x$. Apply the ordinary double leaves theorem \cite[Theorem 6.11]{calc}, as stated for bimodules in \cite[\S2.5]{LW}, to maps from $\BS(\bw)$ to that reduced word module, then project to $B_x$. Any pair of leaves ending at $z<x$ factors through a reduced word module for $z$, whose summands have labels $\le z$. These maps vanish in the quotient. Only the all-taken mask on the target ends at $x$, leaving at most $|\F_x|$ generators after reduction. This proves perfectness without assuming a basis theorem for the normalized leaves.
+
+Finally $P_n=i_y p_y$ with $p_y i_y=\id$. Both taking endpoint images and passing to the Hom quotient and reduction respect split sums. Under the pairing, precomposition by $P_n$ is dual to the induced projector on columns. Its dual image identifies with the dual of the column image by restriction, as asserted.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+In the reduced column space take the weight-$d$ image $I_d$ of $P_n$. It is spanned by the classes of $P_n z_A$ for $|A|=d$, since the map from the word module to $U_x$ is surjective and homogeneous. To compute this space from \eqref{test}, expand a projected column of weight $d$ in the basis of Lemma~\ref{basis}. A coefficient at $f$ has weight $d-d(f)$. Higher-weight rows vanish and equal-weight coefficients are constant. Evaluating at $X_s=1$ and discarding lower-weight coordinates therefore recovers exactly the reduction at the origin in weight $d$. Extra variables can be set to zero. In particular one may extend scalars to $\RR$ without changing any solvability test over $K$.
+
+Equation \eqref{test} says precisely that $I_d$ contains a vector with coordinates zero before $a$ and one at $a$. For ordered coordinate functionals this is equivalent to the $a$-th restriction being outside the span of the preceding restrictions. Indeed a functional vanishing on the intersection of the earlier kernels factors through their joint map. If it does not vanish there, scale a witnessing vector. By Lemma~\ref{pair}, replacing coordinate functionals by the ordered leaves is a lower unitriangular change, which preserves the span of every initial segment, also on $I_d$. Lemma~\ref{dual} now proves the basis assertion.
+
+For the polynomial statement put $H_s^2=1+(v^{-1}-v)H_s$ and $\HH_s=H_s+v$. For every expression $\bw$, Lemma~\ref{dual} gives
+\[
+ \gdim\mathcal D_x(\BS(\bw))
+ =\sum_{e\in\F_x}v^{\delta(e)}
+ =[H_x]\prod_{s\text{ in }\bw}\HH_s .
+\]
+In the ordered product, taking the letter has coefficient one, while skipping gives $v$ on an ascent and $v^{-1}$ on a descent. Both sides are additive on split sums, with a source shift $(k)$ multiplying by $v^k$. Products for reduced expressions, one per group element, form a basis by triangularity. Hence the equality determines the same linear functional on the split Grothendieck group by Soergel categorification \cite[Theorem 3.5]{EW}. The character theorem \cite[Theorem 1.1]{EW} gives
+\[
+ \sum_{a\in\M_x(\by)}v^{n-\ell(x)-2d(a)}
+ =[H_x]\ch B_y=[H_x]\HH_y
+ =v^{n-\ell(x)}P_{x,y}(v^{-2}).
+\]
+This gives the required identity.
+\end{proof}
+
+\section{A finite certificate}\label{finite}
+
+For clarity we spell out a bounded version of the test. It is far larger than row reduction. The simultaneous equations have a fixed finite list of slots and use only the word and its Coxeter numbers.
+
+Let $L$ be the least common multiple of $2$ and the $2m_{st}$ for finite $m_{st}$ on $J$, and $\zeta=\exp(2\pi\mathrm i/L)$. Each $h_{st}$ is the sum of two powers of $\zeta$, using two copies of $1$ in the infinite case. Expand the scalar equations \eqref{corner}, \eqref{factor}, \eqref{test} by ordinary monomial multiplication and \eqref{relation}, writing constants as sums and products of these powers and signs. Let $N$ be the sum of $n+2$, the numbers of slots, unknowns and scalar equations, and the total number of symbols in the expanded expressions, with repeated terms written out. Allow a directed acyclic list of at most
+\[
+ 1000(N+1)^6
+\]
+arithmetic gates from $0,1,\zeta^k$ ($0\le k<L$), using addition, subtraction, multiplication and division by nonzero values. Designate outputs for the unknowns. Membership means there exists such a list making all equalities hold.
+
+\begin{proposition}
+This bounded test selects exactly the masks of Section~\ref{rule}.
+\end{proposition}
+\begin{proof}
+An accepting list over $\QQ(\zeta)$ determines the same unique tables, by the linear systems of Proposition~\ref{unique} after field extension. The last system is linear over $K$ once the tables are fixed. Solvability descends to $K$. Conversely for a retained mask solve \eqref{corner}, \eqref{factor} one level at a time, setting free variables to zero, then solve \eqref{test}. No variable from an earlier $Q_j$ is needed at a later level. Building the coefficient arrays from the expanded terms with previous outputs shared costs at most $10(N+1)^3$ gates per level. Elimination with at most $N$ rows and unknowns uses at most $10(N+1)^3$ more by scaling each pivot row and subtracting multiples from all other rows. There are at most $N+1$ levels including the last test. This is within the displayed bound.
+
+For a description using only finite sets, represent a value by numerator and denominator multisets of residues modulo $L$, a multiset $C$ representing $\sum_k C(k)\zeta^k$. Use multiset sum for addition, pairwise residue sums for multiplication, translation by $L/2$ for negation, and the ordinary cross multiplication and swap rules for fractions. A phase multiset represents zero exactly when its integer multiplicity vector satisfies
+\[
+ \prod_{p\mid L,\ p\ {\rm prime}}(1-\mathsf T_{L/p}) C=0 ,
+\]
+where $\mathsf T_j$ is cyclic translation by $j$. Indeed the product kills exactly the nonprimitive Fourier modes, and for integer coefficients the primitive evaluations are Galois conjugates. Thus all equality and denominator tests amount to comparisons of finite multiplicities. The list uses a bounded number of gates and a finite alphabet, so the search is finite. Only the mask is counted, regardless of how many lists certify it.
+\end{proof}
+
+\section{Examples and a failure of the nonzero-row test}
+
+In the following examples $x=1$ and $d=1$. The third column lists masks in the specified order. The last column gives the matrix on reduced descent monomials, with images in columns.
+\[
+\begin{array}{cclc}
+ \toprule
+ \text{type}&\by&\text{masks}&\red P_n\big|_{d=1}\\
+ \midrule
+ A_3 &13231&01010,\ 10001&
+ \begin{pmatrix}0&0\\-1&1\end{pmatrix}\\[6pt]
+ \widetilde A_2&12312&10010,\ 01001&
+ \tfrac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}\\
+ \bottomrule
+\end{array}
+\]
+Here consecutive labels are adjacent in $A_3$, and all distinct labels are adjacent in $\widetilde A_2$. In both examples the equal-weight leaf pairing is the identity. To check the only entry below the diagonal, note that the descending position of the earlier mask is a skipped ascent of the later one. Multiplication there kills the factor $z_i$. Thus in $A_3$ only the second row survives, while in $\widetilde A_2$ the first row already spans the line.
+
+\paragraph{When the two matrices differ.}
+Append a $1$ to the affine word, giving $123121$. The ordered masks at $x=1$ of weight one are
+\[
+ 100100,\qquad 010010,\qquad 000101.
+\]
+Their descent monomials are $z_4,z_5,z_6$. Let $L$ be the matrix of leaf values on these columns and $U$ the induced matrix of the favourite projector. The two matrices and the matrix of restricted leaves are
+\[
+ L=\begin{pmatrix}1&0&0\\0&1&0\\-1&0&1\end{pmatrix},
+ \quad U=\tfrac12\begin{pmatrix}2&-1&-1\\-2&1&1\\2&-1&-1\end{pmatrix},
+ \quad LU=\tfrac12\begin{pmatrix}2&-1&-1\\-2&1&1\\0&0&0\end{pmatrix}.
+\]
+The $-1$ in $L$ can be seen without a matrix computation. The third leaf skips the first three letters, takes the fourth, skips the fifth by multiplication and takes the sixth by $\gamma\beta$. The input $z_4$ becomes $(\alpha_1\otimes1-1\otimes\alpha_1)/2$ in the first surviving factor. The merge differentiates the middle tensor entry, giving $-\partial_1(\alpha_1/2)=-1$. In contrast $z_5$ dies at the skipped ascent. The other subdiagonal entry vanishes for the same reason, at position four of the second leaf.
+
+Thus every coordinate row of $U$ is nonzero, although the third leaf restricts to zero. The two matrices $U$ and $LU$ agree on the ranks of all initial row segments. That weaker invariance is exactly what the selection theorem needs.
+
+\paragraph{Reproducibility.}
+The accompanying \texttt{verify.py} computes the projectors and compares the selected counts with Hecke multiplication. The separate \texttt{direct\_leaves.py} constructs the four maps in split coordinates and checks the leaf pairing and the restricted row choices on all $66$ reduced words in $S_4$ and seven affine words. They share the projector computation. No finite checks are used in the proof.
+
+\begin{thebibliography}{10}\small\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{B} F. Brenti, \emph{Some open problems on Coxeter groups and unimodality}, Proc. Sympos. Pure Math. \textbf{110} (2024), 23--37. \href{https://www.samuelfhopkins.com/OPAC/files/proceedings/brenti.pdf\#page=5}{Problem 1.10 and discussion, pp.~5--6 of the manuscript}.
+\bibitem{EW} B. Elias and G. Williamson, \emph{The Hodge theory of Soergel bimodules}, Ann. of Math. (2) \textbf{180} (2014), 1089--1136. \href{https://arxiv.org/abs/1212.0791}{arXiv:1212.0791}.
+\bibitem{calc} B. Elias and G. Williamson, \emph{Soergel calculus}, Represent. Theory \textbf{20} (2016), 295--374. \href{https://arxiv.org/abs/1309.0865}{arXiv:1309.0865}.
+\bibitem{H1} A. Henriksson, \emph{A nonrecursive mask rule for Kazhdan--Lusztig polynomials}, draft, December 8, 2026. \href{https://doi.org/10.5281/zenodo.24963199}{Zenodo 24963199}.
+\bibitem{H2} A. Henriksson, \emph{A finite colouring rule for Kazhdan--Lusztig polynomials}, draft, December 8, 2026. \href{https://doi.org/10.5281/zenodo.24988322}{Zenodo 24988322}.
+\bibitem{prior} W. Li and ChatGPT (OpenAI), \emph{Selecting subexpressions for Kazhdan--Lusztig polynomials by colored matchings}, \href{https://github.com/VictorLiwentao/math/tree/main/docs/research-notes/kazhdan-lusztig-polynomials}{research draft and computations}, December 11, 2026.
+\bibitem{LW} N. Libedinsky and G. Williamson, \emph{Kazhdan--Lusztig polynomials and subexpressions}, J. Algebra \textbf{568} (2021), 181--192. \href{https://arxiv.org/abs/2004.00045v1}{arXiv:2004.00045v1}, Problem 1.2, \S\S2.5--3.3.
+\bibitem{S} W. Soergel, \emph{Kazhdan--Lusztig-Polynome und unzerlegbare Bimoduln \"uber Polynomringen}, J. Inst. Math. Jussieu \textbf{6} (2007), 501--525. \href{https://arxiv.org/abs/math/0403496}{arXiv:math/0403496}.
+\end{thebibliography}
+\end{document}

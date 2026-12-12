@@ -17,4 +17,8 @@ Reductions through prime quotients and support projections isolate an obstructio
 
 [Source for the question](https://www.refaad.com/Files/GLM/GLM-14-1-1.pdf)
 
+## Further work
+
+[Outer cyclic actions](outer-actions/) addresses a separate question of Farah and Hirshberg about Naimark counterexamples. The pure-state separation question remains open here.
+
 [Return to the problem index](../../README.md)

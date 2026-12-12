@@ -1,0 +1,7 @@
+111 112 221  None
+111 111 222  None
+112 121 211  None
+111 122 211  None
+111 121 212  (1, 4, 3, 1, 1)
+Tiny instances checked by direct enumeration: 29
+Ordered pairs checked for addition, p=7: 256

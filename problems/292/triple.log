@@ -1,0 +1,13 @@
+triple map n=1, alphabets=(2, 2, 2), p=2, all 8 inputs and outputs agree
+triple map n=1, alphabets=(2, 2, 2), p=3, all 8 inputs and outputs agree
+triple map n=2, alphabets=(2, 2, 2), p=3, all 36 inputs and outputs agree
+triple map n=2, alphabets=(2, 2, 2), p=5, all 36 inputs and outputs agree
+triple map n=3, alphabets=(2, 2, 2), p=5, all 120 inputs and outputs agree
+triple map n=3, alphabets=(2, 2, 2), p=7, all 120 inputs and outputs agree
+triple map n=4, alphabets=(2, 2, 2), p=5, all 330 inputs and outputs agree
+triple map n=4, alphabets=(2, 2, 2), p=7, all 330 inputs and outputs agree
+triple map n=5, alphabets=(2, 2, 2), p=7, all 792 inputs and outputs agree
+triple map n=5, alphabets=(2, 2, 2), p=11, all 792 inputs and outputs agree
+triple map n=2, alphabets=(3, 2, 2), p=3, all 78 inputs and outputs agree
+triple map n=3, alphabets=(3, 2, 2), p=5, all 364 inputs and outputs agree
+triple map n=4, alphabets=(3, 2, 2), p=5, all 1365 inputs and outputs agree

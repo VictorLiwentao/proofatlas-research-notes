@@ -1,0 +1,7 @@
+13231 identity d=1, order ['01010', '10001']
+leaves [[1, 0], [0, 1]] projector [[0, 0], [-1, 1]] restricted [[0, 0], [-1, 1]]
+Type A3 {'endpoint groups': 959, 'graded blocks': 1551, 'leaves': 1871, 'nonidentity triangles': 64, 'nonzero dependent rows': 0, 'words': 66, 'two-way braid checks': 16}
+12312 identity d=1, order ['10010', '01001']
+leaves [[1, 0], [0, 1]] projector [[1/2, -1/2], [-1/2, 1/2]] restricted [[1/2, -1/2], [-1/2, 1/2]]
+nontrivial change 123121 identity ['100100', '010010', '000101'] [[1, 0, 0], [0, 1, 0], [-1, 0, 1]] [[1, -1/2, -1/2], [-1, 1/2, 1/2], [1, -1/2, -1/2]] [[1, -1/2, -1/2], [-1, 1/2, 1/2], [0, 0, 0]]
+Affine A2 {'endpoint groups': 202, 'graded blocks': 328, 'leaves': 416, 'nonidentity triangles': 26, 'nonzero dependent rows': 28, 'two-way braid checks': 5, 'words': 7, 'changed projections': 6}

@@ -1,0 +1,48 @@
+empty    endpoints=  1 masks=  1 kept=  1 identity=[('', 0)]
+1        endpoints=  2 masks=  2 kept=  2 identity=[('0', 0)]
+12       endpoints=  4 masks=  4 kept=  4 identity=[('00', 0)]
+121      endpoints=  6 masks=  8 kept=  6 identity=[('000', 0)]
+132      endpoints=  8 masks=  8 kept=  8 identity=[('000', 0)]
+1232     endpoints= 12 masks= 16 kept= 12 identity=[('0000', 0)]
+2132     endpoints= 14 masks= 16 kept= 16 identity=[('0000', 0), ('1001', 1)]
+identity, degree 1 order ['01010', '10001'] matrix [[0, 0], [0, 1]] leading rows (1,)
+12321    endpoints= 20 masks= 32 kept= 24 identity=[('00000', 0), ('10001', 1)]
+identity, degree 1 order ['10010', '00101'] matrix [[0, 0], [0, 0]] leading rows ()
+21323    endpoints= 18 masks= 32 kept= 18 identity=[('00000', 0)]
+identity, degree 1 order ['01010', '10001'] matrix [[0, 0], [-1, 1]] leading rows (1,)
+13231    endpoints= 20 masks= 32 kept= 24 identity=[('00000', 0), ('10001', 1)]
+identity, degree 1 order ['101000', '010010', '001001'] matrix [[0, 0, 0], [0, 0, 0], [0, 0, 0]] leading rows ()
+identity, degree 2 order ['100001', '110011'] matrix [[0, 0], [0, 0]] leading rows ()
+121321   endpoints= 24 masks= 64 kept= 24 identity=[('000000', 0)]
+identity, degree 1 order ['10100', '01010', '00101'] matrix [[0, 0, 0], [0, 0, 0], [0, 0, 0]] leading rows ()
+identity, degree 2 order ['10001', '11011'] matrix [[0, 0], [0, 0]] leading rows ()
+12121    endpoints= 10 masks= 32 kept= 10 identity=[('00000', 0)]
+identity, degree 1 order ['10010', '01001'] matrix [[1/2, -1/2], [-1/2, 1/2]] leading rows (0,)
+12312    endpoints= 22 masks= 32 kept= 26 identity=[('00000', 0), ('10010', 1)]
+identity, degree 1 order ['100100', '010010', '000101'] matrix [[1, -1/2, -1/2], [-1, 1/2, 1/2], [1, -1/2, -1/2]] leading rows (0,)
+identity, degree 2 order ['100001', '110011'] matrix [[0, 0], [0, 0]] leading rows ()
+123121   endpoints= 30 masks= 64 kept= 36 identity=[('000000', 0), ('100100', 1)]
+identity, degree 1 order ['100100', '010010', '001001'] matrix [[1/2, 0, 1/2], [-1/2, 0, -1/2], [1/2, 0, 1/2]] leading rows (0,)
+123123   endpoints= 30 masks= 64 kept= 40 identity=[('000000', 0), ('100100', 1)]
+identity, degree 1 order ['101000', '010010', '001001'] matrix [[0, 0, 0], [0, 0, 0], [-2, -1, 1]] leading rows (2,)
+identity, degree 2 order ['100001', '110011'] matrix [[0, 0], [0, 0]] leading rows ()
+121321   endpoints= 30 masks= 64 kept= 36 identity=[('000000', 0), ('001001', 1)]
+identity, degree 1 order ['010100', '100010', '001001'] matrix [[0, 0, 0], [0, 1, 1], [0, 0, 0]] leading rows (1,)
+123213   endpoints= 30 masks= 64 kept= 36 identity=[('000000', 0), ('100010', 1)]
+identity, degree 1 order ['010100', '100010', '000101'] matrix [[0, 0, 0], [-2, 1, 1], [0, 0, 0]] leading rows (1,)
+identity, degree 2 order ['110110', '010001'] matrix [[0, 0], [0, 0]] leading rows ()
+123212   endpoints= 30 masks= 64 kept= 36 identity=[('000000', 0), ('100010', 1)]
+identity, degree 1 order ['101000', '001010', '010001'] matrix [[0, 0, 0], [0, 0, 0], [2, -1, 1]] leading rows (2,)
+identity, degree 2 order ['100010', '011011'] matrix [[0, 0], [0, 0]] leading rows ()
+121312   endpoints= 30 masks= 64 kept= 36 identity=[('000000', 0), ('010001', 1)]
+identity, degree 1 order ['01010', '10001'] matrix [[0, 0], [-1, 1]] leading rows (1,)
+12321    endpoints= 22 masks= 32 kept= 24 identity=[('00000', 0), ('10001', 1)]
+identity, degree 1 order ['101000', '010010', '001001'] matrix [[0, 0, 0], [1/2, 1, 0], [-1, 0, 1]] leading rows (1, 2)
+identity, degree 2 order ['100001', '110011'] matrix [[0, 0], [1/2, 1]] leading rows (1,)
+121321   endpoints= 34 masks= 64 kept= 48 identity=[('000000', 0), ('010010', 1), ('001001', 1), ('110011', 2)]
+identity, degree 1 order ['101000', '010010', '001001'] matrix [[0, 0, 0], [1/2, 1, 0], [-1, 0, 1]] leading rows (1, 2)
+identity, degree 2 order ['100001', '110011'] matrix [[0, 0], [1/2, 1]] leading rows (1,)
+121321   endpoints= 34 masks= 64 kept= 48 identity=[('000000', 0), ('010010', 1), ('001001', 1), ('110011', 2)]
+identity, degree 1 order ['100010', '010001'] matrix [[1, 0], [0, 1]] leading rows (0, 1)
+234123   endpoints= 46 masks= 64 kept= 64 identity=[('000000', 0), ('100010', 1), ('010001', 1)]
+Passed 23 words. Endpoints, masks, survivors: 477 887 579

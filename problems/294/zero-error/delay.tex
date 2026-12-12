@@ -1,0 +1,317 @@
+\input{head}
+\geometry{textheight=9.05in,textwidth=6.36in}
+\newcommand{\bx}{\boxtimes}
+\newcommand{\pow}[2]{#1^{\bx #2}}
+\title[Zero-error coding with a delayed coordinate]{A one-block delay preserves Shannon capacity\\ under lexicographic products}
+\author{Wentao Li}
+\author[ChatGPT (OpenAI)]{ChatGPT (OpenAI)}
+\date{Research draft, December 11, 2026}
+\hypersetup{pdftitle={A one-block delay preserves Shannon capacity under lexicographic products},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\begin{document}
+\begin{abstract}
+For all finite graphs, the two ordered lexicographic products and the
+strong product have the same Shannon capacity. A code for the strong
+product can be used $k$ times on the lexicographic product at a cost
+of just one extra block. This answers a question of Sason. The conversion
+also preserves arbitrary parallel side channels. We use this stronger
+statement to prove lexicographic multiplicativity for every pointwise
+minimal element of the asymptotic spectrum of graphs. We also give a computability
+criterion in terms of a dense sequence of minimal spectral points.
+\end{abstract}
+\maketitle
+\section{The capacity identity}
+
+All graphs are finite, simple and undirected. Write $a\perp_G b$ when
+$a$ and $b$ are distinct and nonadjacent in $G$. Such letters are
+distinguishable. A code of length $n$ is a set of words in which
+every distinct pair is distinguishable at some coordinate. Its maximum
+size is $\alpha(\pow{G}{n})$. We use the multiplicative convention
+\[
+ \Theta(G)=\sup_{n\ge1}\alpha(\pow{G}{n})^{1/n}
+\]
+for Shannon capacity \cite{shannon}. On $V(G)\times V(H)$ the
+distinguishability rules are
+\begin{align*}
+ (g,h)\perp_{G\bx H}(g',h') &\iff
+     g\perp_G g' \ \text{or}\ h\perp_H h',\\
+ (g,h)\perp_{G\circ H}(g',h') &\iff
+     g\perp_G g' \ \text{or}\ (g=g'\ \text{and}\ h\perp_H h').
+\end{align*}
+When two outer letters are adjacent, the second test discards all the
+information in the inner letters.
+
+\begin{theorem}\label{th:main}
+For every $G,H,K$,
+\[
+ \Theta((G\circ H)\bx K)=\Theta(G\bx H\bx K)
+                         =\Theta((H\circ G)\bx K).
+\]
+\end{theorem}
+
+Taking $K=K_1$ rules out the strict inequality asked for by Sason
+\cite[\S6, (145)]{sason}. Neither ordering loses capacity. In particular,
+for the graphs $X_m$ of \cite[(158)--(160)]{sason}, both ordered products
+with $\overline{X_m}$ have capacity $|V(X)|^m$. The identity concerns
+joint coding and does not require $\Theta(G\bx H)=\Theta(G)\Theta(H)$.
+
+\section{The first different message}
+
+\begin{lemma}\label{lem:code}
+Let $X=G\bx H\bx K$ and $Y=(G\circ H)\bx K$. For all $n,k\ge1$,
+\[
+ \alpha\bigl(Y^{\bx n(k+1)}\bigr)
+ \ \ge\ \alpha\bigl(X^{\bx n}\bigr)^k .
+\]
+\end{lemma}
+
+\begin{proof}
+We may suppose the graphs are nonempty. Take a largest length-$n$
+code $C$ on $X$. Write a sequence of $k$ messages in $C$ as
+$(g_i,h_i,z_i)_{i=1}^k$, where each component is an entire word of
+length $n$. Use fixed padding words at the unfilled ends. The transmission
+on $Y$ has the form
+\[
+\begin{array}{c|ccccc}
+ \text{block}&1&2&\cdots& k & k+1\\ \hline
+ G&\ast &g_1&\cdots&g_{k-1}&g_k\\
+ H&h_1&h_2&\cdots&h_k&\ast\\
+ K&z_1&z_2&\cdots&z_k&\ast
+\end{array}
+\]
+or, precisely, block $i$ is $(g_{i-1},h_i,z_i)$.
+
+Compare two different message sequences. Let $i$ be the first index
+where the messages differ. Some position in message $i$ distinguishes
+the two words in $X$.
+If the witness is in $K$, it survives in block $i$. If it is in $H$,
+the entire $G$ words of block $i$ coincide, since message $i-1$ was
+common or the padding was used. The inner witness therefore survives.
+If it is in $G$, it survives in block $i+1$ regardless of the two
+inner letters there. The final padding block covers the case $i=k$.
+Every pair is distinguished, proving both injectivity and the code bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+A $Y$-code is already an $X$-code. Conversely, for each fixed $n$,
+Lemma~\ref{lem:code} gives
+\[
+ \Theta(Y)\ge\lim_{k\to\infty}
+          \alpha(X^{\bx n})^{k/(n(k+1))}
+       =\alpha(X^{\bx n})^{1/n}.
+\]
+Take the supremum over $n$ and then exchange $G$ and $H$.
+\end{proof}
+
+For example the diagonal in $G\bx\overline G$ gives a particularly
+simple encoder. With a fixed vertex $a$, the $k$ symbols
+$x_1,\ldots,x_k$ are sent as
+\[
+ (a,x_1),(x_1,x_2),\ldots,(x_{k-1},x_k),(x_k,a).
+\]
+For $G=C_5$ this converts $5^k$ messages into $k+1$ uses, although the
+one-use independence number of $C_5\circ\overline{C_5}$ is just four.
+Indeed, its occupied outer vertices must be independent and each fiber
+holds at most two letters.
+
+\section{What parallel channels detect}
+
+A graph spectral point is a nonnegative real invariant $f$ normalized
+by $f(K_1)=1$, additive under disjoint union, multiplicative under
+strong product and monotone under maps preserving distinguishable
+pairs. Order the set $\Delta$ of these points by pointwise comparison.
+It is compact and metrizable in the pointwise topology, since the graphs up to isomorphism are countable, each
+coordinate is in $[0,|V(G)|]$ and the defining conditions are closed.
+Zuiddam's duality theorem \cite[Theorem 1.1]{zuiddam} gives
+$\Theta(G)=\min_{f\in\Delta}f(G)$.
+
+\begin{lemma}\label{lem:detect}
+For nonempty graphs $A,B$, the following statements are equivalent.
+\begin{enumerate}
+\item $\Theta(A\bx K)\le\Theta(B\bx K)$ for every graph $K$.
+\item For every $f\in\Delta$ there is a $g\in\Delta$ with $g\le f$
+and $g(A)\le f(B)$.
+\item $f(A)\le f(B)$ for every minimal $f\in\Delta$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Assume the first statement and fix $f$. Enumerate the nonempty graphs
+up to isomorphism as $W_1,W_2,\ldots$. For $n\ge1$, take an integer
+$M\ge\max_{i\le n} f(W_i)^n$ and form the disjoint union
+\[
+ D_n=n^2M K_1\ \sqcup\
+ \bigsqcup_{i=1}^n
+ \left\lceil M/f(W_i)^n\right\rceil W_i^{\bx n},
+\]
+where a coefficient counts copies. Thus $f(D_n)\le(n^2+2n)M$.
+Choose $g_n$ minimizing the evaluation on $A\bx D_n$. By statement 1,
+\[
+ g_n(A)g_n(D_n)\le f(B) f(D_n) \le f(B)(n^2+2n)M.
+\]
+The large constant term controls $g_n(A)$, while the powers detect
+any fixed excess over $f(W_i)$. More precisely, the first summand
+and then the $i$th summand give
+\[
+ g_n(A)\le f(B)(1+2/n),\qquad
+ g_n(W_i)\le f(W_i)\bigl(f(B)(n^2+2n)\bigr)^{1/n}
+ \quad(i\le n),
+\]
+using $g_n(A)\ge1$. A convergent subsequence gives statement 2.
+
+Statement 2 implies 3 by minimality. For the converse to 1, take
+a minimizer $h$ on $B\bx K$ and a minimal $f\le h$. Such an $f$ exists
+by minimizing $\sum_i 2^{-i}f(W_i)/|V(W_i)|$ on the compact set of
+points below $h$. By statement 3,
+$\Theta(A\bx K)\le f(A)f(K)\le h(B)h(K)=\Theta(B\bx K)$.
+\end{proof}
+
+\begin{corollary}\label{cor:min}
+Every pointwise minimal graph spectral point satisfies
+$f(G\circ H)=f(G)f(H)$ for all graphs $G,H$.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem:detect} in both directions to Theorem~\ref{th:main}.
+The identity for an empty factor is immediate.
+\end{proof}
+
+This is property (L) in Vrana \cite[\S4.4]{vrana} on the minimal
+part of the spectrum. The proof makes no assertion about the remaining
+points. In particular, the delay argument requires an independent
+code. Two arbitrary inputs could already differ in an earlier block
+without being distinguishable there.
+
+\section{A criterion for several coordinates}
+
+Let $D$ be a loopless directed graph on $[r]$. On the Cartesian product
+of the alphabets of $G_1,\ldots,G_r$, define a graph $P_D$ in which
+two tuples are distinguishable if some $i$ satisfies
+\[
+ x_i\perp_{G_i} y_i \quad\text{and}\quad
+ x_j=y_j\text{ for every }j\to i.
+\]
+Thus a coordinate may be used only when its specified predecessors agree.
+\begin{theorem}
+Equality $\Theta(P_D)=\Theta(\boxtimes_i G_i)$ holds for all finite
+factor graphs if and only if $D$ is acyclic.
+\end{theorem}
+\begin{proof}
+If $D$ is acyclic, let $d_i$ be the length of a longest directed path
+starting at $i$. Send coordinate $i$ of message $t$ in block $t+d_i$,
+padding all other positions with fixed words. At the first differing
+message $t$, choose any distinguishing coordinate $i$ and position.
+For every $j\to i$ the corresponding block carries coordinate $j$
+from index $t+d_i-d_j<t$, or padding. All predecessors thus agree.
+The loss is at most $\max_i d_i$ blocks, independent of the number
+of messages. The same limit as in Theorem~\ref{th:main} proves equality.
+
+Conversely choose a directed cycle of length $s$, use two isolated
+letters at each of its vertices and singleton alphabets elsewhere.
+Every binary string on the cycle is confusable with its bitwise complement.
+These pairs partition the vertices into $2^{s-1}$ cliques. Their
+products cover each $n$th power by $2^{(s-1)n}$ cliques, whereas the
+strong product of the factors is edgeless on $2^s$ letters.
+\end{proof}
+
+\section{A computability criterion}\label{sec:criterion}
+
+The same ability to test many spectral inequalities at once has a
+consequence for the computability question in \cite[\S10]{lwz}.
+Inputs here are exact adjacency matrices of finite graphs. This
+distinction matters for zero-error capacity \cite{boche}. A sequence
+$(f_i)$ is uniformly computable if one algorithm on $(i,G,t)$ returns
+a rational within $2^{-t}$ of $f_i(G)$.
+
+\begin{theorem}\label{th:comp}
+The following are equivalent.
+\begin{enumerate}
+\item Shannon capacity is uniformly computable on finite graphs.
+\item There exists a uniformly computable sequence of pointwise
+minimal graph spectral points dense among all such points in the
+pointwise topology.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Given statement 2, take successive certified upper estimates from
+the $f_i(G)$ and lower estimates from
+$\alpha(G^{\bx n})^{1/n}$. Their running minimum and maximum converge
+to the same real number. Indeed a minimizer of $f(G)$ can be chosen
+minimal by the compactness argument in Lemma~\ref{lem:detect}, and
+evaluation is continuous. Computing both sides to increasing precision
+until their gap is below the tolerance proves statement 1.
+
+Assume statement 1. A strict upper box is specified by finitely many
+inequalities $f(W_j)<q_j$ with positive rational $q_j$ and nonempty
+graphs $W_j$. We first give two effective tests.
+
+\emph{Open feasibility.} Nonemptiness of a strict upper box in
+$\Delta$ can be semidecided. For positive integers $n$ choose
+an integer $M_n\ge\max_j q_j^n$, and form
+\[
+ B_n=\bigsqcup_j\left\lceil M_n/q_j^n\right\rceil W_j^{\bx n}.
+\]
+A point in the box gives $f(B_n)/M_n\le
+2\sum_j(f(W_j)/q_j)^n\to0$. Conversely, if $\Theta(B_n)<M_n$,
+a minimizing point satisfies all strict inequalities, by looking at
+the summands separately. Run the strict comparisons in parallel.
+The empty list of constraints is feasible.
+
+\emph{Closed infeasibility.} Emptiness of $\Delta$ subject to finitely
+many weak rational upper or lower bounds can be semidecided without
+a capacity oracle. Enumerate all defining spectral constraints on
+finite graphs, including coordinate bounds $0\le f(W)\le |V(W)|$.
+The cohomomorphisms can be enumerated, so all constraints are closed
+polynomial conditions with rational coefficients. Inconsistency is
+witnessed by finitely many of them by compactness of the product of
+the coordinate intervals. Test finite prefixes by real quantifier
+elimination.
+
+Now enumerate all feasible strict upper boxes by the first test. We
+describe a uniform construction starting in any one of them. Inside
+the current box choose a new feasible strict upper box whose weak
+version lies inside the old one, and such that all points of $\Delta$
+in that weak version lie in specified rational open intervals of length
+less than $2^{-n}$ in coordinates $1,\ldots,n$. Search over rational
+data, tightening each old bound strictly. Use the first test for
+feasibility and the second to exclude every violation of the desired
+open intervals, dovetailing all searches.
+
+To see termination, choose a minimal point $h$ in the current box
+by descending from any point in it. Take small rational open
+intervals about its first $n$ coordinates. The compact subset of
+$\Delta$ outside these intervals contains no $g\le h$. Each such $g$
+therefore satisfies $g(W)>q>h(W)$ for some graph and rational $q$.
+A finite subcover supplies strict upper bounds retaining $h$ and
+excluding that compact set even when made weak. Tighten the old
+bounds around $h$ as well. This proves the existence required by
+the search.
+
+The nested nonempty compact sets from the weak boxes determine a
+unique point. The certified intervals compute it. Any smaller point
+would satisfy every weak upper bound as well, proving minimality.
+Finally the same finite-subcover argument puts a strict upper box
+around any minimal point inside an arbitrary neighborhood of it
+relative to $\Delta$. Starting once in each feasible box thus yields
+the required dense sequence.
+\end{proof}
+
+This is a reduction in both directions. It does not supply an
+unconditional algorithm for computing capacity. The missing step is an unconditional test for open feasibility.
+
+\begin{thebibliography}{9}
+\bibitem{shannon} C.~E. Shannon, The zero error capacity of a noisy channel,
+\emph{IRE Trans. Inform. Theory} \textbf{2} (1956), 8--19.
+\doi{10.1109/TIT.1956.1056798}.
+\bibitem{sason} I. Sason, Shannon capacity and related graph invariants
+for lexicographic products, \emph{Entropy} \textbf{28} (2026), 994.
+\doi{10.3390/e28090994}. See also \arx{2608.06573v5}.
+\bibitem{vrana} P. Vrana, Probabilistic refinement of the asymptotic
+spectrum of graphs, \emph{Combinatorica} \textbf{41} (2021), 873--904. \doi{10.1007/s00493-020-4324-5}. See also \arx{1903.01857v1}, \S4.4.
+\bibitem{zuiddam} J. Zuiddam, The asymptotic spectrum of graphs and
+the Shannon capacity, \emph{Combinatorica} \textbf{39} (2019), 1173--1184.
+\doi{10.1007/s00493-019-3992-5}. See also \arx{1807.00169v2}.
+\bibitem{boche} H. Boche and C. Deppe, Computability of the zero-error
+capacity of noisy channels, \arx{2010.06873v3}.
+\bibitem{lwz} A. Luchnikov, J. Wittebol and J. Zuiddam, Universality
+of asymptotic graph homomorphism, \arx{2512.05357v1}, \S10.
+\end{thebibliography}
+\end{document}

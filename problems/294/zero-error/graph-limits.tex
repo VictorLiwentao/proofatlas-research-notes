@@ -1,0 +1,326 @@
+\input{head}
+\geometry{textheight=8.62in}
+\newcommand{\bx}{\boxtimes}
+\newcommand{\ccf}{\overline{\chi}_f}
+\newcommand{\co}{\longrightarrow}
+\newcommand{\GX}{\mathcal G_\infty}
+\newcommand{\XX}{\mathcal X_\infty}
+\title[Finite approximation in the graph spectrum]{Finite approximation in the asymptotic\\ spectrum distance of graphs}
+\author{Wentao Li}
+\author[ChatGPT (OpenAI)]{ChatGPT (OpenAI)}
+\date{Research draft, December 11, 2026}
+\hypersetup{pdftitle={Finite approximation in the asymptotic spectrum distance of graphs},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\begin{document}
+\begin{abstract}
+We give countable graphs at arbitrarily large distance from the class
+of finite graphs in the asymptotic spectrum distance. In fact, every
+finite-graph spectral point admits two extensions separated by the same
+countable witness. We characterize the closure of the finite graphs by constancy on fibers of restriction and identify the largest spectral point on graphs
+with finite clique cover number. In the other direction we determine
+exactly which finite graphs are accumulation points of the finite
+graphs. The construction uses complements of generalized Mycielski graphs.
+\end{abstract}
+\maketitle
+
+\section{Results}
+We follow de Boer, Buys and Zuiddam \cite[\S4.2]{dbbz}.
+Write $\GX$ for simple graphs with at most continuum many vertices and
+finite clique cover number. A cohomomorphism $G\co H$ preserves
+distinct nonadjacent pairs. This is a homomorphism of complements.
+A spectral point $F$ is nonnegative, monotone for cohomomorphisms,
+additive on disjoint unions, multiplicative on strong products and
+normalized by $F(K_1)=1$. Write $\XX$ for the set of such functions,
+$\mathcal X$ for their finite-domain counterparts, and put
+\[
+ d(G,H)=\sup_{F\in\XX}|F(G)-F(H)|.
+\]
+We identify graphs at distance zero. The induced distance on finite
+graphs is the usual finite spectrum distance \cite[Theorem 4.8]{dbbz}.
+Let $E_k$ be the edgeless graph on $k$ vertices.
+
+\begin{theorem}\label{th:infinite}
+For each integer $k\ge5$ there is a countable graph $T_k$ with clique
+cover number $k$ such that for every $f\in\mathcal X$ there are two
+extensions $F_-,F_+\in\XX$ satisfying
+\[
+ F_-(T_k)\le4,\qquad F_+(T_k)=k.
+\]
+Consequently $d(T_k,H)\ge(k-4)/2$ for every finite $H$.
+\end{theorem}
+
+This gives a negative answer to Problem 7.3 of \cite{dbbz}. A simpler
+proof using just the fractional clique covering number already
+suffices for non-density. We give both, since the simpler proof also
+answers Remark 4.6 about the maximum spectral point.
+
+\begin{theorem}\label{th:finite}
+Every finite noncomplete graph $G$ is a limit of pairwise
+inequivalent finite graphs distinct from $G$ in the metric.
+The empty graph and the single class of nonempty complete graphs
+are isolated.
+\end{theorem}
+
+Thus Problem 7.4 of \cite{dbbz} has precisely the elementary exceptions.
+Neither result addresses completeness of the entire space.
+
+\section{Finite approximation and the maximum spectral point}
+
+For any $f\in\mathcal X$, define
+\[
+ f_-(G)=\sup_{U\subseteq V(G),\ |U|<\infty} f(G[U]).
+\]
+It is bounded by the clique cover number, since a cover by $k$ cliques
+gives a cohomomorphism into $E_k$. This is an extension of $f$.
+It is monotone by taking the finite image of each finite set.
+It is additive since finite sets in a disjoint union split into two
+finite sets. For the strong product, every finite set is contained
+in the product of its finite projections. Conversely, any two finite
+induced subgraphs give an induced product. Taking suprema gives
+multiplicativity. Thus $f_-\in\XX$.
+
+
+\subsection*{Which graphs can be approximated?}
+In fact the obstruction measured by the fibers of restriction is
+complete. For $G\in\GX$ let
+\[
+ \gamma(G)=\sup\{|F(G)-F'(G)|:F,F'\in\XX,\space{}
+                  F|_{\rm fin}=F'|_{\rm fin}\}.
+\]
+Let $d_{\rm fin}$ be distance to the class of finite graphs, and
+$d_{\rm ind}$ the infimum of $d(G,G[U])$ over finite vertex sets $U$.
+
+\begin{theorem}\label{th:closure}
+For every $G\in\GX$,
+\[
+ \tfrac12\gamma(G)\le d_{\rm fin}(G)\le d_{\rm ind}(G)=\gamma(G).
+\]
+In particular, every graph approximable by finite graphs is approximable
+by its own finite induced subgraphs.
+\end{theorem}
+\begin{proof}
+The first inequality follows by inserting a finite graph between
+$F(G)$ and $F'(G)$ and applying the triangle inequality. The second
+is immediate. For $F\in\XX$ let $f$ be its restriction. Monotonicity
+gives $F(G)\ge f_-(G)$, with $f_-$ itself an extension. Hence
+\[
+ \gamma(G)=\sup_{F\in\XX}\inf_{U\ {\rm finite}}
+           \big(F(G)-F(G[U])\big)\le d_{\rm ind}(G).
+\]
+For the reverse bound take any $a>\gamma(G)$. As $U$ varies, the
+open sets $\{F:F(G)-F(G[U])<a\}$ cover the compact space $\XX$
+\cite[Theorem 4.5(c)]{dbbz}. Take the union $U_*$ of the vertex sets
+in a finite subcover. By monotonicity the single set for $U_*$ still
+covers $\XX$, so $d(G,G[U_*])\le a$. Let $a$ decrease to $\gamma(G)$.
+\end{proof}
+
+\subsection*{A maximal extension}
+Let $c(G)$ be the infimum of $\sum_i w_i$ over \emph{finite} lists
+of cliques $C_i$ with weights $w_i\ge0$ such that every vertex receives
+total weight at least one. On finite graphs this is $\ccf$, the maximum
+finite spectral point \cite[Theorem 2.1]{dbbz}.
+
+\begin{proposition}\label{prop:maximum}
+The function $c$ belongs to $\XX$ and is its greatest element.
+In particular $c(G)$ equals the asymptotic clique cover number on $\GX$.
+\end{proposition}
+\begin{proof}
+Pulling cliques back along a cohomomorphism proves monotonicity.
+Additivity and normalization are immediate. Products of weighted
+cliques show $c(G\bx H)\le c(G)c(H)$.
+
+For the reverse inequality take a finite weighted clique cover of
+$G\bx H$. Enlarge each clique to the product $A_i\times B_i$ of its
+projections, which are cliques. Make a finite graph $G'$ whose vertices
+are the membership sets $I(x)=\{i:x\in A_i\}$ that occur. Distinct
+sets are adjacent when they intersect. Define $H'$ similarly from
+$J(y)=\{i:y\in B_i\}$. Assume the two graphs nonempty, so all membership
+sets are nonempty. Nonadjacent distinct vertices have disjoint
+membership sets, giving cohomomorphisms $G\co G'$ and $H\co H'$.
+For each $i$ the pairs of sets both containing $i$ form a clique
+in $G'\bx H'$. Every pair of sets has representatives $x,y$, so the
+original weights cover the finite product. Hence
+\[
+ c(G)c(H)\le\ccf(G')\ccf(H')=\ccf(G'\bx H')\le\sum_i w_i.
+\]
+Here only finite multiplicativity is invoked. Empty factors give zero.
+
+For maximality use the same membership construction on a cover of
+$G$ alone. Every $F\in\XX$ then satisfies
+$F(G)\le F(G')\le\ccf(G')\le\sum_iw_i$. Take the infimum.
+The last assertion follows by asymptotic rank duality
+\cite[Theorem A.1(iii)]{dbbz}.
+\end{proof}
+
+\section{A countable witness}
+The discrepancy between fractional coloring and its finite-subgraph
+supremum was established by Leader \cite{leader}. We give the full
+construction needed here, with finite clique cover and a uniform
+argument for every spectral point.
+
+Let $S$ be the shift graph on pairs $(a,b)$ of positive integers with
+$a<b$, joining $(a,b)$ and $(b,c)$ whenever $a<b<c$.
+Write $S_N$ for its restriction to pairs from $[N]$.
+\begin{lemma}\label{lem:shift}
+The chromatic numbers of $S_N$ are unbounded, while each has fractional
+chromatic number at most four.
+\end{lemma}
+\begin{proof}
+With $h$ colors, assign to $a$ the set of colors seen on $(a,b)$ for
+$b>a$. For $a<b$, the color of $(a,b)$ belongs to the first set and
+is absent from the second, so $N\le2^h$.
+For the other bound choose a uniformly random subset $U$ of $[N]$.
+The pairs with $a\in U$, $b\notin U$ form an independent set containing
+each pair with probability $1/4$. Four times this distribution is
+a fractional coloring.
+\end{proof}
+
+Define $T_k$ on $[k]\times V(S)$ by declaring
+\[
+ (i,s)\text{ and }(j,t)\text{ distinct nonneighbors}
+ \quad\Longleftrightarrow\quad i\ne j\ \text{and}\ s\sim_S t .
+\]
+Equivalently its complement is the categorical product $K_k\times S$.
+Projection gives $T_k\co E_k$. Every finite induced subgraph maps by
+second projection to $\overline{S_N}$ for some $N$, so $f_-(T_k)\le4$
+by Lemma~\ref{lem:shift} and the finite maximum $\ccf$.
+
+Suppose $h:T_k\co H$ for a finite graph $H$. Color $s$ by the tuple
+$(h(i,s))_{i=1}^k$. Two adjacent $s,t$ get the same tuple by
+Lemma~\ref{lem:shift}. For each $i\ne j$, compare $(i,s)$ with $(j,t)$.
+The tuple therefore consists of $k$ distinct pairwise nonadjacent
+vertices in $H$. This proves $E_k\co H$, and in particular shows that
+the clique cover number of $T_k$ is $k$. Applied to the membership
+graphs in Proposition~\ref{prop:maximum}, it gives $c(T_k)=k$.
+Thus $c$ and $(\ccf)_-$ already witness the claimed distance bound.
+
+\section{Separating every fiber of restriction}
+We strengthen the preceding finite-target argument to products.
+Let $P$ be a polynomial expression in a graph variable formed with
+finite graph constants, disjoint unions and strong products.
+For each finite $H$ we claim
+\begin{equation}\label{eq:replace}
+ P(T_k)\co H\quad\Longrightarrow\quad P(E_k)\co H .
+\end{equation}
+Distribute products over sums. It suffices to prove the implication
+for $A\bx T_k^{\bx m}$, where $A$ is finite and $m\ge1$. Given such a
+map to $H$, color every tuple $(s_1,\ldots,s_m)\in V(S)^m$ by the
+entire table of outputs as the $A$-vertex and the $m$ labels in $[k]$
+vary. This is a finite coloring.
+
+\begin{lemma}
+In any finite coloring of $V(S)^m$ there are edges
+$\{u_i,v_i\}$ of $S$ whose Cartesian product is monochromatic.
+\end{lemma}
+\begin{proof}
+For $m=1$ use Lemma~\ref{lem:shift}. For $m>1$ choose $N$ so that
+$\chi(S_N)$ exceeds the number of colors. Color the last $m-1$
+coordinates by their full list of colors as the first coordinate
+runs over $V(S_N)$. Induction gives a product of edges on which the
+list is fixed. That fixed list assigns the same color to the endpoints
+of some edge of $S_N$, proving the claim.
+\end{proof}
+
+Use the common table as a map $A\bx E_k^{\bx m}\co H$. A distinguishing
+pair in $A$ remains so for any choices from the rectangle. If the two
+inputs differ in label $i$, evaluate the first using $u_i$ and the
+second using $v_i$. These choices distinguish the inputs in $T_k$ and
+do not change either output. This proves \eqref{eq:replace}.
+
+\begin{proof}[Proof of Theorem~\ref{th:infinite}]
+Consider the subsemiring of $\GX$ generated by finite graphs and $T_k$,
+with the inherited cohomomorphism preorder. The substitution
+$P(T_k)\mapsto P(E_k)$ respects this preorder. Indeed, from
+$P(T_k)\co Q(T_k)$, compose with the projection $Q(T_k)\co Q(E_k)$,
+then use \eqref{eq:replace} with the finite target $Q(E_k)$. Thus
+substitution is well defined modulo mutual cohomomorphism.
+
+For any finite spectral point $f$, composing substitution with $f$
+gives a spectral point on the subsemiring. It extends to $\GX$ by
+the restriction theorem \cite[Theorem A.2]{dbbz}. Its hypotheses
+hold since the inclusion has the inherited order, contains every
+$E_n$ and every nonempty element is bounded between $E_1$ and some
+$E_n$. This yields $F_+(T_k)=f(E_k)=k$. With $F_-=f_-$, the two
+extensions agree on finite $H$. Therefore
+\[
+ k-4\le |F_+(T_k)-F_+(H)|+|F_-(H)-F_-(T_k)|\le 2d(T_k,H).
+\]
+\end{proof}
+
+\section{Approaching a finite graph}
+Let $G$ be a finite graph with at least one pair of distinct nonneighbors
+and put $B=\overline G$. For $r\ge2$, let $M_r(B)$ have layers
+$0,\ldots,r-1$ of copies of $V(B)$ and an apex $z$. Layer zero
+induces $B$. Between consecutive layers join vertices whose underlying
+labels are adjacent in $B$, and join $z$ to the whole last layer.
+There are no other edges. Put $H_r=\overline{M_r(B)}$.
+
+\begin{lemma}\label{lem:approx}
+For all finite spectral points $f$,
+\[
+ f(G)\le f(H_r)\le (1+1/r)f(G).
+\]
+\end{lemma}
+\begin{proof}
+Layer zero gives the lower bound. Partition $V(H_r)$ into its $r$
+layers and the singleton apex. Deleting any one part leaves a graph
+mapping by cohomomorphism to $G$. In the complement, the layers below
+a deletion project to $B$. The part above, including the apex, is
+bipartite and maps to any fixed edge of $B$. There are no edges between
+these two pieces. If the apex is deleted all layers project to $B$.
+
+For an $n$-tuple choose one part to delete in each coordinate.
+Each resulting box induces a graph mapping to $G^{\bx n}$.
+Independent uniform choices cover any fixed tuple with probability
+$(r/(r+1))^n$. By the union bound some
+\[
+ L_n=\left\lceil(1+n\log |V(H_r)|)((r+1)/r)^n\right\rceil
+\]
+boxes cover all tuples. Assign each tuple to one containing box and
+apply that box's map into its own disjoint copy of $G^{\bx n}$.
+Different boxes automatically distinguish their assigned tuples.
+It follows that $f(H_r)^n\le L_n f(G)^n$. Take $n$th roots and pass
+to the limit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:finite}]
+By Lemma~\ref{lem:approx}, $d(H_r,G)\le\ccf(G)/r$. For strictness use
+Tardif's fractional coloring formula \cite{tardif}, also recorded
+in \cite[Section 1]{csonka}. With $a=\chi_f(B)=\ccf(G)\ge2$ it gives
+\[
+ \ccf(H_r)=a+\left(\sum_{i=0}^{r-1}(a-1)^i\right)^{-1}.
+\]
+These values are all distinct and strictly greater than $a$.
+
+Here is also a direct reason for strictness. Take an optimal fractional
+coloring of $M_r(B)$ of total weight $a$ if one exists. Let $w_v$
+be optimal dual weights on $B$, of sum $a$, such that every independent
+set has weight at most one. Each positive-mass color class must meet
+layer zero in an independent set of weight one, since every vertex needs
+unit coverage. Each vertex of positive dual weight is covered exactly
+once in measure. If such a vertex is missing from a color on layer zero,
+it has a neighbor present there, by saturation. Its layer-one copy
+therefore cannot use that color. Unit coverage forces the same colors
+on both copies. Inductively, for the positive-weight vertices each
+layer uses exactly their layer-zero colors. The last layer then meets
+every positive-mass color, leaving no color for the apex, a contradiction.
+
+Finally every nonempty complete graph has every evaluation equal to
+one. Each noncomplete graph has all evaluations at least two, since
+it contains $E_2$. The empty graph has all evaluations zero.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{dbbz} D. de Boer, P. Buys and J. Zuiddam,
+The asymptotic spectrum distance, graph limits, and the Shannon capacity,
+\arx{2404.16763v2}, Remark 4.6, Theorem 4.8, Problems 7.3--7.4
+and Appendix A.
+\bibitem{leader} I. Leader, The fractional chromatic number of infinite
+graphs, \emph{J. Graph Theory} \textbf{20} (1995), 411--417.
+\doi{10.1002/jgt.3190200404}.
+\bibitem{tardif} C. Tardif, Fractional chromatic numbers of cones over
+graphs, \emph{J. Graph Theory} \textbf{38} (2001), 87--94.
+\doi{10.1002/jgt.1025}.
+\bibitem{csonka} B. Csonka, The fractional Haemers bound of the
+Mycielski construction, \arx{2507.09811v2}, Section 1.
+\end{thebibliography}
+\end{document}

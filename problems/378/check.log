@@ -1,0 +1,7 @@
+Ball mixture and Newton potential: 101 rational distances, self term 12/5
+Budget drop: factored the quartic exactly. Node coefficient > 6/5
+Error budget: 23/2 < 12. Scale and sparse-array checks passed at n=1,...,24
+Two kernel estimates: 216 rational endpoint and transition tests
+Toy grid only: 6561 arrays matched independently. Positive scores: 288
+Toy moment ratio = 17918128382929/372327312035250, maximum = 1/20, padding radius = 626
+The toy grid is not a term of the series. No full level was enumerated.

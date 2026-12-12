@@ -1,0 +1,2 @@
+171 finite-stage checks passed for 2 <= m <= 18, all stabilizer orders and stages 1 to 3.
+These checks do not establish the infinite-dimensional theorem.

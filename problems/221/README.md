@@ -20,4 +20,8 @@ The notes reduce the search to a restricted matching family and give a determina
 
 [Source for the question](https://a3nm.net/work/research/questions/)
 
+## Further work
+
+[Cancellation in the affine-slice determinant](affine-slice/) gives a family with perfect matchings of the desired weight but zero signed coefficient. The general algorithmic question remains open.
+
 [Return to the problem index](../../README.md)

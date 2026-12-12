@@ -1,0 +1,381 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,tikz,xcolor}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.62in,headheight=14pt,headsep=.24in,centering]{geometry}
+\usepackage[expansion=false]{microtype}
+\definecolor{ink}{HTML}{134B70}
+\definecolor{rust}{HTML}{A24825}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\nn}[1]{\lVert #1\rVert_\infty}
+\newcommand{\Sph}{\mathcal S}
+\newcommand{\D}{\mathcal D}
+\newcommand{\PiN}{\mathcal P_n}
+\newcommand{\mc}{\mathfrak m}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\setlength{\emergencystretch}{1.3em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\hypersetup{pdftitle={Flat faces and corners in planar first-passage percolation},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\newcommand{\OA}{\cite{OA}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\op}{\vec p_c}
+\begin{document}
+\title[Flat faces and corners in planar growth]{Flat faces and corners in planar\\ first-passage percolation}
+\author{Wentao Li}
+\author[ChatGPT (OpenAI)]{ChatGPT (OpenAI)}
+\date{Research draft, December 11, 2026}
+\begin{abstract}
+An atom at the minimum weight can support long paths on which lowering any single edge gives no improvement. We show how to locate linearly many disjoint boxes in which a near-minimizing path can be shortened, except at the oriented-percolation contacts. A random sparse choice of these boxes changes the environment at bounded likelihood cost. Combining this construction with the road and crossing arguments of OpenAI gives a proposed classification of planar flat faces and corners under the classical shape hypotheses. The case of interest is a minimum atom of mass at least one half. We also obtain a linear response bound for the time constant under dilution toward the minimum.
+\end{abstract}
+\maketitle
+\section{The result and its dependencies}
+
+Put independent weights of law $F$ on the unoriented nearest-neighbour edges of $\Z^2$. They take finite values in $[0,\infty)$. Write $\tau(P)$ for the sum on a walk with multiplicity, $T(x,y)$ for the infimum between vertices and $\mu$ for the time constant. Let $B=\{\mu\le1\}$, $a=\inf\operatorname{supp}F$, $p=F(\{a\})$, and $Y$ the minimum of four independent samples. Use the bond thresholds $p_c$ and $\op$ for ordinary and north-east oriented percolation. Our standing shape assumptions are
+\begin{equation}\label{shape}
+ F(\{0\})<p_c,\qquad \E Y^2<\infty .
+\end{equation}
+In particular $\mu$ is a norm and $T(0,z)=\mu(z)+o(\nn z)$ almost surely, uniformly as $\nn z\to\infty$ \cite{CD,K,ADH}.
+
+\begin{theorem}[Flat faces and corners]\label{all}
+Under \eqref{shape}, every nontrivial maximal segment of $\partial B$ lies on $a\|z\|_1=1$. Such segments occur exactly when $a>0$ and $p>\op$. They are the four reflected oriented-percolation segments, scaled by $1/a$. For every nonconstant law the boundary is $C^1$.
+\end{theorem}
+
+At $p=\op$ the contact in each quadrant is a single point. For a constant $a>0$ one has the diamond. A vertical face is impossible, so the axis-aligned square cannot occur. These are planar assertions. The flat-piece questions are recorded in \cite[Questions 4--8]{ADH}.
+
+\subsection*{Where the extension starts}
+OpenAI \cite{OA} treats strict convexity for exponential weights and differentiability for Gamma weights. Armstrong and Bou-Rabee \cite[Theorems C, D and Part V, Theorem 11.1]{AB} establish both conclusions for $p<1/2$ under \eqref{shape}. In particular the absolutely continuous case with an exponential moment already follows from their work. Their introduction identifies the interval $[1/2,\op)$ as outside their treatment. We address
+\[
+             a>0,\qquad 1/2\le p<1 .
+\]
+In the range $p>\op$ the issue is to exclude any additional faces. The contact theorem and the tangent at each endpoint are due to earlier work \cite{DL,M,AD}. In particular, no positive lower bound on the density of above-minimum edges on arbitrary long paths can be assumed in our range.
+
+\subsection*{How the proof works}
+Section~\ref{inputs} identifies the inputs to the arguments of \OA, with precise references for the portions used unchanged. Section~\ref{blocks} supplies the perturbation. We test the excess over a coordinate shortcut. Discounting a random set of whole boxes then gives a pathwise saving and a second-moment estimate for the new law. The directional bound in Proposition~\ref{response} follows directly, without the road or crossing argument.
+
+The remaining work is to justify the metric and attachment estimates with possibly infinite mean edge weight. Section~\ref{metric} uses cheap circuits and a bound on lower deviations about the mean. Section~\ref{corners} attaches to circuits near random endpoints. We use the constructions of \OA\ by reference, including their proofs where the stated law is narrower. This draft has no formal verification.
+
+\section{The two arguments used from the exponential case}\label{inputs}
+We give the reductions explicitly to identify where the law enters. Use the notation and equation numbers of \OA\ when citing its sections.
+
+\subsection{Flat faces}
+Suppose $h\le\mu$ is linear and exposes a segment with distinct extreme endpoints on $h=1$. At scale $n$ use $n^{-1}\Z^2$ with the original costs. Put $Q(P)=\tau(P)-nh(\Delta P)$, where $\Delta P$ denotes displacement. On edges use linear interpolation in the geometric fraction traversed.
+
+We need a stationary, edge-measurable additive cocycle $B_n$ dominated in absolute value by passage times, with mean $nh(y-x)$ at deterministic vertices. Here is a construction valid under \eqref{shape}. On the unscaled lattice take $z$ in the interior of the cone on the face. Average
+\[
+ T(x,y)-T(x',y)
+\]
+over integer targets $y$ in a square of radius $\eps m$ about $mz$, with $\eps>0$ fixed small enough that the closed square after scaling lies inside the cone. These averages are bounded by $T(x,x')$ in absolute value. This bound is in $L^2$ by the four detours below. Take a common weak $L^2$ subsequential limit over the countable set of pairs. Domination and additivity pass by weak closedness. A fixed shift changes the averaging square on a vanishing fraction of sites, proving covariance in $L^2$ and hence simultaneously almost surely.
+
+For the mean, let $g(u)=\E T(0,u)$. One has $g(u)=\mu(u)+o(m)$ uniformly for $\nn u=O(m)$ by subadditivity along rational rays and the deterministic Lipschitz bound for $g$ from $\E T(0,e_i)<\infty$. Indeed, approximate the scaled box by a fixed finite rational net and then refine it. For $x=0,x'=e_i$, summing $g(y)-g(y-e_i)$ telescopes along rows to $O(m)$ boundary terms. Their errors after averaging are $o(1)$, and the linear part gives $h(e_i)$. Covariance and addition give all means. Rescale and interpolate. For an adjacent pair the edge, the two unit-square detours and a length-nine outer detour are edge-disjoint. For the step to the right the last goes left one, up two, right three, down two and left one. The minimum $D$ of the four costs has
+\begin{equation}\label{detour}
+ \Prob(D>t)\le 9^4\Prob(Y>t/9).
+\end{equation}
+Concatenating such routes along coordinate paths proves the asserted moment bounds. In particular, at a random cut on one of finitely many edges the potential is integrable by interpolation of the \emph{vertex} values.
+
+Choose nearby rational directions $v,w$ inside the cone and small rational $s$, and put
+\[
+ A=v+sw,\quad B'=w+sv,\quad r=s/1000,\qquad
+ \|x\|_*=\nn{[v\ w]^{-1}x}.
+\]
+Here $B'$ is the road direction denoted $B$ in \OA. Use exactly its Definition 9.1, including the private product inputs, local radius ten, ordered occurrences, tracking error $r$ and first cuts at integers. In particular a road follows $td$ for $d=A,B'$ and is stationary under one period and shift by $d$. Defect $\tau(P)-B_n(x,y)$ is additive and nonnegative on physical subpaths. By the preceding integrability, the stationarity calculation in \cite[Lemma 9.2]{OA} gives
+\[
+ \E Q(\text{one period})=\E(\text{period defect})\ge0 .
+\]
+Let $\beta$ be the larger of the two means and $b(n)$ its infimum over pairs.
+
+\begin{proposition}[Road reduction from {\cite[Sections 10--16]{OA}}]\label{road}
+The flat face is impossible if, with these rules, the following inputs hold.
+\begin{enumerate}
+\item $c_0\le b(n)\le C_s n^{3/4}$ for large admissible $n$. The lower constant is uniform for small $s$ and nearby directions. Thresholds may depend on the fixed choices.
+\item For every fixed $C,k$ the largest positive deficit $\mu(y-x)-T(x,y)$ among unscaled points in $[-n^k,n^k]^2$ at distance $\le Cn$ has expectation $O_{C,k}(n^{3/4})$ and is at most $C' n^{.99}$ with probability tending to one. Include geometric edge endpoints.
+\item For either extreme point $z$ of the face and a nearest lattice point $x_m$ to $mz$, with probability tending to one there is a simple geodesic from $0$ to $x_m$ of at most $Cm$ steps with $|T(0,x_m)-h(x_m)|\le C m^{.99}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+We specify the transfer of the proof since the original proposition is stated in the exponential setting. In Section 10 the comparison trips, conditional projections onto product cells and interpolation (10.10) use additivity, local independence and first moments. In Lemma 10.5 take $K_n$ to be the deficit bound in item 2. Each forward subinterval has $Q\ge-K_n$, so for a period of excess $q$, $\E|q|\le\beta+2\E K_n$ and every subinterval has absolute excess at most $|q|+2K_n$. This gives that lemma with any exponent strictly between $3/4$ and one. No upper deviation of the metric over all pairs is required. The common baseline projection in Lemma 10.6 and the phase averaging in Section 11 use the same product projections.
+
+Section 12 is a comparison of finite-range fields with moment bounds. The selected costs in Section 13 use the projection estimates and physical forward routing. In the compact minimizations before Lemma 10.4 and in (14.2) delete loops even in a tie. Deletion retains the order constraints. Moving a terminal attachment to a vertex changes its adjusted cost by zero or minus twice a nonnegative partial cost, as in Section 14.1. Thus ties and zero costs leave the minima unchanged. Use the fixed relative selection rules of that paper.
+
+For Proposition 14.3 set $N=n^L$ with $L>99$. Item 3 with $m=Nn$ gives (14.14), since $(Nn)^{.99}/N\to0$. Item 2 gives the simultaneous lower bounds for every fine cut in the enlarged box. These are the edge estimates in that extraction. The counting, clipping and matched-cap bounds in Propositions 14.4--14.5 therefore give input (L) of Section 15, while the preceding gauge bounds give (G). In Section 15.2 complete bands by fresh copies of $F$. Preserved and resampled coordinates still have the iid joint laws required there. Lemma 15.1 charges physical subpieces by their full nonnegative costs. In the final gauge assignment on p.~87, for a piece of zero cost interpolate instead by traversed geometric length, with ordered occurrences retained. The primary and transition crossings span distinct walls, hence have positive geometric length. This assignment is local, covariant and bounded between its endpoint values. Only integrability and telescoping are used there.
+
+The parameter choice in (15.19)--(15.22) first fixes the rescaling integer $D$, then $s$ and an error $\eps$ with $\rho=D(C_1s+\eps)<1/2$, then the caps and direction tolerances. It gives a new pair at scale $Dn$ with common bound $\rho\beta$ uniformly for $\beta\le 2C_s n^{3/4}$. Approaching the infimum gives $b(Dn)\le\rho b(n)$. Divisibility is preserved. Iterating contradicts item 1.
+\end{proof}
+
+\subsection{The two routes and their separation}\label{two}
+The geometry in \cite[Proposition 9.5, pp.~33--34]{OA} takes four translated roads on the sides of a square of side 200 in $(A,B')$ coordinates. Use the same weights and independent private inputs. The near-corner intersections chosen there give bottom-right and left-top routes $R_1,R_2$ with the same endpoints. Write $D_j$ for their defects. Each side is covered by at most 202 periods, whence
+\begin{equation}\label{routes}
+ \E D_j\le404\beta,\qquad |\tau(R_1)-\tau(R_2)|\le D_1+D_2 .
+\end{equation}
+The square $S$ of coordinate radius two about $(100,0)$ misses the entire input of $R_2$ and the corner windows, by the radius-ten rule and (9.3) of \OA. The bottom portion between parameters 99 and 101 is inside $S$ with fixed clearance. Between its first and last complete vertices it spans at least $c_*n$ microscopic distance in sup norm, uniformly by (9.4). Only $O(n^2)$ edges lie in $S$.
+
+Suppose that except on an event of probability $o(1)$ we can, with conditional probability at least $\kappa>0$, save at least $2\lambda>0$ on this old route by a monotone perturbation inside $S$. Suppose its output law $\mathbb Q$ satisfies $\E_{\Prob}(d\mathbb Q/d\Prob)^2\le C_*$ including all private fields. For the event $U$ that the \emph{current} $R_2$ costs at least $\lambda$ above the current minimum between its endpoints, we get
+\begin{equation}\label{transfer}
+ \mathbb Q(U)\ge\kappa(1-o(1)-808\beta/\lambda),\qquad
+ 404\beta\ge\lambda\Prob(U)\ge\lambda\mathbb Q(U)^2/C_* .
+\end{equation}
+Indeed the old competitor still connects those unchanged endpoints. Domination gives $D_2\ge\lambda$ on $U$ in the original law. This proves the uniform lower bound. It suffices to work with $\beta\le1$.
+
+\subsection{The reduction for corners}
+By reflection and coordinate exchange fix $u=(1,b)$, $|b|\le1$. Put $m_0=\mu(u)$, $r(x,y)=y-bx$ in this argument, and write
+\[
+ f_\pm(z)=m_0x(z)+a_\pm r(z),\qquad H_\pm(P)=\tau(P)-f_\pm(\Delta P).
+\]
+Here $a_\pm$ are the one-sided derivatives in the $e_2$ direction. Set $K=100(1+|a_-|+|a_+|)$. For $s\ge1$ let $E(s,n)$ mean that a path from column 0 to column $n$ in
+\[
+ -n\le x\le2n,\qquad |r|\le8s
+\]
+costs less than $m_0 n+Ks$. The inputs used in \cite[Sections 3--7]{OA} are as follows.
+\begin{enumerate}
+\item Localized fast crossings with $H_\pm<-\eps s$ have probability tending to zero in any fixed enlargement of the strip as $s,n/s\to\infty$ (Lemma 3.4).
+\item $\Prob(E(s,s^3))\to0$ for dyadic $s$ (Lemma 4.1). Short crossings with $n\le Cs$ are likely by localized travel and the shape theorem (Lemmas 3.1 and 4.2).
+\item The resulting first dyadic threshold $L_k$ admits the arbitrary-endpoint estimate (5.6) along the record subsequence of Section 4. That estimate and a disjoint-witness inequality imply $a_-=a_+$ by Section 6.
+\end{enumerate}
+For the last implication the quantile argument in Lemma 6.1 works for every $F$. Take the generalized inverse on $(0,1)$ with value $+\infty$ at 1. It is monotone with only countably many discontinuities. Upper dyadic approximations of independent uniforms therefore give decreasing weights converging almost surely on every finite edge set. Strict path inequalities have finite witnesses, so disjoint occurrence passes to the limit from the finite-bit BK inequality. Closed inequalities on a finite list of simple paths follow by adding $1/j$ to each threshold and taking $j\to\infty$. Nothing about densities enters Lemmas 6.2--6.3 or the itinerary sum of Proposition 6.4. Nonnegative costs allow loop erasure. The contradiction in Proposition 6.5 uses the shape theorem along the ray $u$.
+
+\section{Finding savings in the presence of atoms}\label{blocks}
+We now work with $a>0$ and $1/2\le p<1$. Write $H_h(P)=\tau(P)-h(\Delta P)$ in microscopic units. A support $h\le\mu$ will be called separated here if
+\begin{equation}\label{gap}
+ \min_{\nn z=1}\{(\mu(z)-h(z))+(\mu(z)-a\|z\|_1)\}>0 .
+\end{equation}
+The two terms are nonnegative. This condition excludes precisely a common contact direction.
+
+\begin{lemma}\label{contact}
+In the stated range, the support of a maximal face other than the oriented-percolation faces is separated. At any hypothetical corner both extreme supports are separated.
+\end{lemma}
+\begin{proof}
+Rescale to $a=1$. By Durrett--Liggett and Marchand \cite{DL,M}, the contacts with the diamond are empty for $p<\op$, are the diagonal points at equality, and are the closed percolation intervals for $p>\op$. The supporting line at each contact is unique by \cite[Theorem 2.1]{AD} at the endpoints and by linearity in the relative interiors. Thus any support there exposes exactly the corresponding diamond contact, and no corner can occur on it. Compactness proves \eqref{gap}.
+
+For precision about moments, \cite{AD} introduces its class with finite mean. Here is how to use its contact argument when only \eqref{shape} is assumed. Capping the weights at any fixed level greater than one gives the exclusion of all other contacts by monotonicity. For $p>\op$, on oriented survival the rightmost reachable sites at level $n$ approach the cone endpoint after division by $n$, with travel cost $n$. The uniform shape theorem gives contact there and symmetry and convexity fill the interval. At $p=\op$, fix $K$ with $\Prob(1<\tau_e\le K)>0$. Add an independent thinning of these edges to the open edges to reach density $p+\eps$. On survival, choose an open oriented path to level $n$ by an open-indicator rule. Given the indicators, its costs are independent, bounded by $K$, with mean at most $1+K\eps/(p+\eps)$. The conditional exponential bound and Borel--Cantelli give a limiting upper cost per level of at most this mean. Symmetry and convexity minimize $\mu$ on the first-quadrant unit side at its midpoint. Letting $\eps$ decrease gives contact at that midpoint.
+
+For uniqueness, the proof in \cite[Sections 3.1--3.5]{AD} uses $b(t)/t\to1$ for reaching the supporting line (or its far half-space), a direct consequence of \eqref{shape} and the contact just proved (round a slightly dilated contact point). The ratios in its (3.6)--(3.8) are bounded deterministically since every edge costs at least one. Proposition 1 there concerns only Bernoulli indicators and the bounded bypass count. In the supercritical construction all used edges have cost one. In the critical construction of Section 3.5 the paths use only the enlarged open set above, so conditional on the indicators all selected costs are bounded by $K$. The same conditional concentration gives the averaging in (3.14) with no upper-tail assumption on closed edges. In particular, for the positive tilt $C_f$ and bypass size $j\ge3/C_f$ of that proof, its inequality is
+\[
+ 1+K\eps/(p+\eps)\ \ge\
+ \frac{1+C_f\rho_j(p+\eps)}{1+(2/j)\rho_j(p+\eps)} .
+\]
+The right side tends to a number greater than one since the finite bypass probability $\rho_j(p)$ is positive. This is the same contradiction under the stated moment condition.
+\end{proof}
+
+\begin{lemma}[Disjoint opportunities]\label{savings}
+Fix a separated $h$. There are constants $\xi,c,d>0$ and a fixed integer block size with the following property. Outside an event of probability $Ce^{-cm}$, every path from a given vertex with $\nn{\Delta P}\ge m$ and $H_h(P)\le \xi m$ has at least $cm$ time-disjoint subpaths in pairwise disjoint blocks of one of finitely many fixed grids. Replacing the edges of any chosen subset of those blocks by weights at most $a+\xi$ without increasing any weight allows one to save at least $d$ per chosen block, with unchanged endpoints.
+\end{lemma}
+\begin{proof}
+Choose $\gamma>0$ with the minimum in \eqref{gap} at least $8\gamma$. Put $A=\|h\|_1$. Partition the lattice into cells of side $\ell$, and put $R=H\ell$ with $H$ a large fixed integer so $A/H\le\gamma/8$. Enlarge each cell by $R$ in sup norm. A cell is bad if some $x$ in it and $y$ at sup distance $R$ from $x$ are joined inside its enlargement for cost below $\mu(y-x)-\gamma R$. By \cite[Proposition 2.2, (2.5)]{ADS} and a union bound its probability $b_\ell$ tends exponentially to zero in $R$. There are only polynomially many pairs.
+
+Here is the extraction, also useful for passage-time certificates. Mark the first vertex and successive first exits to sup distance $R$ from the current mark. Write $x_0,\ldots,x_J$ for the marks and $c_j$ for their cell indices. Set $j_0$ to the last marked index in the initial cell and $j_{i+1}$ to the last marked index in the cell of $x_{j_i+1}$ until $j_k=J$. Retain only the pieces $x_{j_i}$ to $x_{j_i+1}$, $0\le i<k$, with displacements $z_i$. Then
+\begin{equation}\label{erase}
+ \nn{\Delta P-\sum_{i<k}z_i}\le(k+1)\ell+R,\qquad
+ m\le(k+1)(R+\ell).
+\end{equation}
+Indeed there is one initial gap, one join within a cell after each retained piece, and a terminal remainder. The selected cells are distinct with consecutive index distances at most $H+1$. There are at most $D^k$ such sequences with $D=(2H+3)^2$. Coloring indices modulo $2H+3$ in each coordinate makes enlargements of same-color cells disjoint.
+
+Fix $\theta\le1/8$ with $\theta(A+3\gamma)\le\gamma/8$. If $\theta k$ starts are bad, some color has at least $\theta k/D$ bad starts. A union over subsets of positions within one color bounds the probability for any sequence by $2^k b_\ell^{\theta k/D}$. Fix $\ell$ large enough that $2D b_\ell^{\theta/D}\le1/2$. Summing over $k\ge m/(R+\ell)-1$ gives the advertised exceptional bound.
+
+At a good start either $\mu(z_i)-a\|z_i\|_1\ge4\gamma R$, or the piece has $H_h\ge3\gamma R$. In the first case a coordinate path inside the enlargement with edge costs at most $a+\gamma$ saves at least $\gamma R$, since $\|z_i\|_1\le2R$. Every good piece has $H_h\ge-\gamma R$ and every bad one has $H_h\ge-AR$. If fewer than $k/4$ good pieces are of the first kind, then by nonnegativity on discarded portions,
+\[
+ H_h(P)\ge [3\gamma-4\gamma/4-\theta(A+3\gamma)]kR
+             -A((k+1)\ell+R)\ \ge\ \gamma kR
+\]
+for large $m$. This contradicts $H_h(P)\le\xi m$ for $\xi>0$ small enough. Decrease $\xi$ also to at most $\gamma$. Selecting a most frequent color among the first kind proves the result with $d=\gamma R$. Enlarging the exceptional prefactor covers bounded $m$.
+\end{proof}
+
+\subsection{The perturbation}
+Choose one of the $D$ colors uniformly. In a deterministic working region mark each whole enlarged block of this color independently with probability $\delta$. In a marked block take edgewise minima with fresh independent samples conditional on $[a,a+\xi]$. Write $p_*=\Prob(\tau_e\le a+\xi)>0$. The law of one minimum is dominated by $(1+1/p_*)F$, since it is one of the two samples. Thus for a marked block of fixed size the likelihood $L$ is bounded by a constant. The mixture has likelihood $1+\delta(L-1)$ of second moment $\le1+C\delta^2$. Independence within a color and convexity on mixing colors give \eqref{cs} with $M$ the number of edges in the working region and a new fixed $C$. Conditional on the old field the selected color is hit with probability at least $1/D$, and then the marks on its retained blocks are independent. The new competitor may traverse extra edges solely inside these fixed-size enlargements. In particular for every event $U$ in the new environment with its unchanged private seeds, Cauchy--Schwarz gives
+\begin{equation}\label{cs}
+ \Prob(U)\ge \exp(-CM\delta^2)\mathbb Q(U)^2 .
+\end{equation}
+
+\begin{proposition}[Directional response]\label{response}
+Let $F_\eps=(1-\eps)F+\eps\delta_a$ and let $\mu_\eps$ be its time constant. For fixed $x\ne0$ with $\mu(x)>a\|x\|_1$ there are $c_x>0$ and $\eps_x>0$ such that
+\[
+ c_x\eps\le\mu(x)-\mu_\eps(x)
+ \qquad (0<\eps<\eps_x).
+\]
+At contact the difference is identically zero. The statement concerns the range $a>0$, $1/2\le p<1$.
+\end{proposition}
+\begin{proof}
+Fix a support $h$ at $x/\mu(x)$. It is separated, since a common contact would force it to be a diamond support by the uniqueness argument of Lemma~\ref{contact}, and its whole exposed set would consist of contacts. For $z_n=\lfloor nx\rfloor$ the shape theorem gives $H_h(\Gamma_n)=o(n)$ for a simple geodesic $\Gamma_n$ to $z_n$. Thus Lemma~\ref{savings} supplies $c'n$ opportunities with probability tending to one. Every such geodesic lies inside a deterministic box $[-C_x n,C_x n]^2$ with probability tending to one since each edge costs at least $a$. Enlarge the box to fit the candidate blocks.
+
+For this proof set every weight of a marked block equal to $a$. If the block has at most $J$ edges, we compare its output to iid dilution as follows. Reveal its coordinates in order. After $i$ observations the conditional probability of having marked the block is zero if a nonminimum has appeared and otherwise equals
+\[
+ \frac{\delta}{\delta+(1-\delta)p^i}\le 2\delta p^{-J}
+ \quad (\delta\le1/2).
+\]
+Thus with $\delta=\eps p^J/2$ the next conditional law is stochastically larger than $F_\eps$. Using independent uniforms successively for both quantiles couples the entire perturbed field above an iid $F_\eps$ field. The coupling holds for each initially chosen color and hence also after mixing.
+
+At least one color gives the stated number of opportunities. Conditional on the old field it is chosen with probability at least $1/D$. Each opportunity then saves at least $d$ with probability $\delta$, and all marked savings can be realized on one walk. Therefore
+\[
+ \E T_F(0,z_n)-\E T_{F_\eps}(0,z_n)
+ \ \ge\ (1-o(1))\,d c'n\delta/D .
+\]
+Divide by $n$ and use convergence of normalized means. At contact the lower bound $a\|x\|_1$ and monotonicity force equality.
+\end{proof}
+
+\subsection{Application to the road lower bound}
+For $\beta\le1$ the bottom subpath from the first cut at 99 to the first cut at 101 has $\E Q\le2$. Write $K_n$ for the maximum deficit of item 2 of Proposition~\ref{road} in a box containing it. Since $Q\ge-K_n$, $\E Q^+\le2+\E K_n=o(n)$ by the estimates proved next. Trim its end fractions. This increases $Q$ by at most $2\|h\|_1$. Lemma~\ref{savings} with $m=\lfloor c_*n\rfloor$ therefore applies with probability tending to one, by a union bound over $O(n^2)$ possible starts. All the relevant enlarged blocks fit inside $S$ by its fixed clearance. At $\delta=1/n$ the likelihood second moment is bounded uniformly and the chance to hit at least one useful block is bounded below even after the color choice. Use \eqref{transfer} with $\lambda=d/2$. The proof depends on the fixed face and law, uniformly over the admissible directions and rules.
+
+\section{Metric estimates with the four-sample moment}\label{metric}
+The purpose of this section is to retain a power saving without assuming a moment of an individual weight. Constants may change from line to line. A failure probability decaying faster than every inverse power is called negligible below.
+
+\subsection{Cheap circuits and truncated paths}
+Choose $K_0$ so that $\Prob(\tau_e>K_0)<1/10$. For scale $N$ put
+\[
+ t=\lceil\log^2(2+N)\rceil,\qquad M=t^3 .
+\]
+With negligible failure, around each of polynomially many prescribed vertices $v$ there is a circuit $C_v$ of edges of weight $\le K_0$ in the square annulus of radii $t,3t$ enclosing $v$. Indeed use long crossings of the four rectangles above, below and to either side of the inner square, with outer boundary the large square. If a crossing fails, a dual path of closed edges spans the short direction. Summing $O(t)3^j10^{-j}$ for $j\ge2t-O(1)$ bounds its probability. Adjacent crossings intersect in their corner squares, and their union contains a surrounding simple circuit of cost $O(t^2)$. Fix local choices by a deterministic rule.
+
+Use capped weights $\tau_e\wedge M$. For $\nn{y-x}\le C_2 N$ let $Z$ be the minimum capped cost over simple paths of length at most $L=\lceil C_0 N\rceil$ with $C_0$ sufficiently large. On a deterministic coordinate route concatenate the cheapest of the four capped detours per step from \eqref{detour}. The summands have bounded expectation, lie in $[0,9M]$, and split into a fixed number of independent classes by step orientation and starting vertex modulo 10. Hoeffding's inequality gives total cost $\le C_3N$ with negligible failure. The length is at most $18C_2N$. Choose $C_0>18C_2+2C_3/a+1$. Since the capped weights are at least $a$ for large $N$, on this good event every minimizing path for $Z$ has length $\le L/2$.
+
+For $\nn{y-x}>40t$, use endpoint circuits at scale $5t$, with inner radius $5t$ and outer radius $15t$. Retain the arc from the last visit to $C_x$ before first meeting $C_y$ up to that meeting. This arc lies outside the interiors of both endpoint circuits. Assume all vertices in the path box have cheap circuits at scale $t$, which costs only a negligible failure probability. If an edge on the arc has original cost $\ge M$, center a scale-$t$ circuit at the initial vertex of that edge. Both $x,y$ are at distance at least $5t$ from this center. Now both original endpoints are outside the new circuit. The full path meets it before and after the suspect edge. Replacing the intervening portion by a circuit arc costs $O(t^2)<M$ and adds at most $O(t^2)$ steps, within the length budget. Erasing loops gives a contradiction. Thus the entire retained arc is charged at original prices.
+
+To reconnect $x,y$ to the retained arc in the original environment, use the four-detour routes to any needed vertex within $15t$ of either endpoint. The sum of their untruncated detour minima over all adjacent pairs in these two local boxes has $L^2$ norm $O(t^2)$ by \eqref{detour}. For $\nn{y-x}\le40t$ simply use a short coordinate route with the same detours. On the exceptional event use $\|T(x,y)\|_2=O(N)$ and $Z\le C N M$. In particular
+\begin{equation}\label{zcomp}
+ g(y-x)=\E T(x,y)\le \E Z+O(t^2).
+\end{equation}
+
+\subsection{Lower tails about the mean}
+For clarity we derive the needed concentration. Set $W=-Z$ and $W_i$ equal to $W$ after raising capped coordinate $i$ to $M$. On every configuration $0\le W-W_i\le M$, with a nonzero difference possible only on a chosen minimizing path. Hence $\sum_i(W-W_i)^2\le LM^2$. Entropy tensorization for independent coordinates and the one-coordinate entropy bound with reference $e^{\lambda W_i}$ give, for $\lambda>0$,
+\[
+ \operatorname{Ent}(e^{\lambda W})\le
+ \E e^{\lambda W}\!\sum_i
+  \left[e^{-\lambda(W-W_i)}-1+\lambda(W-W_i)\right]
+ \le \tfrac12\lambda^2 LM^2\,\E e^{\lambda W}.
+\]
+Here $\operatorname{Ent}(U)=\E(U\log U)-\E U\log\E U$. The first step follows by iterating the conditional entropy identity and convexity of entropy, then bounding conditional entropy by the conditional mean of $U\log(U/b)-U+b$ at $b=e^{\lambda W_i}$. Integrating the derivative of $\lambda^{-1}\log\E e^{\lambda W}$ gives
+$\Prob(Z<\E Z-u)\le\exp(-u^2/(2LM^2))$.
+For large $N$, $T<g(v)$ can be witnessed only by paths of length at most $g(v)/a\le L$, taking $C_0$ larger if needed. Thus a lower deviation of $T$ implies the same threshold for $Z$. Together with \eqref{zcomp}, for all fixed $\alpha>1/2$ this proves uniformly for $\nn v\le C_2N$
+\begin{equation}\label{lower}
+ \Prob(T(0,v)<g(v)-N^\alpha)\quad\text{is negligible.}
+\end{equation}
+Since $g\ge\mu$, a union bound, the deterministic linear bound on the positive deficit and trimming fractional ends give item 2 of Proposition~\ref{road}.
+
+\subsection{A power bound on the mean}
+We give a short coarse approximation argument to avoid a moment loss when passing from \eqref{lower} to an upper estimate. We claim that
+\begin{equation}\label{mean}
+ 0\le g(z)-\mu(z)\le C(1+\nn z)^{3/4}.
+\end{equation}
+Fix large $R$. From a starting point mark successive first exits to sup distance $R$ along a simple path. For one displacement $v$ of sup norm $R$ put $W_v=(g(v)-T(0,v))_+$. We use the tail about the mean even at large tilt. Indeed $T<g(v)-u$ implies $Z<g(v)-u$ for $u\ge0$ by the deterministic length bound. Thus, with $N=R$ in \eqref{zcomp}, for $R^{.56}\le u\le C R$,
+\begin{equation}\label{sharp}
+ \Prob(W_v>u)\le e^{-c u^2/(R M^2)},
+ \qquad M=\lceil\log^2(2+R)\rceil^3 .
+\end{equation}
+Thus $\E e^{R^{-.55} W_v}\le 2e^{R^{.01}}$ for large $R$, by integrating the tail. Indeed on $u\ge R^{.56}$ the quadratic term dominates $2R^{-.55}u$ for large $R$.
+
+For any prescribed $k$ successive displacements of sup norm $R$, the expected exponential of the maximum sum of positive deficits over disjoint witnesses is bounded by the product of these moment bounds in the following precise sense. Set $\lambda=R^{-.55}$. For any simple path realizing the itinerary, expand
+\[
+ \prod_{i=1}^k e^{\lambda w_i}
+ =\prod_{i=1}^k\left(1+\int_0^\infty
+       {\bf1}_{w_i>u}\lambda e^{\lambda u}\,du\right),
+ \qquad w_i=(g(v_i)-\tau(P_i))_+ .
+\]
+Move the supremum inside each term and integral. The positive thresholds are witnessed by disjoint subpaths, so the BK bound in Section~\ref{inputs} gives a product of marginal tail probabilities. Every piece is confined to its exit box. The expected supremum is therefore at most $(2e^{R^{.01}})^k$. There are $(8R)^k$ itineraries. Exponential Markov and Borel--Cantelli imply that almost surely for every sufficiently large $k$ all such paths from zero have
+\[
+ \sum_{i\le k}g(v_i)\le \tau(P)+3kR^{.56}.
+\]
+
+Fix $z$, $m=\nn z$ large and $R=\lfloor m^{.70}\rfloor$. For geodesics to $jz$ as $j\to\infty$, the shape theorem and the lower bound $a$ give length $\le Cjm$ eventually almost surely. A simple minimum exists since bounded-cost simple paths from a fixed start form a finite set. Thus $k\le Cjm/R$, $k\to\infty$, and the final remainder is shorter than $R$ in sup norm. Divide displacement, cost and counts by $j$ and pass to a convergent subsequence of the finitely many normalized counts. This represents $z=\sum_v a_v v$ with $a_v\ge0$ and
+\[
+ \sum_v a_v g(v)\le\mu(z)+CmR^{-.44}.
+\]
+Conic Carathéodory applied to $(v,g(v))\in\R^3$ keeps at most three terms representing the same vector and cost. Round their coefficients down. The integral remaining displacement has sup norm $\le3R$, so subadditivity gives $g(z)\le\mu(z)+CmR^{-.44}+CR$. This proves \eqref{mean}.
+
+\subsection{Completing the road estimates}
+By \eqref{lower} and integration the expected negative part of $T-\mu$ is $O(m^{.60})$ at distance $O(m)$. Thus \eqref{mean} and Markov give item 3, using $a>0$ for length. For the restricted paths of \cite[Proposition 9.4]{OA} let $R_0$ be the number of steps needed to escape the permitted ball. It is bounded below by a fixed multiple of $n$ for fixed geometry. Choose anchor spacings so that the four-detour coordinate path stays inside and its mean cost is below half the escape threshold $aR_0$. Its variance is $O_s(n)$ by finite dependence and \eqref{detour}. Chebyshev's inequality bounds the probability that restriction increases the minimum by $O_s(n^{-1})$. Cauchy--Schwarz against that detour path bounds the expected increase by $O_s(\sqrt n)$. Summing \eqref{mean} over the fixed mesh gives item 1's upper bound. Its lower bound was proved in Section~\ref{blocks}. Proposition~\ref{road} and Lemma~\ref{contact} prove the face assertion of Theorem~\ref{all}.
+
+\section{Attaching paths without individual tail assumptions}\label{corners}
+We prove the remaining corner assertion. Assume a corner at $u=(1,b)$ and use the notation of Section~\ref{inputs}. Both supports are separated by Lemma~\ref{contact}.
+
+\subsection{An attachment lemma}
+Use the circuits of Section~\ref{metric} with $N=\lceil s\rceil$, choosing radius $5t$ for endpoint circuits and $t$ for bypasses. Let $z_v$ be a vertex of $C_v$ on the vertical line through $v$. It lies within $15t$ of $v$. With probability tending to one, in any fixed polynomial number of boxes of polynomial size, all pairs $v,w$ there can be joined from $z_v$ to $z_w$ inside the $O(t)$ neighbourhood of a prescribed coordinate route from $v$ to $w$, at cost
+\begin{equation}\label{attach}
+ C\big(\|v-w\|_1+\log^{20}(2+s)\big) .
+\end{equation}
+Take boxes enlarged to contain the routes and the circuits. For the coordinate route take two straight legs. Use the cheapest capped detours of \eqref{detour} in sequence. The same finite coloring and Hoeffding bound used above give the displayed cost bound for the capped walk, simultaneously over the polynomially many pairs. Indeed for $l$ steps its upper-tail exponent at a sufficiently large constant times $l+\log^{20}(2+s)$ is at least $c(l+\log^{20}(2+s))/M^2$, which dominates $\log s$. For $v,w$ farther than $40t$ apart, trim the walk to its last visit to $C_v$ before first hitting $C_w$. Each retained edge of weight at least $M$ can be bypassed by its surrounding cheap circuit, as both original endpoints lie outside. For rigor, make the bypass on the full walk and trim again. The number of expensive occurrences strictly decreases. Newly inserted edges are cheap, and all detours are near original expensive edges, hence inside the stated neighbourhood. Attach along the two endpoint circuits at cost $O(t^2)$. For closer vertices use a common intermediate vertex at distance between $60t$ and $150t$ from both, increasing the neighbourhood by $O(t)$. This proves \eqref{attach}.
+
+A path between $v,w$ farther than $40t$ apart can likewise be shortened to a portion from $C_v$ to $C_w$ and connected to $z_v,z_w$ at additive cost $O(t^2)$, without changing any weights. The endpoints move by at most $15t$ each. This assertion uses only the two endpoint circuits. All support defects change upwards by at most $O(t^2)$.
+
+\subsection{Rare fast crossings}
+For Lemma 3.4 of \OA\ keep the independent trials exactly as stated, with their original edge supports. Require also the endpoint circuits in the two connector boxes, and test connections between $z_v,z_w$ for the possible terminal and initial vertices $v,w$ of adjacent trials. The connection must cost at most $f_\pm(w-v)+\eps s/2$. Here the functional is evaluated at the \emph{original} displacement.
+
+To verify the tests, use the same finite nets as in Lemma 3.2. Between net vertices use the localized paths of Lemma 3.1, which uses only the shape theorem. Their endpoints are at least $s$ apart by the connector length. Trim to the corresponding circuits, then use \eqref{attach} along the two endpoint columns for distances $\le\gamma s$. Taking $\gamma$ small makes the cost of these attachments plus the norm error at most $\eps s/8$ for large $s$. Take the net travel error below $\eps s/8$, with strict slack for trimming. The one-sided contact estimate in step 4 of Lemma 3.4 costs at most $\eps s/4$. All local constructions fit (3.4) using a tube radius below $s/4$ and large $s$, so the dependence bound in step 5 stands. Only boxes of size $O(s)$ near these endpoints need cheap circuits, even if the crossing length is much larger than a power of $s$.
+
+On an infinite chain of successful sites trim each successful crossing to its two representatives, paying at most $O(t^2)$ extra. Sum the original crossing and connector displacements. They telescope to the difference of the \emph{original} extreme vertices, within $O(t)$ of the actual difference, regardless of the number of sites. Thus each additional site contributes defect at most $-\eps s/2+O(t^2)<-\eps s/3$ at the fixed large scale. This is the contradiction of (3.5), proving the same fast-crossing estimate.
+
+\subsection{Cubic rarity and arbitrary endpoints}
+A witness of $E(s,n)$ for $n=s^3$ has $H_{f_+}\le(K+16|a_+|)s=o(n)$. Apply Lemma~\ref{savings} with $m=n$ and all possible starting vertices. Enlarge the strip by a fixed number of lattice steps to contain every candidate block. Mark with probability $\eta s/n$. Conditional on the chosen color being useful, with probability $1-o(1)$ at least $c\eta s/2$ blocks are marked. For fixed sufficiently large $\eta$ the savings yield $H_+<-s$. The region lies in the fast-crossing test with $A=2$ and transverse factor 9, and its likelihood second moment is bounded. Thus the probability of the fast event after perturbation is both $o(1)$ and at least $(\Prob(E)-o(1))/D$. This proves Lemma 4.1. The rest of Section 4 of \OA\ uses only shape and deterministic choices.
+
+In the grid of \cite[Lemma 5.1]{OA} put $s=2^k$, $L=2^m\le s^3$ and use
+\[
+ l_j=2^{\max(0,m-4j-1)},\qquad w_j=2^{k-j},
+ \qquad J\le j\le\lceil(m-1)/4\rceil .
+\]
+In particular $w_j\ge s^{1/4}/2$. Use the same $j^2$ disjoint trials per bin at each interval with $l_j>40t$. Only after selecting a successful trial trim to its endpoint circuits and join to the requested representatives by \eqref{attach} along the two vertical columns. For $l_j\le40t$ use \eqref{attach} directly. With a new fixed $C_1$ the resulting path from $z_v$ to $z_w$ costs at most
+\[
+ m_0 l_j+C_1 j^2 w_j .
+\]
+Indeed the vertical distances are at most $50j^2w_j$ and $\log^{20}(2+s)=o(\min_j w_j)$. The transverse error is at most $C_1 j^2 w_j$, and the longitudinal interval $[X-l_j,X+2l_j]$ needs only $O(t)$ padding. The probability of any missing connection is at most
+\[
+ o(1)+C_{A,R}\sum_{j\ge J}2^{5j}(1-q_0)^{j^2},
+\]
+by the original independent trials and the simultaneous circuit event. The terminal and intermediate representatives are chosen once per vertex, including at joins between distinct levels.
+
+For (5.6), any path with $H_\pm<-\eps s$ has endpoint separation at least $c_\eps s$ by nonnegativity. Trim it to the representatives and concatenate the grid connections of \cite[Lemma 5.2]{OA}. The representatives lie on the exact prescribed columns. The total change from (5.7)--(5.8) is $O(t^2)$ at the two ends and $O(t)$ in the final displacement. No error accumulates at intermediate joins. The enlarged region (5.9) can use $A+5$ in place of $A+4$ and a fixed larger transverse factor. The span lower bound (5.11) and bounded number of column pairs are unchanged. Taking $J$ large, then $k$ large, reduces the event to finitely many crossings of defect below $-\eps s/2$ with span divided by $s$ tending to infinity. The preceding rare-fast estimate and then $J\to\infty$ give (5.6).
+
+The disjoint witnesses in Section 6 of \OA\ are still tested on the \emph{original} path events (5.6). No circuit information is part of those witnesses. The corner reduction gives a contradiction and finishes Theorem~\ref{all}.
+
+\section{A consequence for the possible shapes}
+For a nonconstant law under \eqref{shape}, every boundary point away from the closed oriented-percolation segments is exposed. Indeed, every support at such a point has singleton contact by Theorem~\ref{all}. There are infinitely many such points, since the four possible closed segments avoid the coordinate axes for $p<1$ and the complement is relatively open. Thus the only polygonal shapes in this class are the diamonds of constant laws. This consequence concerns iid weights. Dependence can change the class of shapes substantially.
+
+
+\begin{corollary}[Competition from countably many seeds]\label{seeds}
+For every nonconstant law under \eqref{shape} and every $\eta>0$, there are deterministic distinct seeds $x_1,x_2,\ldots\in\Z^2$ such that, with probability at least $1-\eta$, for each $i$ infinitely many $y$ satisfy
+\[
+             T(x_i,y)<T(x_j,y)\qquad\text{for all } j\ne i .
+\]
+\end{corollary}
+This is the coexistence consequence of the geometry, following the method in \cite[Section 4]{DHoch}. It is known in the percolation-cone regime \cite[Theorem 2.2]{AD}. We give the argument with the four-sample moment and ties explicit.
+
+\begin{proof}
+Fix a differentiability direction $v$ with support $h$. Average the joint laws of the weights and all differences $T(x,y)-T(x',y)$ over targets $y$ in the squares of Section~\ref{inputs} about $mv$. Let their relative widths decrease to zero slowly. By coordinatewise domination by $T(x,x')$, these countable product laws are tight. The telescoping proof there gives mean $h$ in the limit. Indeed on the square the error of linearizing $\mu$ is $o(\eps m)$ as $\eps\downarrow0$ by differentiability. For fixed $\eps$ the extra error from $g-\mu$ is $o(m)$ as $m\to\infty$. After dividing the boundary sum by the area the total error tends to zero in this order. Take a diagonal subsequence with $\eps m\to\infty$. Any limiting law of the weights and differences is stationary by the vanishing translated boundary fraction. Its difference field $B$ is additive and dominated by passage times, since the bound by the cost of each fixed finite path is closed. Uniform integrability preserves the means.
+
+For each integer vector $w$, stationarity and the ergodic theorem give an almost sure limit of $B(0,nw)/n$. This limit is invariant under all joint translations. For a fixed shift $z$ the difference of the two numerators is at most $T(0,z)+T(nw,nw+z)$ in absolute value, which divided by $n$ tends to zero by integrability and Borel--Cantelli. The limit is therefore the conditional expectation of $B(0,w)$ given the full invariant sigma field, by the tower property applied to the one-shift invariant field. These conditional expectations define a random linear functional by stationarity and additivity. It lies below $\mu$ by domination and the shape theorem, and its mean is $h$. At $v$ it must achieve $\mu(v)$ almost surely. Uniqueness of the support identifies it with $h$. Thus
+\[
+                        B(0,nw)/n\longrightarrow h(w)
+\]
+almost surely for every fixed lattice vector. This argument also handles an enlarged probability space that is not ergodic.
+
+Select support normals $h_i$ with strictly increasing angles in a short arc of length less than $\pi/2$. They exist by smoothness and the infinitely many distinct normals. Let $\Prob_i$ denote a limiting law as above for $h_i$. Construct the seeds inductively. Given $x_1,\ldots,x_{i-1}$ choose a lattice vector $w_i$ with $h_i(w_i)>0$ and $h_j(w_i)<0$ for all $j<i$, using a separating line between consecutive normal directions and rational approximation. Put $x_i=n_i w_i$ for $n_i$ sufficiently large. The limits just proved and additivity ensure, for both ordered pairs $(k,l)=(i,j),(j,i)$ with $j<i$,
+\[
+             \Prob_k\big(B(x_l,x_k)\le0\big)<\eta 2^{-k-l}.
+\]
+In the first step take $x_1=0$.
+
+For the first $m$ seeds and fixed $k\le m$, strict victory over the other seeds is an open condition on the finite difference vector. The limiting law and the union bound show that for arbitrarily distant deterministic targets the probability of this victory is at least $1-\sum_{l\ne k,\,l\le m}\eta2^{-k-l}-o(1)$, since the target averages have that lower limit. The event of infinitely many victories has probability at least the same bound without the error by the limsup inequality. Take the union bound over $k\le m$, then the decreasing intersection over $m$.
+
+Finally, a strict winning region contains every geodesic from its seed to any site in the region, by the triangle inequality. Geodesics exist by the shape theorem and loop erasure. If a seed loses at its own site, one rival witnesses this already. Otherwise a finite winning region in the full competition has a finite outer vertex boundary. At each boundary vertex one competitor ties or beats the seed. These finitely many competitors would confine it to the same finite set, contradicting the conclusion for a sufficiently large finite prefix.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{ADS} D. Ahlberg, M. Damron and V. Sidoravicius. Inhomogeneous first-passage percolation. \emph{Electron. J. Probab.} \textbf{21} (2016). \doi{10.1214/16-EJP4412}. Numbering from \arx{1311.4058v1}.
+\bibitem{AB} S. Armstrong and A. Bou-Rabee. \href{https://github.com/nitromannitol/FPP-Geodesics/blob/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd/papers/simplified/Combined/paper.pdf}{Geodesics and the limit shape in planar first-passage percolation}. Draft of November 28, 2026. Git revision \texttt{9e730be7ed4d}, Theorems C, D and Part V, Section 11.
+\bibitem{AD} A. Auffinger and M. Damron. Differentiability at the edge of the percolation cone and related results in first-passage percolation. \emph{Probab. Theory Related Fields} \textbf{156} (2013), 193--227. \arx{1105.4172v2}.
+\bibitem{ADH} A. Auffinger, M. Damron and J. Hanson. \emph{50 Years of First-Passage Percolation}. AMS, 2017. Question numbering from \arx{1511.03262v2}.
+\bibitem{CD} J. T. Cox and R. Durrett. Some limit theorems for percolation with necessary and sufficient conditions. \emph{Ann. Probab.} \textbf{9} (1981), 583--603.
+\bibitem{DHoch} M. Damron and M. Hochman. Examples of nonpolygonal limit shapes in i.i.d.\ first-passage percolation and infinite coexistence in spatial growth models. \emph{Ann. Appl. Probab.} \textbf{23} (2013), 1074--1085. \arx{1009.2523v3}.
+\bibitem{DL} R. Durrett and T. M. Liggett. The shape of the limit set in Richardson's growth model. \emph{Ann. Probab.} \textbf{9} (1981), 186--193. \doi{10.1214/aop/1176994460}.
+\bibitem{K} H. Kesten. Aspects of first passage percolation. \emph{Lecture Notes in Math.} \textbf{1180} (1986), 125--264. \doi{10.1007/BFb0074919}.
+\bibitem{M} R. Marchand. Strict inequalities for the time constant in first passage percolation. \emph{Ann. Appl. Probab.} \textbf{12} (2002), 1001--1038. \doi{10.1214/aoap/1031863179}.
+\bibitem{OA} OpenAI. \href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Strict-convexity-and-differentiability-of-the-planar-exponential-first-passage-limit-shape-September-24-2026/main.pdf}{Strict convexity and differentiability of the planar exponential first-passage limit shape}. OpenAI Math Release, September 24, 2026. Git revision \texttt{adc7f1241b42}, Parts I and II.
+\end{thebibliography}
+\end{document}

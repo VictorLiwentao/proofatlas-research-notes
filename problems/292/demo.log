@@ -1,0 +1,17 @@
+Margins ((3, 2, 1), (3, 2, 1), (3, 2, 1)) prime 7
+Board 1 111 121 132 211 223 312
+  rows (((1, 1), (1, 2), (2, 1)), ((1, 3), (3, 1)), ((2, 2),))
+  certificate uses 169 distinct boards, 602 copies and 774 packets
+Board 2 111 121 132 211 222 313
+  rows (((1, 1), (1, 2), (2, 1)), ((1, 3), (2, 2)), ((3, 1),))
+  certificate uses 132 distinct boards, 462 copies and 594 packets
+Board 3 111 121 131 212 222 313
+  rows (((1, 1), (1, 2), (1, 3)), ((2, 1), (2, 2)), ((3, 1),))
+  certificate uses 324 distinct boards, 1106 copies and 1422 packets
+Board 4 121 121 132 211 213 312
+  rows (((1, 2), (1, 2), (2, 1)), ((1, 3), (3, 1)), ((2, 1),))
+  certificate uses 132 distinct boards, 462 copies and 594 packets
+Board 5 121 121 132 211 212 313
+  rows (((1, 2), (1, 2), (2, 1)), ((1, 3), (2, 1)), ((3, 1),))
+  certificate uses 171 distinct boards, 595 copies and 765 packets
+Kronecker coefficient 5

@@ -1,0 +1,195 @@
+\input{head}
+\title[The perturbed fraction-graph lattice]{Principal minors and the exact minimum of\\ the perturbed fraction-graph lattice}
+\author{Wentao Li}
+\author[ChatGPT (OpenAI)]{ChatGPT (OpenAI)}
+\date{Research draft, December 11, 2026}
+\hypersetup{pdftitle={Principal minors and the exact minimum of the perturbed fraction-graph lattice},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\begin{document}
+\begin{abstract}
+We prove the two perturbation conjectures of Buys, Polak and Zuiddam
+for every dimension $d\ge3$. Diagonal scaling and one column difference
+reduce the determinant to a two-by-two calculation. The inverse, after
+a scalar shift, has only three possible nonempty principal index sets
+with nonzero determinant. An explicit lattice vector attains the claimed
+minimum. The argument works with an arbitrary integral base.
+\end{abstract}
+\maketitle
+
+\section{The two assertions}
+Let $d\ge3$ and $\ell\ge1$ be integers, and put
+\[
+ m=\ell 2^d+2^{d-1}+1,\qquad
+ p'=\ell m^{d-1}+\frac{m-1}{2}m^{d-2},\qquad q'=\frac{2p'}m.
+\]
+Let $C$ have entries $1/2$ immediately below the diagonal and zeros
+elsewhere. Let $\widetilde C$ be $C$ with its last row zeroed.
+In the notation of \cite[Definitions 3.9 and 3.11, \S5]{bpz}, the matrix
+before perturbation is
+\[
+ (B_{d,\ell})_{ij}=
+ \begin{cases}
+ -2^{j-i-1}&i<j,\\
+ (m-1)/2&i=j,\\
+ \ell 2^{d-1-i+j}&i>j.
+ \end{cases}
+\]
+The matrices in question are
+\[
+ B'=B_{d,\ell}+2^{d-2}\widetilde C(I-C)^{-1},
+ \qquad A'=p'(B')^{-1}.
+\]
+Write $\lambda_\infty(L)$ for the minimum sup norm of a nonzero vector
+of a lattice $L$. A $P_0$ matrix has nonnegative principal minors of
+all orders.
+
+\begin{theorem}\label{th:main}
+The matrices $A',B'$ are integral, $\det B'=p'$ and $A'B'=p'I$.
+Moreover $A'-q'I$ is $P_0$ and
+$\lambda_\infty(A'\Z^d)=q'$.
+\end{theorem}
+
+These are the two conjectures in the paragraph \emph{Perturbations}
+in \cite[\S5]{bpz}. The independent-set bound itself is due to
+Bohman \cite[Theorem 1.4]{bohman}. The issue is whether this
+specific perturbed lattice realizes the bound and whether the proposed
+principal-minor test certifies its distance.
+
+\section{A scaled matrix}
+
+Let $b\ge2$ and $u,r,\ell\ge0$ be integers. In this section write
+\[
+ t=\ell b^d,\qquad s=u b^{d-1},\qquad m=t+s+r,\qquad
+ D=m(m-r)-rs=mt+s(t+s).
+\]
+Assume $t+s>0$, so $D>0$. Put $J=\operatorname{diag}(1,b,\ldots,b^{d-1})$.
+Define the matrix $Z$ by
+\[
+ Z_{ij}=
+ \begin{cases}
+ -r&i<j,\\
+ m-r&i=j\text{ or } j<i<d,\\
+ t&j<i=d .
+ \end{cases}
+ \qquad B=b^{-1}J^{-1}ZJ .
+\]
+Then $B$ is integral. Above the diagonal this follows from $j-i\ge1$.
+On and below it the divisor is $b^{i-j+1}$, which divides $m-r$
+for $i<d$ and on the last diagonal entry, and divides $t$ for $j<i=d$.
+
+For $b=2$ and $r=u=1$ we obtain exactly $B'$. Indeed,
+$\widetilde C(I-C)^{-1}$ has entries $2^{j-i}$ for $j<i<d$
+and zeros elsewhere, by summing the finite geometric series. After
+conjugation by $J$ and multiplication by $2$, the perturbation
+adds $2^{d-1}$ at precisely those positions.
+
+\begin{lemma}\label{lem:inv}
+We have $\det Z=m^{d-2}D$. Set $W=m Z^{-1}-I$. For $y\in\R^d$,
+\begin{align}
+ (Wy)_1 &= (rs\,y_{d-1}+rm\,y_d)/D,\label{eq:top}\\
+ (Wy)_i &=-y_{i-1} \qquad (2\le i\le d-1),\label{eq:shift}\\
+ (Wy)_d &=(-mt\,y_{d-1}+rs\,y_d)/D.\label{eq:end}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Let $F$ be unit lower bidiagonal with $-1$ on the subdiagonal.
+Right multiplication by $F$ subtracts column $j+1$ from column $j$
+for each $j<d$. The first $d-1$ rows of $ZF$ are
+$m e_i^\top-r e_d^\top$. Its last row is
+$-s e_{d-1}^\top+(m-r)e_d^\top$. The final two-by-two block has
+determinant $D$, proving the determinant formula since $\det F=1$.
+
+Solve $(ZF)z=y$. Then
+\[
+ z_d=(m y_d+s y_{d-1})/D,\qquad z_i=(y_i+r z_d)/m\quad(i<d).
+\]
+Now $Wy=mFz-y$. Its first coordinate is $r z_d$, the interior
+coordinates are $-y_{i-1}$, and its last coordinate is
+$(m-r)z_d-y_{d-1}-y_d$. Substitution gives the formulas.
+\end{proof}
+
+\section{All principal minors and the minimum}
+
+\begin{lemma}\label{lem:minors}
+For nonempty $S\subseteq[d]$, the principal minor of $W$ is
+\[
+ \det W[S,S]=
+ \begin{cases}
+ rs/D&S=\{d\}\text{ or }S=[d-1],\\
+ (r^2s^2+r m^2t)/D^2&S=[d],\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Consider the permutations that can contribute a nonzero term. Any row
+$i$ from $2$ to $d-1$ forces the column $i-1$, and hence also row
+$i-1$. If row $1$ occurs it must use $d-1$ or $d$. In the latter case
+row $d$ must use $d-1$. Thus whenever any index below $d$ occurs all of
+$[d-1]$ must occur. The singleton $\{d\}$ gives the stated diagonal entry.
+
+On $[d-1]$ the only possible term is a cycle of length $d-1$.
+Its sign cancels the $d-2$ negative subdiagonal entries. On $[d]$
+this same cycle can be accompanied by the last diagonal entry, giving
+$(rs/D)^2$. The only other possibility is a cycle of length $d$
+with $d-1$ negative factors, contributing $rm^2t/D^2$.
+\end{proof}
+
+\begin{proposition}\label{prop:all}
+In the scaled construction set
+\[
+ p=\det B=\frac{m^{d-2}D}{b^d},\qquad
+ q=\frac{bp}{m}=m^{d-3}(\ell bm+u(t+s)),\qquad A=pB^{-1}.
+\]
+Then $p,q$ are positive integers, $A$ is integral, $A-qI$ is $P_0$,
+and $\lambda_\infty(A\Z^d)=q$.
+\end{proposition}
+\begin{proof}
+The determinant follows from Lemma~\ref{lem:inv}. Integrality follows
+from $B$ integral, $A=\operatorname{adj}(B)$ and the formula for $q$.
+Since
+\[
+ A-qI=qJ^{-1}WJ,
+\]
+each principal determinant is $q^{|S|}$ times the corresponding
+determinant in Lemma~\ref{lem:minors}.
+
+For completeness, put $M=A-qI$. If $x\in\Z^d$ is nonzero with
+support $S$, some $i\in S$ satisfies $x_i(Mx)_i\ge0$. Otherwise
+$M[S,S]$ plus the positive diagonal matrix with entries
+$-(Mx)_i/x_i$ would annihilate $x_S$. Its determinant is strictly
+positive by expansion in the diagonal entries, since all principal
+minors are nonnegative and the product of the added entries is positive.
+Consequently $|(Ax)_i|\ge q|x_i|\ge q$. This is the principal-minor
+argument of \cite[Lemmas 2.4--2.6]{bpz}.
+For equality, $d\ge3$ gives $We_1=-e_2$, so that
+$Ae_1=q(e_1-b^{-1}e_2)$ has sup norm $q$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Specialize Proposition~\ref{prop:all} to $b=2$ and $r=u=1$.
+Here $D/2^d=\ell m+(m-1)/2$, hence $p=p'$ and $q=q'$.
+\end{proof}
+
+\section{The code}
+For the fraction graph $E_{p/q}$ on $\Z/p\Z$, two distinct residues
+are adjacent exactly when their circular distance is less than $q$.
+Since $AB=pI$, the subgroup $A\Z^d/p\Z^d$ has size
+$p^d/\det A=p$. Every nonzero member has a centered representative
+in $A\Z^d$ and hence some coordinate of circular distance at least
+$q$ from zero. Taking differences proves independence in
+$E_{p/q}^{\boxtimes d}$, as in \cite[Lemma 2.1]{bpz}.
+In particular this recovers the desired size $p'$ in the original
+family. This calculation does not determine the optimal subgroup
+capacity in general.
+
+\begin{thebibliography}{9}
+\bibitem{bohman} T. Bohman, A limit theorem for the Shannon capacities
+of odd cycles. II, \emph{Proc. Amer. Math. Soc.} \textbf{133} (2005),
+537--543. \doi{10.1090/S0002-9939-04-07470-2}.
+\bibitem{bpz} P. Buys, S. Polak and J. Zuiddam,
+A group-theoretic approach to Shannon capacity of graphs and a limit
+theorem from lattice packings, \arx{2506.14654v1}, pp.~6--7, 9--10, 14.
+Journal record \doi{10.1109/TIT.2026.3743038}.
+\end{thebibliography}
+\end{document}

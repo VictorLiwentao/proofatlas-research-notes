@@ -1,0 +1,309 @@
+\input{head}
+\geometry{textheight=9.04in}
+\newcommand{\asy}{\lesssim}
+\newcommand{\bx}{\boxtimes}
+\newcommand{\F}{\mathbb F}
+\newcommand{\sr}{\operatorname{sr}}
+\newcommand{\id}{\langle 2\rangle}
+\title[Obstructions to universality]{Tensor restriction, spectral maxima\\ and countable universality}
+\author{Wentao Li}
+\author[ChatGPT (OpenAI)]{ChatGPT (OpenAI)}
+\date{Research draft, December 11, 2026}
+\hypersetup{pdftitle={Tensor restriction, spectral maxima and countable universality},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\begin{document}
+\begin{abstract}
+The spectral maximum operation proposed in the universality criterion
+of Luchnikov, Wittebol and Zuiddam cannot exist for three-tensors over
+any field. Two rank-two tensors suffice. Their common upper bounds
+have large asymptotic subrank, whereas a pointwise spectral maximum
+would have small asymptotic subrank. We also derive failure of countable
+universality for both tensor orders from known closedness results,
+construct a universal Strassen semiring failing both sufficient
+conditions, and give a finite-dimensional obstruction for the polynomial
+order used in the graph construction.
+\end{abstract}
+\maketitle
+
+\section{The questions}
+A preorder is countably universal if every countable preorder admits
+a map into it preserving and reflecting comparison. It suffices to test
+partial orders, by identifying mutually comparable elements.
+Luchnikov, Wittebol and Zuiddam \cite[Theorem 10.1 and \S10]{lwz}
+give two sufficient hypotheses for universality in a Strassen semiring.
+In brief, (a) requires an operation realizing the pointwise maximum of
+every pair of spectral evaluations. Condition (b) requires an increasing
+family indexed by all rationals $q\ge2$, evaluating to $q$ at a family
+of spectral points that also sweeps out an interval on another element.
+
+\begin{theorem}\label{th:main}
+Over every field, the semiring of finite three-tensors under restriction
+fails both (a) and (b). Neither restriction nor asymptotic restriction
+is countably universal.
+\end{theorem}
+
+The two reasons are different. For (a) we use a gap in the asymptotic
+subrank. For the rest, the key fact is that descending chains stabilize.
+The asymptotic chain assertion is a consequence of the closedness
+theorem of Christandl et al.\ \cite{closed}. We give the details since
+pointwise stabilization of infinitely many functions, by itself, would
+not imply simultaneous stabilization.
+
+\section{Two tensors with no spectral maximum}
+Write $U\le V$ if three local linear maps send $V$ to $U$. Addition
+is direct sum, multiplication is the factorwise tensor product $\bx$,
+and $\langle r\rangle$ is the diagonal tensor with $r$ ones. Write
+$T^m$ for a product power. A spectral point $f$ is a monotone,
+nonnegative, additive and multiplicative function with
+$f(\langle r\rangle)=r$. Write $U\asy V$ if $U^m$ is a restriction
+of a direct sum of $2^{o(m)}$ copies of $V^m$. Strassen duality
+\cite{strassen} identifies this with $f(U)\le f(V)$ for all $f$.
+The subrank $Q(T)$ is the largest $r$ with $\langle r\rangle\le T$.
+By supermultiplicativity its asymptotic value is
+$\widetilde Q(T)=\lim_m Q(T^m)^{1/m}$. Equivalently it is the minimum
+of $f(T)$ over all spectral points \cite{strassen}.
+
+Put
+\[
+ X=\sum_{i=1}^2 e_i\otimes e_i\otimes e_1,\qquad
+ Y=\sum_{j=1}^2 e_j\otimes e_1\otimes e_j .
+\]
+\begin{lemma}\label{lem:upper}
+If $f(T)\ge \max(f(X),f(Y))$ for all $f$, then
+$\widetilde Q(T)\ge 3/2^{2/3}$.
+\end{lemma}
+\begin{proof}
+The three single-factor flattening ranks are spectral points,
+since direct sums and products induce matrix direct sums and
+Kronecker products. Their values on $X,Y$ are $(2,2,1)$ and $(2,1,2)$.
+Thus all three ranks of $T$ are at least two. Apply
+\cite[Theorem 1.4]{gap} to the normalized monotone $Q$ with $k=3$.
+Every nontrivial bipartition here is a single factor against the other two.
+\end{proof}
+
+\begin{lemma}\label{lem:lower}
+If $f(T)\le \max(f(X),f(Y))$ for all $f$, then
+$\widetilde Q(T)\le\sqrt2$.
+\end{lemma}
+\begin{proof}
+For each $n$ put $U_n=X^n\oplus Y^n$. Since
+$f(T)^n\le f(X)^n+f(Y)^n$, taking the minimum gives
+$\widetilde Q(T)^n\le\widetilde Q(U_n)$.
+
+A slice is a tensor which factors across one of the three bipartitions.
+The least number of such terms in a sum is the slice rank $\sr$.
+It is subadditive and monotone under restriction, and at most any
+flattening rank. Also $Q\le\sr$. To see the latter it suffices to
+check $\sr(\langle r\rangle)\ge r$. In a decomposition with $a,b,c$
+slices isolating the first, second and third factors respectively,
+annihilate the first $a$ vectors by a functional on the first leg.
+If $a<r$, its coefficients can be chosen to have at least $r-a$
+nonzero entries, by putting ones in free coordinates of the linear
+system. The resulting diagonal matrix has rank at least $r-a$ and
+at most $b+c$. This works over finite fields too.
+
+Expand $U_n^m$ as a direct sum indexed by binary words of length $m$.
+A summand with $j$ copies of $X^n$ has second and third flattening
+ranks $2^{nj}$ and $2^{n(m-j)}$. Thus
+\[
+ Q(U_n^m)\le \sr(U_n^m)
+ \le \sum_{j=0}^m \binom mj2^{n\min(j,m-j)}
+ \le 2^m 2^{nm/2}.
+\]
+Taking $m$th roots and then $n$th roots gives
+$\widetilde Q(T)\le 2^{1/n}\sqrt2$ for every $n$.
+\end{proof}
+
+Since $3/2^{2/3}>\sqrt2$, the two lemmas preclude an element realizing
+the spectral maximum. This answers the precise operation question.
+A least upper bound in a suborder need not realize a pointwise maximum.
+
+\section{Descending chains}
+
+For tensors of any fixed order at least two, remove redundant local
+dimensions by restricting each space to its flattening image, using
+the flattening directed towards that space. Inclusion and a linear
+retraction give equivalent tensors. In this reduced format each local
+dimension is the corresponding flattening rank.
+
+In an ordinary descending chain each such rank is nonincreasing and
+eventually constant. After reduction, a restriction preserving all the
+ranks must be surjective on each factor and hence invertible in the
+stabilized format. A zero tensor, if reached, is terminal.
+
+For asymptotic restriction the ranks are still monotone. All members
+$T_i$ of a descending chain can therefore be padded into one tensor
+space $V$ with dimensions given by the first ranks. Consider
+\[
+ L_i=\{S\in V:S\asy T_i\}
+     =\bigcap_{f}\{S\in V:f(S)\le f(T_i)\}.
+\]
+Every intersection on the right is Zariski closed by
+\cite[Corollary 2.4 and \S3]{closed}. To recall the mechanism, if
+$S$ belongs to the closure of a sublevel set $E=\{f\le c\}$ in $V$,
+then $S^m$ lies in the linear span of $R^m$ for $R\in E$.
+Otherwise a separating linear functional gives a degree-$m$
+polynomial vanishing on $E$ but nonzero at $S$. The span has dimension
+at most $\binom{m+\dim V-1}{m}$ by expanding in coordinate monomials.
+A linear combination is a restriction of a direct sum, absorbing
+each scalar into one local map. Thus
+$f(S)^m\le\binom{m+\dim V-1}{m}c^m$, and $f(S)\le c$.
+
+The descending chain of closed sets $L_i$ stabilizes by Noetherianity.
+Since $T_i\in L_i$, equality $L_i=L_{i+1}$ forces the reverse comparison
+$T_i\asy T_{i+1}$. This excludes the reverse order on the natural
+numbers as an embedded suborder. It also precludes condition (b), since
+the elements indexed by $2+1/i$ would form a strictly descending
+chain, detected even by one stipulated spectral point.
+Together with the previous section this proves Theorem~\ref{th:main}.
+
+\section{Universality without either hypothesis}
+
+We now answer the necessity question of \cite[\S10]{lwz}. Let $E_k$
+denote the graph on $k$ isolated vertices. On graphs up to isomorphism
+take disjoint union, strong product and the asymptotic cohomomorphism
+preorder $\asy_G$ from \cite{lwz}. Form triples $(G,i,j)$ with two
+natural-number coordinates including zero. Use componentwise operations
+and order, with $\asy_G$ in the first coordinate. Retain exactly
+\begin{itemize}
+\item $(E_k,k,k)$ for $k\ge0$, and
+\item $(G,i,j)$ with $\alpha(G)\ge3$, $i,j\ge3$ and $i\equiv j\pmod2$.
+\end{itemize}
+
+\begin{proposition}
+The resulting Strassen semiring has both preorders countably universal,
+and satisfies neither (a) nor (b).
+\end{proposition}
+\begin{proof}
+Independence number is additive under disjoint union and
+supermultiplicative under strong product. Together with parity this
+proves closure, including multiplication by zero. The order respects
+both operations by graph duality \cite[Theorem 4.1]{lwz}. Natural
+numbers have their usual order. Every nonzero triple lies between
+one and a natural number, since a graph on $v>0$ vertices is between
+$E_1$ and $E_v$. These are the required Strassen axioms.
+Asymptotic relaxation changes no comparison. Indeed each graph spectral
+point composed with first projection is monotone, as are the last two
+projections, and these tests already detect the componentwise order.
+
+By \cite[Theorem 3.1]{lwz}, graphs under $\asy_G$ are countably
+universal. The map
+\[
+ G\longmapsto (E_3\bx(G\sqcup E_1),3,3)
+\]
+lands in our semiring even for the empty graph. It preserves and
+reflects order because every graph spectral evaluation $f(G)$ becomes
+$3(f(G)+1)$ in the first coordinate.
+
+The two numerical projections are spectral points. Applied to a
+putative maximum of $(E_3,4,6)$ and $(E_3,5,5)$ they force coordinates
+$(5,6)$, forbidden by parity. Also every element is a natural number
+or dominates the natural number three. No spectral point can attain
+$5/2$ at any element, contrary to (b).
+\end{proof}
+
+\section{Pointwise polynomial order}
+
+The polynomial proposal in \cite[\S\S8,10]{lwz} uses coefficients
+in $\{0,1\}\cup\Q_{\ge2}$ and comparison on a fixed proper interval.
+For the graph construction the interval has right endpoint greater
+than one, as in the setting $1<s<t$ of their Theorem 10.1.
+
+\begin{theorem}\label{th:poly}
+On any fixed interval $[s,t]$ with $s<t$ and $t>1$, the pointwise
+order on those polynomials is not countably universal. In fact the
+conclusion holds for any nonnegative coefficient set whose positive
+members are bounded away from zero.
+\end{theorem}
+
+\begin{proof}
+Take a countable poset with a top element, elements $a_i$ for
+$i\in\mathbb N$, and $b_S$ for each finite subset $S\subset\mathbb N$.
+The only strict comparisons below the top are $a_i<b_S$ for $i\in S$.
+Suppose its image is bounded above by a polynomial $P$ in the given
+order. If $\eta>0$ bounds positive coefficients from below, each
+nonzero image $p$ satisfies
+\[
+ \eta t^{\deg p}\le p(t)\le P(t).
+\]
+All images thus have degree at most a common integer $D$.
+
+Pad coefficient vectors by zeros. The comparison of two such vectors
+$u,v$ is the single fixed real formula
+\[
+ \forall x\quad s\le x\le t\ \Longrightarrow\
+       \sum_{j=0}^D(u_j-v_j)x^j\le0.
+\]
+Real quantifier elimination \cite{tarski} expresses it by a Boolean
+combination of signs of $L$ fixed polynomials in $u,v$. Fix the first
+$m$ lower vectors and let $v$ vary. There are $Lm$ sign tests in $v$,
+with degree bounded independently of $m$. Lifting $v$ to the vector of
+all monomials up to that degree makes these linear tests in fixed
+dimension $h$.
+
+There are only $O((1+m)^h)$ joint sign patterns, including zeros.
+Indeed $N$ hyperplanes in dimension $h$ have at most
+$\sum_{i=0}^h\binom Ni$ open regions by the recurrence obtained on
+adding one hyperplane. For a face, choose $j$ independent equalities
+defining its affine hull and apply the region bound in dimension
+$h-j$, ignoring hyperplanes containing the hull. Summing over $j$
+gives the same polynomial order. Identically constant tests cause no
+increase. Yet the $b_S$ for $S\subseteq[m]$ require $2^m$ different
+patterns of comparison, a contradiction.
+\end{proof}
+
+For clarity, dropping coefficient positivity changes the answer.
+Hubi\v{c}ka and Ne\v{s}et\v{r}il \cite[Theorem 2.4]{hn} state
+universality with arbitrary rational coefficients on $(0,1)$.
+The following short argument explains the distinction.
+
+\begin{proposition}
+Arbitrary rational polynomials under pointwise comparison on a
+nondegenerate compact real interval are countably universal.
+\end{proposition}
+\begin{proof}
+Enumerate a countable poset. For each finite prefix maintain strict
+inequality everywhere for comparable distinct elements, and realize
+each linear extension by strict values at some interior point.
+To insert a new element, take the maximum of its old predecessors
+and the minimum of its old successors as continuous envelopes, using
+sufficiently large negative and positive constants on missing sides.
+There is a positive uniform gap.
+
+For every linear extension of the enlarged prefix choose a distinct
+interior point witnessing its old order. This is possible since strict
+orders persist on open intervals. Choose a value in the desired slot,
+strictly between the envelopes. Interpolate the relative positions
+between zero and one by a continuous piecewise linear function taking
+values in $(0,1)$, constant outside the chosen points. Interpolation
+between the two envelopes using this function gives a continuous
+candidate. All required inequalities have positive margins, by
+compactness and finiteness. Uniform approximation by a polynomial
+and then rounding its coefficients to rationals preserves them.
+Every incomparable pair occurs in both orders in finite linear
+extensions, so the resulting map reflects comparison.
+\end{proof}
+
+The degree argument requires $t>1$. We make no assertion about
+the restricted coefficients on intervals entirely in $(0,1]$ or about
+the separate Kneser normalization question.
+
+\begin{thebibliography}{9}
+\bibitem{gap} M. Christandl, F. Gesmundo and J. Zuiddam,
+A gap in the subrank of tensors, \arx{2212.01668v2}, Theorem 1.4.
+\doi{10.1137/22M1543276}.
+\bibitem{closed} M. Christandl, K. Hoeberechts, H. Nieuwboer,
+P. Vrana and J. Zuiddam, Asymptotic tensor rank is characterized
+by polynomials, \arx{2411.15789v2}, Corollary 2.4 and \S3.
+\bibitem{hn} J. Hubi\v{c}ka and J. Ne\v{s}et\v{r}il, Some examples of
+universal and generic partial orders, \arx{1002.1633v3}, Theorem 2.4.
+\doi{10.1090/conm/558/11054}.
+\bibitem{lwz} A. Luchnikov, J. Wittebol and J. Zuiddam,
+Universality of asymptotic graph homomorphism, \arx{2512.05357v1},
+Theorems 3.1, 4.1 and 10.1, and open problems on pp.~22--23.
+\bibitem{strassen} V. Strassen, The asymptotic spectrum of tensors,
+\emph{J. Reine Angew. Math.} \textbf{384} (1988), 102--152.
+\doi{10.1515/crll.1988.384.102}.
+\bibitem{tarski} A. Tarski, \emph{A Decision Method for Elementary
+Algebra and Geometry}, 2nd ed., University of California Press, 1951.
+\end{thebibliography}
+\end{document}

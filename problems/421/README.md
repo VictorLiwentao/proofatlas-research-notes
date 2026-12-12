@@ -10,4 +10,10 @@ Francesco Brenti asks for a combinatorial rule that gives the coefficients of Ka
 
 For the reduced word `12321` of the permutation `4231`, two masks reach the identity with one down step. The proposed rule selects `10001` and discards `01010`, giving $P_{e,4231}(q)=1+q$. The [original experiment](masks.py) shows why counting both would overcount. The [standalone checker](https://github.com/VictorLiwentao/math/blob/main/docs/research-notes/kazhdan-lusztig-polynomials/checks/certificate.py) verifies the selection in this example.
 
-[December 11 draft and test files](notes/) · [Return to the problem index](../../README.md)
+[December 11 draft and test files](notes/)
+
+## Further work
+
+[Canonical light leaves](canonical-leaves/) studies a separate basis-selection question of Libedinsky and Williamson. Its [source review](canonical-leaves/verification.md#priority-and-interpretation) records earlier work by Henriksson on the broader counting question. See the [original review](../../reviews/dec11.md) for the mask construction.
+
+[Return to the problem index](../../README.md)

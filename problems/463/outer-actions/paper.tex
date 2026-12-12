@@ -1,0 +1,245 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.04in,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{18394C}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Outer cyclic actions on counterexamples to Naimark's problem},pdfauthor={Wentao Li and OpenAI ChatGPT}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Outer cyclic actions on counterexamples to Naimark's problem}
+\fancyhead[R]{\small\color{ink}Li \enspace / \enspace OpenAI ChatGPT}
+\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parindent}{1.3em}\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\sli}{\operatorname{s\!\!-\!lim}}
+\newcommand{\ph}{\varphi}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Outer cyclic actions on counterexamples\\[4pt] to Naimark's problem\par}
+\vspace{12pt}
+{\large Wentao Li \quad and \quad OpenAI ChatGPT}\par
+\vspace{5pt}
+December 11, 2026
+\end{center}
+\begin{abstract}
+Farah and Hirshberg asked whether a counterexample to Naimark's problem can have an outer automorphism. We give an affirmative construction in ZFC. For every finite cyclic group we construct a pointwise outer action on a simple unital nuclear $C^*$-algebra with just one equivalence class of irreducible representations. The action fixes every trace and remains pointwise outer in every tracial GNS von Neumann algebra. The key is to choose the projections and partial isometries in Tanaka's construction inside the fixed algebra of each stabilizer. A pure-state extension argument then gives the required compression on the entire base algebra.
+\end{abstract}
+
+\section{The question and the construction}
+A counterexample to Naimark's problem is a $C^*$-algebra with exactly one unitary equivalence class of nonzero irreducible representations which is not isomorphic to an algebra of compact operators. An automorphism of a unital algebra is \emph{inner} if it is conjugation by a unitary in that algebra. Farah and Hirshberg asked whether such a counterexample can admit an outer automorphism \cite[p.~2, after Theorem~1.2]{FH}. Vaccaro highlighted the question again in \cite[\S6]{V}.
+
+\begin{theorem}\label{th}
+Let $m\ge2$ and let $K$ be any nonempty metrizable Choquet simplex. In ZFC there are a simple unital infinite-dimensional nuclear $C^*$-algebra $A$ and an action $\alpha$ of $G=\Z/m\Z$ on $A$ such that
+\begin{enumerate}
+\setlength\itemsep{1pt}
+\item all nonzero irreducible representations of $A$ are unitarily equivalent,
+\item $T(A)$ is affinely homeomorphic to $K$ and every trace is $\alpha$-invariant,
+\item for every $g\ne0$ and every $\tau\in T(A)$, the normal extension of $\alpha_g$ to $\pi_\tau(A)''$ is outer. In particular $\alpha_g$ is outer on $A$.
+\end{enumerate}
+\end{theorem}
+
+Taking $m=2$ and $K$ a point gives an outer involution. An infinite-dimensional unital algebra cannot be an algebra of compact operators. In the unique irreducible representation the automorphisms are necessarily spatial. The distinction between a unitary on that Hilbert space and a unitary in $A$ is essential.
+
+\head{Main idea.} A product action on an infinite tensor product moves unitaries arbitrarily far out in the tensor factors. We preserve these witnesses in a larger algebra by making all the new generators limits of base elements in tracial $2$-norm. The obstacle is to choose these generators equivariantly when a group element preserves an irreducible class. We solve this before adjoining any generator.
+
+\newpage
+\section{A base with simple fixed algebras}
+We use Tanaka's shell construction \cite[\S\S2--4]{T} and Lupini's extension to prescribed trace spaces \cite[\S\S2--5]{L}. We give the representation and trace arguments for our choices because the automorphisms used to transport the projections will initially be defined only on fixed algebras. The new step is the simultaneous choice in Lemma~\ref{flags}.
+
+By Blackadar's realization theorem \cite[Theorem~3.10]{B}, take a separable simple unital AF algebra $D$ with $T(D)\cong K$ affinely and homeomorphically. For the single-trace example simply take $D=\C$. Put
+\[
+ U=\bigotimes_{n=1}^{\infty}M_m,\qquad B=D\otimes U,\qquad
+ v=\operatorname{diag}(1,\omega,\ldots,\omega^{m-1}),\qquad \omega=e^{2\pi i/m}.
+\]
+All tensor products are spatial. Define $\beta_g=\id_D\otimes\bigotimes_n\Ad(v^g)$ on $B$, first on local tensors. The algebra $B$ is the closure of the increasing union of the simple unital algebras $D\otimes M_m^{\otimes n}$. It is simple since a proper quotient map is isometric on every stage. Each trace on $D$ has exactly one extension to $B$, given at every stage by tensoring with normalized matrix trace. This follows by testing the matrix units. Thus $T(B)\cong K$ and $\beta$ fixes every trace.
+
+\begin{lemma}\label{fixed}
+For every subgroup $H\le G$, the fixed algebra $B^H$ is separable, simple and unital.
+\end{lemma}
+\begin{proof}
+Let $h=|H|$. On $\C^m$ let $S$ rotate each consecutive block of $h$ basis vectors by one place forward, cyclically. Then $S^h=1$ and $\Ad(v^{m/h})(S)=e^{2\pi i/h}S$. In $U_n=M_m^{\otimes n}$ write $E_{ab}$ for the matrix unit indexed by words $a,b$ and put $w(a)=\sum_j a_j$. The formula
+\[
+ E_{ab}\longmapsto E_{ab}\otimes S^{w(b)-w(a)}
+\]
+defines a unital embedding of $U_n$ into $U_{n+1}^H$, by multiplication of matrix units and cancellation of the two characters. Its image $J_n$ contains the usual copy of $U_n^H$, whose matrix units have $w(a)\equiv w(b)\pmod h$. Consequently
+\[
+ U_n^H\subseteq J_n\subseteq U_{n+1}^H\subseteq J_{n+1}.
+\]
+Averaging local approximations over $H$ shows that $B^H$ is the closure of the increasing union of $D\otimes J_n$. Each such stage is simple and unital, so the same quotient argument applies.
+\end{proof}
+
+\head{The root state.}
+Choose increasing unital finite-dimensional $D_n$ with dense union in $D$, starting with $D_0=\C1$. Recursively choose a minimal projection $d_n\in D_n$ below $d_{n-1}$, starting at $d_0=1$. Put $q_n=d_n\otimes e_{00}^{\otimes n}$, with identity tails understood. These projections decrease, belong to $B^G$ and satisfy $\tau(q_n)\le m^{-n}$ for every trace. A state taking value one on all of them exists by compactness. It is unique since $q_n$ compresses the $n$th finite-dimensional stage to scalars. The defining conditions form a face, so this state $\ph_o$ is pure. Uniqueness makes it $G$-invariant.
+
+\newpage
+\section{Choosing the data equivariantly}
+Let $I$ be the set of unitary equivalence classes of irreducible representations of $B$, with $gi=[\pi\circ\beta_{-g}]$ if $i=[\pi]$. The class $o$ of $\ph_o$ is fixed. A flag for a state will mean decreasing projections starting at $1$ on which that state takes value one and which determine it uniquely among states.
+
+\begin{lemma}\label{flags}
+One can choose a pure state $\ph_i$ in each class $i$, a flag $p_{i,n}$ for it and partial isometries $w_{i,n}\in B$ so that, writing $f_n=q_n-q_{n+1}$,
+\begin{align}
+ w_{i,n}^*w_{i,n}&=p_{i,n}-p_{i,n+1}, & w_{i,n}w_{i,n}^*&=f_n,\label{shell}\\
+ \ph_{gi}&=\ph_i\circ\beta_{-g}, &
+ (p_{gi,n},w_{gi,n})&=(\beta_g(p_{i,n}),\beta_g(w_{i,n})).\label{cov}
+\end{align}
+At $o$ use $p_{o,n}=q_n$ and $w_{o,n}=f_n$. Every trace satisfies $\tau(p_{i,n})=\tau(q_n)$.
+\end{lemma}
+\begin{proof}
+Work at one representative of each orbit other than $o$. Let $H$ be its stabilizer and $\pi$ an irreducible representation in that class. A generator of $H$ acts in $\pi$ by conjugation by some unitary $W$. Its $|H|$th power is scalar by irreducibility. Rescale so that $W^{|H|}=1$. A unit eigenvector exists by the finite spectral decomposition and its vector state $\ph_i$ is pure and $H$-invariant. For trivial $H$ any unit vector works.
+
+Let $E_H$ be averaging over $H$. For any invariant pure state $\ph$ of $B$, the restriction to $B^H$ is pure, since a convex decomposition lifts by composition with $E_H$ to one of $\ph$. Moreover this restriction has a unique state extension. If $\psi$ is any extension then
+\[
+ |H|^{-1}\sum_{g\in H}\psi\circ\beta_g=\psi\circ E_H=\ph.
+\]
+Extremality makes every summand equal to $\ph$, including $\psi$.
+
+Apply this to $\ph_i$ and $\ph_o$. By Lemma~\ref{fixed} and the Kishimoto--Ozawa--Sakai homogeneity theorem \cite[Theorem~1.1]{KOS}, an approximately inner automorphism $\gamma$ of $B^H$ satisfies $(\ph_i|_{B^H})\circ\gamma=\ph_o|_{B^H}$. Set $p_{i,n}=\gamma(q_n)$. A state taking value one on all $p_{i,n}$ must restrict to $\ph_i|_{B^H}$ by transport of the root flag, and hence equals $\ph_i$ by unique extension.
+
+The projections $\gamma(f_n)$ and $f_n$ are unitarily equivalent in $B^H$. Indeed, approximate innerness gives a unitary conjugate of $f_n$ within distance less than one of $\gamma(f_n)$, and projections at such a distance are unitarily conjugate. This gives \eqref{shell} inside $B^H$. Approximate innerness also preserves the restricted traces. Now transport the data by \eqref{cov}. All choices at the representative are fixed by $H$, so this is well defined.
+\end{proof}
+
+\newpage
+\section{The algebra and its irreducible representations}
+Let $(H_i,\pi_i,\xi_i)$ be the GNS triples of $\ph_i$. Put $\HH=\bigoplus_i H_i$, $\Pi=\bigoplus_i\pi_i$, and write $\zeta_i$ for $\xi_i$ in its summand. Identify $B$ with $\Pi(B)$. We spell out the argument of \cite[\S\S3--4]{T} to specify exactly what the equivariant choices must preserve.
+
+\head{Common ranges.}
+In any unital representation $\sigma$ of $B$ write $P_i^\sigma=\sli_n\sigma(p_{i,n})$. Every unit vector in its range induces $\ph_i$ by the defining property of the flag. Polarization gives
+\begin{equation}\label{compress}
+ P_i^\sigma\sigma(b)P_i^\sigma=\ph_i(b)P_i^\sigma.
+\end{equation}
+If $\sigma$ is irreducible and this range is nonzero, the cyclic vector argument gives $[\sigma]=i$. The range has dimension one since two orthogonal vectors in it have orthogonal cyclic spaces by \eqref{compress}. In particular $P_i^\Pi$ is the projection onto $\C\zeta_i$.
+
+For $s_{i,N}=\sum_{n<N}w_{i,n}$, orthogonality of the initial and final projections gives
+\[
+ s_{i,N}^*s_{i,N}=1-p_{i,N},\qquad s_{i,N}s_{i,N}^*=1-q_N.
+\]
+The sums and their adjoints converge strongly in every representation, by the same identities for the tails. Write $S_i=\sli_N\Pi(s_{i,N})$ and $\theta_{u,v}x=\ip{x}{v}u$, with the inner product linear in the first variable. Define
+\[
+ L_i=S_i+\theta_{\zeta_o,\zeta_i},\qquad
+ A=C^*(\Pi(B),\{L_i:i\in I\})\subseteq\BB(\HH).
+\]
+The rank-one term fills exactly the missing initial and final lines. Thus $L_i$ is unitary, $L_o=1$, and we have the finite identities
+\begin{equation}\label{finite}
+ L_i(1-p_{i,N})=s_{i,N},\quad L_i p_{i,N} L_i^*=q_N,\quad L_i\zeta_i=\zeta_o.
+\end{equation}
+In particular $A$ acts irreducibly. An operator commuting with $\Pi(B)$ is scalar on each summand by Schur's lemma and inequivalence. Commuting with the $L_i$ makes all scalars equal.
+
+\head{The action.}
+For each $g$ the rule $\pi_i(b)\xi_i\mapsto\pi_{gi}(\beta_g(b))\xi_{gi}$ defines a unitary between the corresponding summands by \eqref{cov}. Their direct sum $U_g$ satisfies $U_gU_k=U_{g+k}$ on dense cyclic subspaces. It implements $\beta_g$ on $B$ and carries $\zeta_i$ to $\zeta_{gi}$. Equation \eqref{cov} transports both the strong sums and their rank-one corrections. Hence $U_g L_i U_g^*=L_{gi}$, and $\alpha_g=\Ad(U_g)|_A$ is an action.
+
+\begin{prop}\label{recon}
+All nonzero irreducible representations of $A$ are unitarily equivalent to its concrete inclusion. The algebra $A$ is simple and nuclear.
+\end{prop}
+
+\newpage
+\begin{proof}
+We use the representation decomposition of \cite[Proposition~2.3]{L}, with details to check that the changed choice of flags suffices. Let $\rho:A\to\BB(\KK)$ be any unital representation, $\sigma=\rho|_B$, $V_i=\rho(L_i)$, $P_i=P_i^\sigma$ and $Q=P_o$. Apply $\rho$ to the first two identities in \eqref{finite} before taking strong limits. This gives
+\begin{equation}\label{decomp}
+ V_i=\sli_N\sigma(s_{i,N})+V_i P_i,\qquad V_i P_i V_i^*=Q.
+\end{equation}
+The first term belongs to $\sigma(B)''$. The second maps $P_i\KK$ unitarily onto $E=Q\KK$ and is zero on its orthogonal complement.
+
+Define $M_i=\overline{\sigma(B)P_i\KK}$. By \eqref{compress}, the formula
+\[
+ W_i:\ H_i\otimes E\longrightarrow M_i,\qquad
+ \pi_i(b)\xi_i\otimes e\longmapsto\sigma(b)V_i^* e
+\]
+preserves inner products on spanning vectors. It extends to an onto unitary intertwining the base representations. The $M_i$ are pairwise orthogonal because the representations $\pi_i$ are inequivalent and irreducible. They exhaust the respective isotypic subspaces of $\sigma$. Indeed every copy of $\pi_i$ contains a copy of $\xi_i$ fixed by every $\sigma(p_{i,n})$, and the orbit of that vector is dense in the copy.
+
+Consequently $M=\bigoplus_i M_i$ reduces $\sigma(B)$ and its commutant, so its projection is central in $\sigma(B)''$. It also reduces all the $V_i$ by \eqref{decomp}, since the second term has initial and final spaces in $M$. The same projection is thus central in $\rho(A)''$. Under $\bigoplus_i W_i$ the first term in \eqref{decomp} on $M$ is $S_i\otimes1_E$, while the second is $\theta_{\zeta_o,\zeta_i}\otimes1_E$ because $V_o=1$. On $M^\perp$ the second terms vanish. This proves
+\[
+ \rho|_M\simeq \text{inclusion}\otimes1_E,\qquad
+ \rho(A)''|_{M^\perp}=\sigma(B)''|_{M^\perp}.
+\]
+
+For irreducible $\rho$, the case $M=0$ would make $\sigma$ irreducible, contradicting the exhaustion of all irreducible base subrepresentations by $M$. Hence $M=\KK$ and $\dim E=1$. The concrete inclusion is faithful, so a nonzero proper quotient, by admitting an irreducible representation, would contradict the conclusion. This proves simplicity.
+
+Finally, take $\rho$ universal. The first central summand of $A^{**}$ above is a type I factor and the second is a central summand of $\sigma(B)''$. The latter algebra is a normal quotient of $B^{**}$, hence itself isomorphic to a central summand of $B^{**}$. The AF algebra $B$ is nuclear, so $B^{**}$ is injective. Injectivity passes to central summands and finite direct sums, and type I factors are injective. Thus $A^{**}$ is injective and $A$ is nuclear by Choi--Effros \cite[Theorem~3]{CE}.
+\end{proof}
+
+\head{Where equivariance entered.}
+The representation proof requires only the common ranges and the finite shell identities. In particular it does not require any automorphism of a stabilizer fixed algebra to extend to the base.
+
+\newpage
+\section{Trace extensions and outerness}
+\begin{lemma}\label{trace}
+Each $\tau\in T(B)$ has a unique extension to a state of $A$. This extension $\widetilde\tau$ is tracial, and $\pi_{\widetilde\tau}(A)''=\pi_{\widetilde\tau}(B)''$.
+\end{lemma}
+\begin{proof}
+As in \cite[Theorem~5.3]{T} and \cite[Theorem~4.1]{L}, let $\psi$ be any state extension, which exists by the state extension theorem. In its GNS representation $(\KK,\rho,\eta)$ set $F=\overline{\rho(B)\eta}$. For $b\in B$,
+\[
+ \|\rho(p_{i,N})\rho(b)\eta\|^2
+ =\tau(b^*p_{i,N}b)\le\|b\|^2\tau(p_{i,N})\le\|b\|^2m^{-N}.
+\]
+Thus every $P_i$ in \eqref{decomp}, including $Q$, kills $F$. Each $V_iP_i$ and its adjoint kill $F$, the latter because its initial projection is $Q$. The strong sums and their adjoints preserve $F$. Hence $F$ reduces $\rho(A)$, and cyclicity gives $F=\KK$. In the pointed GNS identification with the representation of $\tau$ on $B$, all $\rho(L_i)$ are now forced to be the strong limits of the prescribed sums. This determines $\psi$ on a generating set and all its words, hence uniquely. The algebra generated in the weak closure is exactly the tracial GNS algebra of the base, on which the vector state is a normal trace. Its restriction proves the assertion.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{th}]
+Restriction is a continuous affine bijection between compact Hausdorff trace spaces by Lemma~\ref{trace}, so $T(A)\cong K$. Since $\beta$ fixes the base traces, uniqueness gives $\widetilde\tau\circ\alpha_g=\widetilde\tau$. This also gives the normal extension of $\alpha_g$ by the GNS unitary fixing the trace vector.
+
+Fix a trace and identify the closure with $R=\pi_{\widetilde\tau}(B)''$ as above. Let $x_n$ be the forward cyclic shift matrix in the $n$th copy of $M_m$ and the identity elsewhere. Then
+\[
+ \alpha_g(x_n)=\omega^g x_n,\qquad
+ \lim_{n\to\infty}\|[x_n,z]\|_2=0\quad(z\in R).
+\]
+Indeed the local tensors commute with $x_n$ eventually and are dense in tracial $2$-norm in $R$. The error after approximating $z$ by $b$ is at most $2\|z-b\|_2$. If a unitary $u\in R$ implemented $\alpha_g$ for $g\ne0$, then
+\[
+ 0<|\omega^g-1|=\|u x_n u^*-x_n\|_2=\|[u,x_n]\|_2\longrightarrow0,
+\]
+a contradiction. Innerness in $A$ would imply innerness in $R$. Together with Proposition~\ref{recon}, this proves the theorem.
+\end{proof}
+
+\head{Consequence.}
+Every pure state of $A$ is carried by $\alpha_g$ to a pure state with an equivalent GNS representation. Thus the conclusion that an outer automorphism must move some irreducible representation to an inequivalent one fails even for simple unital nuclear algebras without separability. This is the implication discussed by Vaccaro \cite[\S6]{V}.
+
+\newpage
+\section{A direct check and a limitation}
+There is also a way to see outerness without traces. It helps distinguish the spatial action on $\HH$ from an inner action on $A$.
+
+\begin{prop}
+For each $g\ne0$ the implementing unitary $U_g$ on $\HH$ lies outside $A$.
+\end{prop}
+\begin{proof}
+Each element of $A$ is a sum of a block diagonal operator for $\HH=\bigoplus_i H_i$ and a compact operator. Indeed the strong sums $S_i$ are block diagonal, the corrections have rank one, and the sum of the block diagonal algebra and the compact ideal is closed, by passing to the Calkin algebra.
+
+Fix a pure state of $D$ and let $\psi$ be its product with the infinite product vector state of $a=m^{-1/2}(1,\ldots,1)$ on $U$. This state is pure. For instance any convex decomposition restricts on each matrix tensor stage to one of a pure state of $D$ tensored with a rank-one vector state, which is itself pure by compression to that rank-one corner. Let $e_n$ be the projection onto $a$ in the $n$th tensor factor. In the GNS representation of $\psi$ these converge strongly to $1$. In that of $\psi\circ\beta_{-g}$ they converge strongly to $0$, since $a$ and $v^g a$ are orthogonal. Both limits follow first on the orbit of the cyclic vector under local tensors, then by density. Hence $g$ moves this irreducible class $i$.
+
+Now $U_g$ maps $H_i$ unitarily onto $H_{gi}$, an off-diagonal block of infinite rank. Each $H_i$ is infinite-dimensional because $B$ is simple and infinite-dimensional. An off-diagonal block of an element of $A$ is compact, which proves the claim. If $\alpha_g$ were inner, the implementing unitaries would agree up to a scalar by irreducibility.
+\end{proof}
+
+\head{Relation to the Stone--Weierstrass problem.}
+This answers the outer-automorphism question. It leaves open whether a proper $C^*$-subalgebra can separate all pure states and zero. In fact a separating subalgebra containing $B$ must equal $A$. To see this, let $C$ be such a subalgebra. Its concrete action is irreducible, since orthogonal unit vectors on opposite sides of a reducing projection give distinct pure states of $A$ via their normalized sum and difference, agreeing on $C$.
+
+For $a\in A$ one has $\lim_N\|ap_{i,N}\|=\|a\zeta_i\|$. Indeed the face of states taking value one on every $p_{i,N}$ has just one extreme point by Proposition~\ref{recon} and the one-dimensional common range. It is a singleton by Krein--Milman. Unit vectors in $p_{i,N}\HH$ approaching the compressed norms give vector states whose weak-star cluster points belong to that face. Evaluation on $a^*a$ proves the limit. Choose $c\in C$ with $\|(L_i-c)\zeta_i\|$ arbitrarily small by cyclicity. Then $s_{i,N}+cp_{i,N}\in C$ approximates $L_i$ to that precision by \eqref{finite}. This recovers the relevant case of the intermediate-algebra description in \cite[\S6]{L}.
+
+\newpage
+\section*{Attribution and references}
+The existence of counterexamples to Naimark's problem in ZFC is prior work. Tanaka \cite{T} supplies the shell construction used here. OpenAI \cite{O} gives a different proof of that existence theorem. Lupini \cite{L} proves the nuclearity, trace realization and representation decomposition for shell algebras. We adapted those arguments to demonstrate their compatibility with stabilizer-dependent choices. The additional assertion is the existence of the pointwise outer cyclic action, including outerness in all tracial representations.
+
+This manuscript grew out of Wentao Li's research project on the pure-state Stone--Weierstrass problem. OpenAI ChatGPT developed the equivariant construction and wrote the argument in this session. The paper gives a mathematical proof. No formal verification of the equivariant argument is claimed.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{6pt}
+\bibitem{B} B. Blackadar. \href{https://doi.org/10.1016/0022-1236(80)90062-2}{Traces on simple AF $C^*$-algebras}. \emph{Journal of Functional Analysis} \textbf{38} (1980), 156--168. Theorem 3.10.
+\bibitem{CE} M.-D. Choi and E. G. Effros. \href{https://doi.org/10.1512/iumj.1977.26.26034}{Nuclear $C^*$-algebras and injectivity. The general case}. \emph{Indiana University Mathematics Journal} \textbf{26} (1977), 443--446. Theorem 3.
+\bibitem{FH} I. Farah and I. Hirshberg. \href{https://doi.org/10.1073/pnas.1619936114}{Simple nuclear $C^*$-algebras not isomorphic to their opposites}. \emph{Proceedings of the National Academy of Sciences} \textbf{114} (2017), 6244--6249. The question appears on p.~2 of the preprint \href{https://arxiv.org/pdf/1612.01170v2\#page=2}{\emph{A simple AF algebra not isomorphic to its opposite}}, arXiv:1612.01170v2.
+\bibitem{KOS} A. Kishimoto, N. Ozawa and S. Sakai. \href{https://doi.org/10.4153/CMB-2003-038-3}{Homogeneity of the pure state space of a separable $C^*$-algebra}. \emph{Canadian Mathematical Bulletin} \textbf{46} (2003), 365--372. \href{https://arxiv.org/pdf/math/0110152}{Theorem 1.1}.
+\bibitem{L} M. Lupini. \href{https://doi.org/10.5281/zenodo.24270969}{\emph{Nuclear counterexamples to Naimark's problem in ZFC with prescribed trace simplices}}. Zenodo preprint, November 16, 2026. Propositions 2.3--2.4, Theorems 3.1 and 4.1, Lemma 5.1 and Section 6.
+\bibitem{O} OpenAI. \href{https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/A-counterexample-to-Naimarks-problem-in-ZFC-September-24-2026}{\emph{A counterexample to Naimark's problem in ZFC}}. OpenAI Math Release preprint, September 24, 2026.
+\bibitem{T} R. Tanaka. \href{https://arxiv.org/abs/2609.26930v1}{\emph{A separably representable counterexample to Naimark's problem in ZFC}}. arXiv:2609.26930v1, September 22, 2026. Sections 2--5.
+\bibitem{V} A. Vaccaro. \href{https://doi.org/10.1016/j.jfa.2018.06.018}{Trace spaces of counterexamples to Naimark's problem}. \emph{Journal of Functional Analysis} \textbf{275} (2018), 2794--2816. \href{https://doi.org/10.1016/j.jfa.2020.108458}{Corrigendum}, \textbf{278} (2020), 108458. See \href{https://arxiv.org/pdf/1711.05845v4\#page=19}{arXiv:1711.05845v4, Section 6, p.~19}, before Question 6.2.
+\end{thebibliography}
+\end{document}

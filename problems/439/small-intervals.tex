@@ -1,0 +1,158 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,tikz,xcolor}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.62in,headheight=14pt,headsep=.24in,centering]{geometry}
+\usepackage[expansion=false]{microtype}
+\definecolor{ink}{HTML}{134B70}
+\definecolor{rust}{HTML}{A24825}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\nn}[1]{\lVert #1\rVert_\infty}
+\newcommand{\Sph}{\mathcal S}
+\newcommand{\D}{\mathcal D}
+\newcommand{\PiN}{\mathcal P_n}
+\newcommand{\mc}{\mathfrak m}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\setlength{\emergencystretch}{1.3em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\hypersetup{pdftitle={Small intervals and shared edges in planar first-passage percolation},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\op}{\vec p_c}
+\newcommand{\Var}{\operatorname{Var}}
+\begin{document}
+\title[Small intervals and shared edges]{Small intervals and shared edges\\ in planar first-passage percolation}
+\author{Wentao Li}
+\author[ChatGPT (OpenAI)]{ChatGPT (OpenAI)}
+\date{Research draft, December 11, 2026}
+\begin{abstract}
+We use disjoint local shortcuts to bound the probability that an optimal passage time falls in a given interval. Below the oriented-percolation threshold at a positive minimum, or below the ordinary threshold at zero, the unit-interval bound is $O((\log n)^{-1/2})$ without any moment or density assumption. In directions with singleton supporting faces, quantitative metric estimates and qualitative strict convexity improve the bound to little-oh. This yields superlogarithmic variance and superlogarithmic expected overlap of independently sampled geodesics. The improvement is uniform over directions for atomless weights with an exponential moment. No curvature exponent is assumed.
+\end{abstract}
+\maketitle
+
+\section{Statements}
+On the nearest-neighbour square lattice use iid nonnegative finite edge costs with law $F$. Write $T$ for the resulting passage time, $\tau(P)$ for the cost of a path and
+\[
+ a=\inf\operatorname{supp} F,\quad p=F(\{a\}),\quad
+ Q(X)=\sup_{t\in\R}\Prob(t\le X\le t+1).
+\]
+Let $p_c,\op$ denote the ordinary and oriented bond thresholds. We impose
+\begin{equation}\label{ass}
+ p<p_c\ \text{if }a=0,\qquad p<\op\ \text{if }a>0 .
+\end{equation}
+Use $n=\nn z$, where $\nn{\cdot}$ is the sup norm.
+
+\begin{theorem}[No moment assumption]\label{rough}
+Under \eqref{ass}, $Q(T(0,z))\le C_F/\sqrt{\log n}$ for $n\ge2$.
+\end{theorem}
+
+\begin{theorem}[Narrow sectors]\label{fine}
+Assume \eqref{ass} and $\E\exp(c\tau_e)<\infty$ for some $c>0$. Let $\mu$ be the time constant. Fix a compact set $U$ of directions $\nn u=1$ such that every support at $u/\mu(u)$ touches the unit ball just there. Uniformly as $n\to\infty$ with $z/n\in U$,
+\begin{align}
+ Q(T(0,z))\sqrt{\log n}&\longrightarrow0,\label{anti}\\
+ \frac{\Var T(0,z)}{\log n}&\longrightarrow\infty,\qquad
+ \frac{\E|\Gamma_z\cap\Gamma'_z|}{\log n}\longrightarrow\infty .\label{overlap}
+\end{align}
+Here the geodesics are sampled in independent environments with the same fixed measurable rule for selecting a simple minimizer, and the intersection counts unoriented edges. If $p<1/2$, one can take $U$ to be the whole direction circle by \cite[Theorem D]{AB}. In particular this covers all atomless laws with an exponential moment.
+\end{theorem}
+
+Theorem~\ref{rough} extends the unit-interval estimate of Elboim \cite[Theorem 1.1]{E} to laws satisfying \eqref{ass}, including atoms. Damron, Hanson, Houdr\'e and Xu \cite[Theorem 1]{DHHX} and Bates and Chatterjee \cite[Theorems 3.1 and 3.3]{BC} give fluctuation lower bounds on the $\sqrt{\log n}$ scale. Theorem~\ref{fine} excludes concentration on \emph{any} interval of fixed multiple of that length. The last limit of \eqref{overlap} falls short of the power law in \cite[Question 16]{ADH}. These proofs are independent of the proposed extension of the shape theorem in our companion draft.
+
+\section{A supply of shortcuts}
+\begin{lemma}\label{box}
+There are a fixed integer mesh $\ell$, an enlargement $R=H\ell$, and constants $b>a$, $\alpha,c,C>0$ as follows. Partition the vertices into cells $C_i=\ell i+\{0,\ldots,\ell-1\}^2$ and let $B_i$ be the sup-norm enlargement by $R$. For a given start vertex, except on an event of probability $Ce^{-cm}$, every walk with endpoint displacement of sup norm at least $m$ admits $\alpha m$ distinct cells with the following properties.
+\begin{enumerate}
+\item Each cell meets the walk.
+\item In each such cell's enlargement, lowering all internal edges to costs at most $b$, without increasing any, permits a saving of at least three on the walk with its endpoints fixed.
+\end{enumerate}
+The savings are tested one cell at a time.
+\end{lemma}
+\begin{proof}
+Cap the law at $a+1$. Its norm $\nu$ satisfies $\nu(x)>a\|x\|_1$ for every $x\ne0$. For $a=0$ this is positivity below $p_c$. For $a>0$ use the subcritical contact theorem of Marchand \cite{M} after division by $a$ (see \cite[Theorem 2.24]{ADH}). Capping leaves $p$ unchanged. Choose $\gamma>0$ so the gap is at least $4\gamma$ on the sup unit circle and set $b=a+\gamma$. Fix $H=2$. Call a cell bad if there is a path in $B_i$ starting in $C_i$, ending a sup distance $R$ from its start, and costing less than $\nu(v)-\gamma R$ for its displacement $v$. Ahlberg's lower-tail bound \cite[Theorem 3]{A} on the capped field and the polynomial number of endpoint pairs give bad probability $\pi_\ell\to0$ exponentially. In a good cell a coordinate shortcut between these endpoints after lowering costs at most $b\|v\|_1$, saving at least $\gamma R$. We take $\ell$ so large that $\gamma R\ge3$.
+
+Mark successive first exits to distance $R$ from the preceding mark, starting with the initial vertex. From the last mark in the initial cell keep the exit to its next mark, skip forward to the last mark in the new cell, and continue until reaching the final mark. If $k$ exits are kept, then $m\le(k+1)(R+\ell)$ by the initial and joining within-cell gaps and the final remainder. The resulting $k+1$ cells are distinct, with successive index distances at most $H+1$. All retained exits stay in the enlarged cells. Color cell indices modulo $2H+3$ in each coordinate. Enlargements within a color are disjoint. With $D=(2H+3)^2$ the probability of a sequence with half or more of the $k$ starts bad is bounded by
+\[
+              D^k\,2^k\,\pi_\ell^{\,k/(2D)} .
+\]
+Indeed there are at most $D^k$ sequences, and in one color at least $k/(2D)$ starts must be bad. Take a union over subsets of positions of one color. Increase $\ell$ so the displayed bound is at most $2^{-k}$, and sum in $k$. At least half of the retained starts give the asserted shortcuts.
+\end{proof}
+
+\section{A covariance bound}
+Let $L_i$ be the event that every internal edge of $B_i$ costs at most $b$. Its probability $q>0$ is independent of $i$ and of the macroscopic scale. Define $Z_i={\bf1}_{L_i}/q-1$. For $X=T(0,z)$ and $A=\{X<t\}$,
+\begin{equation}\label{score}
+ \E[{\bf1}_A Z_i]=\Prob(A\mid L_i)-\Prob(A)
+ \ \ge\ \Prob(t\le X\le t+1,\ i\text{ supplies a shortcut}).
+\end{equation}
+Here a shortcut refers to a specified measurable walk of cost $<X+1/2$ from 0 to $z$. Such a walk can be selected by enumeration. To see the inequality represent all edge weights by independent uniform quantiles. In $B_i$ multiply each such uniform by $F([0,b])$, which gives exactly the conditional law given $L_i$ and decreases weights. Thus $A$ is preserved, and on the event on the right the old walk with a shortcut costs less than $t+1+1/2-3<t$. The walk is never selected a second time.
+
+For a finite list of deterministic cells with nonnegative weights $d_i$, let $S=\sum_i d_i Z_i$. The variables in a color are independent and centered. Cauchy--Schwarz across colors gives
+\begin{equation}\label{variance}
+ \E S^2\le D(q^{-1}-1)\sum_i d_i^2 .
+\end{equation}
+If, on an event $G$, the walk has shortcut cells of total weight at least $M_0$ from this list, summing \eqref{score} and applying \eqref{variance} gives
+\begin{equation}\label{estimate}
+ Q(X)\le \Prob(G^c)+\frac{\sqrt{D(q^{-1}-1)\sum_i d_i^2}}{M_0}.
+\end{equation}
+This argument allows all neighboring blocks to overlap. Only the variance calculation uses the color classes.
+
+\begin{proof}[Proof of Theorem~\ref{rough}]
+Use powers of eight $r$ with $n^{9/10}\le r\le n/4$. Their number $k$ is comparable to $\log n$ for large $n$. For each $r$ take the walk from the last visit to radius $r$ before its first visit to radius $2r$ up to that latter visit. It lies in this annulus and its displacement has sup norm at least $r$. Lemma~\ref{box} holds simultaneously for every possible starting vertex on the inner square and every such scale, with failure at most $\sum_r Cr e^{-cr}$. Take all cells meeting each annulus with $d_i=1/r$. Lists at different scales are disjoint for large $n$. There are $O(r^2)$ cells per annulus. Thus $\sum_i d_i^2=O(k)$ while $M_0\ge\alpha k$. Equation~\eqref{estimate} proves the result. No existence theorem for geodesics is needed.
+\end{proof}
+
+\section{Using qualitative exposure at many scales}
+\begin{proof}[Proof of Theorem~\ref{fine}]
+For $u\in U$ let $S(u)$ be the set of linear functionals $h\le\mu$ with $h(u)=\mu(u)$. Define
+\[
+ w_n=n^{-1/20}+
+ \sup\left\{\nn{v-u}:\ u\in U,\ \nn v=1,\
+    h\in S(u),\ \mu(v)-h(v)\le 4n^{-1/10}\right\}.
+\]
+Compactness gives $w_n\to0$ since any limiting triple at equality has $v=u$. Here and below take $U$ nonempty. By \cite[Proposition 1.1]{DK} and \cite[Theorem 1.1]{DHS}, except with probability decaying faster than any negative power of $n$,
+\[
+ |T(x,y)-\mu(y-x)|\le n^{4/5}\qquad(x,y\in[-2n,2n]^2\cap\Z^2).
+\]
+Indeed the mean error is $O(\sqrt{n\log n})$, the centered tail at the indicated threshold is at most $Ce^{-c n^{3/10}}$, and there are polynomially many pairs. A finite number of small separations are covered by deterministic routes and the exponential moment. By the shape theorem a minimizing simple path exists.
+
+Use such a path as the walk in \eqref{score}. At a visited vertex $y$ in any chosen annulus, subpath optimality and the three metric inequalities give, for $u=z/n$,
+\[
+ 0\le\mu(y)-h(y)\le\mu(y)+\mu(z-y)-\mu(z)\le3n^{4/5}.
+\]
+Dividing by $\nn y\ge n^{9/10}$ shows $\nn{y-\nn y\, u}\le 2w_n r$. Thus we may restrict the deterministic list to cells meeting this part of the annulus. It contains at most $C w_n r^2$ cells, since a sup tube of thickness $O(w_nr)$ about a segment of length $O(r)$ has that area and $w_nr\ge1$. The same count holds for the possible edges, allowing a fixed padding. The shortcut weight is unchanged on the joint good event. Consequently
+\[
+ Q(X)\le C\sqrt{w_n/k}+O(n^{-2}) .
+\]
+This proves \eqref{anti}. Cover an interval of length $M\sqrt{\log n}$ by unit intervals for any fixed $M$. Its probability tends uniformly to zero. Applying this to an interval centered at the mean, and then letting $M$ increase, gives the variance assertion.
+
+Finally let $p_e=\Prob(e\in\Gamma_z)$. In each deterministic annular tube the expected count of traversed edges is at least $r(1-o(1))$. By Cauchy--Schwarz the sum of $p_e^2$ in it is at least $c/w_n$. The edge sets for different annuli are disjoint. Independence of the two samples and Tonelli give
+\[
+       \E|\Gamma_z\cap\Gamma'_z|=\sum_e p_e^2\ge c k/w_n .
+\]
+This proves the overlap assertion.
+\end{proof}
+
+\subsection*{Scope}
+The improvement uses a vanishing modulus $w_n$, with no asserted power rate. A direction in a flat face is excluded from the second theorem. The first theorem needs no exposed point. In the range $\frac12\le p<\op$ the companion shape argument would remove the exposure condition, but neither proof here uses that proposed extension.
+
+\begin{thebibliography}{99}
+\bibitem{A} D. Ahlberg. A Hsu--Robbins--Erd\H{o}s strong law in first-passage percolation. \emph{Ann. Probab.} \textbf{43} (2015), 1992--2025. \arx{1305.6260v3}.
+\bibitem{AB} S. Armstrong and A. Bou-Rabee. \href{https://github.com/nitromannitol/FPP-Geodesics/blob/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd/papers/simplified/Combined/paper.pdf}{Geodesics and the limit shape in planar first-passage percolation}. Draft of November 28, 2026, Theorem D.
+\bibitem{ADH} A. Auffinger, M. Damron and J. Hanson. \emph{50 Years of First-Passage Percolation}. AMS, 2017. \arx{1511.03262v2}.
+\bibitem{BC} E. Bates and S. Chatterjee. Fluctuation lower bounds in planar random growth models. \arx{1810.03656v5}.
+\bibitem{DHHX} M. Damron, J. Hanson, C. Houdr\'e and C. Xu. Lower bounds for fluctuations in first-passage percolation for general distributions. \arx{1810.08270v2}.
+\bibitem{DHS} M. Damron, J. Hanson and P. Sosoe. Subdiffusive concentration in first-passage percolation. \emph{Electron. J. Probab.} \textbf{19} (2014), no.~109. \arx{1401.0917v2}.
+\bibitem{DK} M. Damron and N. Kubota. Rate of convergence in first-passage percolation under low moments. \emph{Stochastic Process. Appl.} \textbf{126} (2016), 3065--3076. \arx{1406.3105v3}.
+\bibitem{E} D. Elboim. Small ball probabilities for the passage time in planar first-passage percolation. \emph{Electron. Commun. Probab.} (2025). \doi{10.1214/25-ECP699}. \arx{2406.10971v2}.
+\bibitem{M} R. Marchand. Strict inequalities for the time constant in first passage percolation. \emph{Ann. Appl. Probab.} \textbf{12} (2002), 1001--1038. \doi{10.1214/aoap/1031863179}.
+\end{thebibliography}
+\end{document}

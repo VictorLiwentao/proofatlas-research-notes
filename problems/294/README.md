@@ -18,4 +18,8 @@ A type-class reduction relates Shannon capacity to finite symmetry problems. Eff
 
 [Source for the question](https://arxiv.org/html/2010.06873v3)
 
+## Further work
+
+[Zero-error information theory and universality](zero-error/) collects five follow-up manuscripts. Section 5 of [the delay paper](zero-error/delay.pdf) gives a computability equivalence. The general capacity algorithm is still missing.
+
 [Return to the problem index](../../README.md)
