@@ -1,0 +1,7 @@
+n=2 profile (355/1848, 100/231) | orbit 8 | sign pairs 65536
+Translation, covariance, sign mixture and sharp orbit value 43279/30641 passed
+Exact rational profiles for n=3,4,5,8,16 passed
+Toy C2 | c = (1, 0) | degree 4 | 32 summands | normalization and bounds passed
+Toy C2 | c = (1, 3/5) | degree 4 | 32 summands | normalization and bounds passed
+Toy reciprocal integrals J/I = 9/8 and boundary factor 3 passed
+Component tests only. No full coefficient at n >= 16 was expanded.

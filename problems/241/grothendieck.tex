@@ -1,0 +1,324 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.13in,textheight=8.7in,headheight=14pt,headsep=.24in,centering]{geometry}
+\definecolor{ink}{HTML}{174961}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={A moment series for the real Grothendieck constant},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\KG}{K_{\mathrm G}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\gp}{G_n}
+\newcommand{\cls}{\mathsf S}
+\newcommand{\vecv}{\mathsf V}
+\setlength{\emergencystretch}{1.6em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title[A moment series for the real Grothendieck constant]{A moment series for the real Grothendieck constant}
+\author{Wentao Li}
+\author[ChatGPT (OpenAI)]{ChatGPT (OpenAI)}
+\date{Research draft, December 12, 2026}
+\begin{document}
+\begin{abstract}
+We give an absolutely convergent series for the real Grothendieck constant and a sequence of rational matrices approaching equality. The same finite moment calculation supplies both. At dimension $n$ the vectors are all signed permutations of one rational profile, normalized to unit length. Sorting Gaussian projections transfers arbitrary vector configurations to this orbit with relative loss $O((\log n)/n)$. On the orbit we integrate reciprocal powers of a sign moment polynomial over a hyperplane. Its weighted barycenter supplies the matrix while integration by parts represents the target correlations by signs. Finally we replace the integrals by finite sums of rational numbers. The formula involves no optimization. Its cost grows rapidly and it gives no improvement in the known decimal bounds.
+\end{abstract}
+\maketitle
+\section{The formula and its meaning}
+For a real rectangular matrix $A$ put
+\[
+ \cls(A)=\max_{\epsilon_i,\delta_j\in\{-1,1\}}
+     \left|\sum_{i,j} A_{ij}\epsilon_i\delta_j\right|,\qquad
+ \vecv(A)=\max_{\|u_i\|=\|v_j\|=1}
+     \left|\sum_{i,j}A_{ij}\langle u_i,v_j\rangle\right|.
+\]
+The vectors belong to a common real Hilbert space. Their span has dimension at most the sum of the two side lengths, so the second maximum exists. The sharp constant in $\vecv(A)\le\KG\cls(A)$, uniformly over all finite sizes, is the subject of Grothendieck's Problem~3 \cite{BMMN,G}.
+
+Our answer takes the form of a series. Two choices in its construction are important. We specify the full vector configuration in advance, using one orbit of a finite group. We then specify the matrix entries by polynomial moments, without looking for a supporting hyperplane of a polytope. In particular the lower bound uses a prescribed value of the vector objective.
+
+\subsection{The orbit}
+Let $n\ge2$. Write $G_n$ for the group of signed permutation matrices on $\R^n$, $e$ for its identity and $d=2^n n!$ for its order. Form the polynomial
+\[
+ F(t)=\frac{\int_0^t (1-s^2)^n\dd s}{\int_0^1 (1-s^2)^n\dd s}
+\]
+and the vector $w\in\mathbb Q^n$ with entries
+\begin{equation}\label{profile}
+ w_i=\int_0^1\sum_{j=0}^{i-1}\binom nj F(t)^j(1-F(t))^{n-j}\dd t,\qquad 1\le i\le n .
+\end{equation}
+Every integral here means polynomial integration, $t^a\mapsto1/(a+1)$ on $[0,1]$. Let
+\begin{equation}\label{c}
+ v_g=gw/\|w\|,\qquad c_g=\langle v_e,v_g\rangle,\qquad
+ \langle v_g,v_h\rangle=c_{g^{-1}h}.
+\end{equation}
+All $c_g$ are rational. In particular $c_e=1$.
+
+\subsection{A polynomial and two integrals}
+Independently choose two uniform sign functions $f,h\colon G_n\to\{-1,1\}$. Write
+\begin{equation}\label{pol}
+ b_k=\frac1d\sum_{g\in G_n} f(g)h(gk),\qquad
+ r=2nd,\qquad P(x)=\E(b\cdot x)^r,\quad x\in\R^d .
+\end{equation}
+The expectation is a finite average over $m=2^{2d}$ pairs. Equivalently, expand the power and discard every term in which some sign occurs an odd number of times. Put
+\[
+ \mathcal H=\{x:c\cdot x=1\},\qquad
+ I=\int_{\mathcal H}\frac{\dd x}{P(x)},\qquad
+ J=\int_{\mathcal H}\frac{\dd x}{P(x)^2},\qquad
+ T_n=(J/I)^{1/r}.
+\]
+Use Euclidean surface measure throughout. The normalization cancels. Define $D_n=\sum_{i=1}^n i^{-1}$ and $\eta_n=(\pi D_n+2)/n$.
+
+\begin{theorem}[Two-sided formula]\label{main}
+For $n\ge16$ the following bounds hold:
+\begin{equation}\label{bounds}
+ \boxed{\quad 2^{-1/n}T_n\ \le\ \KG\ \le\
+       \frac{r}{(r-d+1)(1-\eta_n)}\,T_n .\quad}
+\end{equation}
+In particular, with $n_j=2^j$,
+\begin{equation}\label{series}
+ \KG=T_{16}+\sum_{j=4}^{\infty}(T_{n_{j+1}}-T_{n_j}).
+\end{equation}
+The series converges absolutely. Replacing the integrals by the finite contractions of Section~\ref{sec:finite} gives an absolutely convergent series with rational terms and a computable tail bound.
+\end{theorem}
+The lower bound is witnessed by the vectors in \eqref{c} and the matrix
+\begin{equation}\label{matrix}
+ a=\frac1J\int_{\mathcal H}\frac{x\dd x}{P(x)^2},\qquad
+ A_{g,h}=\frac1d a_{g^{-1}h}.
+\end{equation}
+Its vector objective at the prescribed points is one. The rational version has the same normalization. The proof of the upper bound applies to every real matrix, including rectangular matrices of arbitrary size.
+
+\subsection{What the expression adds}
+Computability of $\KG$ was established by Raghavendra and Steurer \cite[Theorem 1.3]{RS}. Naor and Regev \cite{NR} obtained asymptotically optimal Gaussian rounding using arbitrary measurable signs. Symmetry reduction of correlation polytopes and highly symmetric examples are used in \cite{BV,DVP}. Our construction combines a particular universal orbit, a formula for both sides of its sign comparison, and a finite rational replacement of that formula. The rate refers to the dimension of the vectors. Even the number of rows at dimension $n$ is $2^n n!$.
+
+Recent bounds use much more efficient ideas for finding digits. See, for instance, the primal and dual constructions of Heilman, Jones and Malavolta \cite{HJM} and the certified Fourier calculation of Peng \cite{P}. The series here gives an exact representation in terms of elementary operations on polynomials. Whether an evaluation in familiar constants exists remains a separate question.
+
+\section{One orbit is enough}\label{sec:orbit}
+For any matrix $C$ let $\gamma(C)$ be the least total absolute weight in a representation $C=\sum_j a_j f_j h_j^{\mathsf T}$ by sign vectors of the two appropriate lengths. Such representations exist by averaging independent signs against their own coordinate products. The sign matrices are a finite centrally symmetric set, so the unit ball is their convex hull. The quantity $\gamma$ is a norm.
+
+For our orbit put $C_{g,h}=c_{g^{-1}h}$ and $\alpha_n=\gamma(C)$. A sign representation of $C$ gives a bound $\alpha_n\cls(A)$ for the absolute vector objective at \emph{any} two lists drawn from the orbit, since a representation can be restricted and rows and columns repeated. Finite-dimensional separation also gives $\alpha_n\le\KG$ by the definition of $\KG$.
+
+\begin{lemma}[Transfer by the linear Gaussian component]\label{transfer}
+Let $\psi\colon\R^n\to\R^n$ be a measurable map taking values in a finite list of unit vectors with Gram matrix $C$. For a standard Gaussian vector $Z$ put
+\[
+ \beta=\|\E[\psi(Z)Z^{\mathsf T}]\|_{\rm F}^2 .
+\]
+Then $(2\beta-1)\vecv(A)\le\gamma(C)\cls(A)$ for every $A$.
+\end{lemma}
+\begin{proof}
+Expand each component in the orthonormal Gaussian Hermite basis. For a pair of standard Gaussian vectors $Z,Z'$ with cross-covariance $t\,\mathrm{Id}$ and jointly Gaussian law,
+\[
+ \E\langle\psi(Z),\psi(Z')\rangle=\sum_{\ell\ge0} p_\ell t^\ell ,
+\]
+where $p_\ell$ is the summed squared norm of the degree-$\ell$ terms. Indeed the expectation of the product of two generating functions $\exp(s\cdot Z-\|s\|^2/2)$ and $\exp(u\cdot Z'-\|u\|^2/2)$ equals $\exp(t\,s\cdot u)$. Comparing coefficients gives the identity on polynomials and $L^2$ approximation gives it in general. Thus $p_\ell\ge0$, $\sum p_\ell=1$ and $p_1=\beta$. This argument includes $t=\pm1$.
+
+Choose maximizing vectors with positive objective, changing all left signs if necessary. Project them using a common matrix of $n$ independent standard Gaussian rows in their span, then apply $\psi$. The expected objective is at most $\gamma(C)\cls(A)$. Its linear term is $\beta\vecv(A)$. Every other term before weighting is at least $-\vecv(A)$, since $\langle u_i,v_j\rangle^\ell$ is a unit-vector correlation of tensor powers, including constant vectors for $\ell=0$. Subtraction gives the claim.
+\end{proof}
+Taking $\psi(z)=\operatorname{sign}(z)$ in one dimension gives $\beta=2/\pi$, $\gamma(C)=1$ and consequently $\KG\le(4/\pi-1)^{-1}<4$. This elementary bound suffices below.
+
+\begin{lemma}[Rational profile estimate]\label{sort}
+For the orbit of \eqref{profile}, $(1-\eta_n)\KG\le\alpha_n$.
+\end{lemma}
+\begin{proof}
+Write $Y$ for the increasingly ordered absolute coordinates of $Z$ and $u=\E Y$. To form $\psi(Z)$ place $w_i/\|w\|$ at the coordinate of rank $i$ in absolute value and restore the original sign. Ties and zeros occur on a null set and can be resolved by any fixed convention. Coordinate sign changes kill the off-diagonal entries of $\E[\psi(Z)Z^{\mathsf T}]$, and permutations equalize the diagonal entries. The trace is $u\cdot w/\|w\|$. Hence
+\begin{equation}\label{loss}
+ n(1-\beta)=\sum_i\operatorname{Var}(Y_i)
+             +\operatorname{dist}(u,\R w)^2 .
+\end{equation}
+This separates the fluctuation in the ranks from the cost of choosing a rational direction.
+
+For the first term let $S(t)=\Pr(|Z_1|>t)$ and $p(t)=\sqrt{2/\pi}\exp(-t^2/2)$ for $t\ge0$. Then
+\[
+ \frac{S(t)}{p(t)}=\int_0^\infty e^{-tz-z^2/2}\dd z\le\sqrt{\pi/2}.
+\]
+The inverse of $-\log S$ is therefore $\sqrt{\pi/2}$-Lipschitz. The transformed variables $-\log S(|Z_i|)$ are independent exponentials of mean one. Their successive order spacings are independent exponentials of rates $n,n-1,\ldots,1$, by the minimum law and memorylessness. By the independent-copy formula for variance, a Lipschitz map increases variance by at most the square of its Lipschitz constant. Summing gives
+\[
+ \sum_i\operatorname{Var}(Y_i)\le
+ \frac{\pi}{2}\sum_{i=1}^n\sum_{j=n-i+1}^n\frac{1}{j^2}
+ =\frac{\pi}{2}D_n.
+\]
+
+For the second term put $k=2n+3$. The absolute first coordinate of a uniform unit vector in $\R^k$ has distribution function $F$ on $[0,1]$, since its density is proportional to $(1-t^2)^{(k-3)/2}$. This follows also by normalizing a standard Gaussian vector and taking the ratio of the first squared coordinate to the sum of squares. Formula \eqref{profile} is the mean ordered sample of $n$ \emph{independent} draws from that distribution, by integrating the probability that fewer than $i$ draws fall below $t$.
+
+Couple one draw $U$ with a half-normal $RU$ using the independent length $R$ of a $k$-dimensional standard Gaussian. Since $\E U^2=1/k$ and $\operatorname{Var}(R^2)=2k$,
+\[
+ \E(RU-\sqrt{k}U)^2=\frac{\E(R-\sqrt{k})^2}{k}
+ \le\frac{\E(R^2-k)^2}{k^2}=\frac2k .
+\]
+Sorting both lists minimizes squared matching distance, as one sees by swapping inverted pairs. Taking independent copies, sorting and using Jensen gives $\|u-\sqrt{k}w\|^2\le2n/k$. Insert both estimates into \eqref{loss} to get
+$2(1-\beta)\le\pi D_n/n+4/k\le\eta_n$.
+Lemma~\ref{transfer} now applies.
+\end{proof}
+
+\section{Recovering both witnesses from a slice}\label{sec:moment}
+The argument in this section works for any finite group, any nonzero real function $c$ on it and any even $r>d$. Here $d$ denotes the group order. We use the $b,P,m$ of \eqref{pol} with these parameters. Let $\alpha=\gamma((c_{g^{-1}h})_{g,h})$.
+
+\subsection{Symmetrization}
+Averaging a sign matrix under simultaneous left translation gives the matrix with entries $b_{g^{-1}h}$. In the other direction, the matrix of $c$ is fixed by this action. Thus $\alpha$ is the least total absolute weight needed to express $c$ as a linear combination of the $b$'s. In particular, for any $a$ with $a\cdot c=1$,
+\begin{equation}\label{sand}
+  1\le\alpha\max_b|a\cdot b|,\qquad
+  \cls\big((a_{g^{-1}h}/d)_{g,h}\big)=\max_b|a\cdot b|.
+\end{equation}
+Independence of the two sign lists gives $\E b_k b_l=\mathbf{1}_{k=l}/d$. Indeed the two left indices must coincide in the expanded sum and then the two right indices must coincide. Consequently
+\begin{equation}\label{coercive}
+  \|x\|^r d^{-r/2}\le P(x)\le d^{r/2}\|x\|^r .
+\end{equation}
+The first inequality follows from the second moment, the other from $|b_k|\le1$. Thus $I,J$ and the numerator of \eqref{matrix} converge absolutely. The slice has positive distance from the origin.
+
+\begin{proposition}[Reciprocal moments]\label{mom}
+For $T=(J/I)^{1/r}$ one has
+\[
+ m^{-1/r}T\le\alpha\le\frac{r}{r-d+1}T.
+\]
+The matrix in \eqref{matrix} witnesses the first bound at the target correlations, and the second comes with a sign representation.
+\end{proposition}
+\begin{proof}
+For the first inequality use density $1/(JP^2)$ on $\mathcal H$. Its barycenter $a$ satisfies $a\cdot c=1$. The convexity of $P$ gives
+\[
+ P(a)\le I/J,\qquad \max_b|a\cdot b|\le (mI/J)^{1/r}.
+\]
+Now apply \eqref{sand}.
+
+The other direction uses the different density $1/(IP)$. The identity that relates these two densities is
+\begin{equation}\label{ibp}
+ \int_{\mathcal H}\frac{\nabla P(x)}{P(x)^2}\dd x=(r-d+1)I\,c.
+\end{equation}
+To see it, put $x=x_0+y$ with $x_0=c/\|c\|^2$ and $y\in c^\perp$. The tangential components on the left integrate to zero by differentiation of $-1/P$. Taking the dot product with $x_0$ and using $x\cdot\nabla P=rP$ gives
+\[
+ rI+\int_{c^\perp}y\cdot\nabla_y\big(P(x_0+y)^{-1}\big)\dd y
+     =\big(r-(d-1)\big)I .
+\]
+Here integration over balls of radius $R$ incurs boundary terms of orders $O(R^{d-2-r})$ and $O(R^{d-1-r})$ respectively by \eqref{coercive}. Both vanish. Since $x_0\cdot c=1$, this proves \eqref{ibp}.
+
+Expand $\nabla P(x)=r\E[(b\cdot x)^{r-1}b]$ in \eqref{ibp}. This expresses $c$ as a sum of the allowed correlations with total absolute weight at most
+\begin{align*}
+ \frac{r}{(r-d+1)I}
+   \int_{\mathcal H}\frac{\E|b\cdot x|^{r-1}}{P(x)^2}\dd x
+ &\le \frac{r}{r-d+1}\int_{\mathcal H}P(x)^{-1/r}
+                                      \frac{\dd x}{I P(x)}\\
+ &\le \frac{r}{r-d+1}(J/I)^{1/r}.
+\end{align*}
+The inequalities are the power mean bound and Jensen for the concave $r$th root. This gives the upper certificate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, integral version]
+By Lemma~\ref{sort} and Proposition~\ref{mom},
+\[
+ 2^{-1/n}T_n\le\alpha_n\le\KG,\qquad
+ (1-\eta_n)\KG\le\alpha_n\le\frac{r}{r-d+1}T_n .
+\]
+The factor $1-\eta_n$ is positive at $16$ and increases thereafter. The two inequalities give \eqref{bounds}, with the first tested on \eqref{matrix} and \eqref{c}. Since $D_n\le1+\log n$ and $\KG<4$, they also give $|T_n-\KG|=O((1+\log n)/n)$. The errors are summable on the dyadic sequence. This proves absolute convergence and the value in \eqref{series}.
+\end{proof}
+
+\section{A series using rational arithmetic only}\label{sec:finite}
+We now give a second form in which the terms require no integration, limit, or optimization to define. The price of this version is very high polynomial degree.
+
+For polynomials in $d$ variables write $[\,\cdot\,]_d$ for the linear operation that sends a monomial with an odd exponent to zero and otherwise uses
+\begin{equation}\label{wick}
+   [z^{2a}]_d=\frac{\prod_{i=1}^d(2a_i-1)!!}
+                    {\prod_{j=0}^{|a|-1}(d+2j)} .
+\end{equation}
+Use $(-1)!!=1$ and the empty product $1$. This is the expectation on the uniform unit sphere, by comparing the moments of a standard Gaussian vector with those of its independent radial and angular parts.
+
+Keep \eqref{profile}--\eqref{pol}. Define integers $M=d^{r/2}$ and $L=n d^r$, and the polynomial
+\begin{equation}\label{truncation}
+ W(z)=\frac1M\sum_{\ell=0}^{L-1}\big(1-P(z)/M\big)^\ell .
+\end{equation}
+All contractions below have nonnegative exponents because $r=2nd$. Define the rational numbers and rational vector
+\begin{equation}\label{finite}
+ \begin{split}
+ B_1&=[(c\cdot z)^{r-d}W(z)]_d,\qquad
+ B_2=[(c\cdot z)^{2r-d}W(z)^2]_d,\\
+ a^*&=\frac{[z(c\cdot z)^{2r-d-1}W(z)^2]_d}{B_2}.
+ \end{split}
+\end{equation}
+The operation on vectors is applied coordinatewise. Write
+\[
+ F_n=\left(\frac{B_2}{m B_1}\right)^{1/r},\quad
+ q_n=\frac{\lfloor n F_n\rfloor}{n},\qquad
+ U_n=\frac{2^{1/n}(1-1/n)^{-2/r}r}{(r-d+1)(1-\eta_n)} .
+\]
+To obtain the numerator of $q_n$, take the integer $r$th root of $\lfloor n^r B_2/(mB_1)\rfloor$ rounded down. In particular the coefficients can be specified using only rational arithmetic and integer roots.
+\begin{theorem}[Finite coefficients and rational witnesses]\label{final}
+For $n\ge16$ the matrix $A^*_{g,h}=a^*_{g^{-1}h}/d$ has rational entries and satisfies
+\begin{equation}\label{chain}
+ q_n\le F_n\le
+ \frac{\sum_{g,h}A^*_{g,h}\langle v_g,v_h\rangle}{\cls(A^*)}
+ \le\KG\le U_n F_n .
+\end{equation}
+In particular an exact series with rational terms is
+\begin{equation}\label{rational}
+ \boxed{\displaystyle
+  \KG=q_{16}+\sum_{j=4}^\infty(q_{2^{j+1}}-q_{2^j}),\qquad
+  0\le\KG-q_n\le 4(1-U_n^{-1})+1/n .}
+\end{equation}
+Here the tail estimate refers to a sum through $q_n$ for dyadic $n$. The matrix and vector configuration are given before the sign comparison is made.
+\end{theorem}
+\begin{proof}
+On $\mathcal H$ set $H(x)=\|x\|^{-r} W(x/\|x\|)$. From \eqref{coercive}, $P(z)/M\in[d^{-r},1]$ on the unit sphere. Summing the geometric progression gives
+\begin{equation}\label{bracket}
+ (1-1/n)P(x)^{-1}\le H(x)\le P(x)^{-1},
+\end{equation}
+since the relative error is at most $(1-d^{-r})^L\le e^{-n}\le1/n$.
+
+The map $z\mapsto x=z/(c\cdot z)$ sends the hemisphere $c\cdot z>0$ onto $\mathcal H$. Its surface Jacobian is $\|c\|/(c\cdot z)^d$. Indeed the inverse radial projection contributes the normal cosine $1/(\|c\|\|x\|)$ and the tangential scaling $\|x\|^{-(d-1)}$. Under this change of variables the integrands defining $B_1,B_2$ and the numerator of $a^*$ are even, since $d$ and $r$ are even. With $\kappa=\|c\||\mathbb S^{d-1}|/2$ we get
+\[
+ \int_{\mathcal H} H\dd x=\kappa B_1,\qquad
+ \int_{\mathcal H} H^2\dd x=\kappa B_2,\qquad
+ \int_{\mathcal H} xH^2\dd x=\kappa B_2 a^* .
+\]
+In particular both denominators are positive and $c\cdot a^*=1$. Jensen and $P H^2\le H$ imply
+\[
+ P(a^*)\le\frac{\int_{\mathcal H} P H^2\dd x}{\int_{\mathcal H} H^2\dd x}
+ \le B_1/B_2 .
+\]
+Thus $\cls(A^*)\le (m B_1/B_2)^{1/r}$ and the numerator in \eqref{chain} is one. For the upper bound, \eqref{bracket} gives
+\[
+ \frac{J}{I}\le\frac{B_2}{(1-1/n)^2 B_1}.
+\]
+Use Theorem~\ref{main} and $m^{1/r}=2^{1/n}$ to finish \eqref{chain}. The inequality $q_n>F_n-1/n$, together with $\KG<4$, gives \eqref{rational}. Since $U_n=1+O((1+\log n)/n)$, the absolute differences are summable at dyadic $n$.
+\end{proof}
+
+\subsection{Optimality without a limiting matrix}
+Let $K$ be the series in \eqref{rational}. At every level the upper certificate and the orbit transfer give $\vecv(A)\le U_n F_n\cls(A)$ for an arbitrary fixed matrix. Taking $n\to\infty$ gives the inequality with $K$. For any $K'<K$, choose $n$ dyadic with $q_n>K'$. The prescribed rational matrix $A^*$ at that single level violates the inequality with $K'$. This argument has no assumption that a finite extremizing matrix exists.
+
+\section{A finite check and limitations}\label{sec:check}
+At $n=2$, \eqref{profile} gives $(355/1848,100/231)$, proportional to $(71,160)$. The orbit comparison can be evaluated directly, independently of any integration in the matrix space.
+\begin{proposition}\label{plane}
+For the signed permutations of $(a,b)/\sqrt{a^2+b^2}$ with $a\ge b\ge0$ and $a>0$, the sign representation norm of the Gram matrix is
+\[
+ R=\frac{a^2-b^2+2ab}{a^2+b^2}.
+\]
+In particular $\alpha_2=43279/30641$.
+\end{proposition}
+\begin{proof}
+Up to antipodes, use the vectors $(a,b),(b,-a),(a,-b),(b,a)$, all normalized. Adding duplicate vectors or their negatives preserves the norm by restriction and sign copying. The Gram matrix has identity diagonal blocks and off-diagonal blocks
+\[
+ C=\begin{pmatrix}p&q\\q&-p\end{pmatrix},\qquad
+ p=\frac{a^2-b^2}{a^2+b^2},\quad q=\frac{2ab}{a^2+b^2}.
+\]
+The functional with coefficients $(1,1,1,-1)$ on a single off-diagonal block has sign maximum two and evaluates to $2(p+q)$. Thus $R=p+q$ is necessary.
+
+For sufficiency let $X$ be a uniform two-sign column. With probabilities $p/R$ and $q/R$, set $Y=(X_1,-X_2)^{\mathsf T}$ or $Y=(X_2,X_1)^{\mathsf T}$. Then $\E XY^{\mathsf T}=C/R$ and both marginal second moments are identity matrices. Since $R\ge1$, take an independent sign $s$ of mean $1/R$. The expected outer product of $(X,sY)$ and $(sX,Y)$ is the full Gram matrix divided by $R$.
+\end{proof}
+
+The finite check concerns the orbit, not a truncation at $n=16$. In the rational series even the first group has $2^{16}16!$ elements. No term at the stated starting dimension has been expanded computationally. The purpose of \eqref{finite} is to exhibit exact coefficients and matching examples. Reducing their size enough to compete with numerical certificates would require additional ideas.
+
+\subsection*{Authorship}
+Wentao Li proposed the research task. ChatGPT (OpenAI) developed the argument, manuscript and companion checks in response. This draft records a mathematical derivation, with the computational scope described above.
+
+\begin{thebibliography}{99}
+\bibitem{BV} E. Bene and T. V\'ertesi, \emph{Heuristic lower bounds on real Grothendieck constants of finite and infinite order}, preprint (2026), \arx{2609.35399}.
+\bibitem{BMMN} M. Braverman, K. Makarychev, Y. Makarychev and A. Naor, \emph{The Grothendieck constant is strictly smaller than Krivine's bound}, Forum Math. Pi \textbf{1} (2013), e4. \arx{1103.6161}.
+\bibitem{DVP} S. Designolle, T. V\'ertesi and S. Pokutta, \emph{Better bounds on finite-order Grothendieck constants}, \arx{2409.03739}, Section III.A.
+\bibitem{G} A. Grothendieck, \emph{R\'esum\'e de la th\'eorie m\'etrique des produits tensoriels topologiques}, Bol. Soc. Mat. S\~ao Paulo \textbf{8} (1953), 1--79.
+\bibitem{HJM} S. Heilman, C. Jones and G. Malavolta, \emph{Primal/Dual Method for the Grothendieck Constant}, preprint (2026), \arx{2610.10477}.
+\bibitem{NR} A. Naor and O. Regev, \emph{Krivine schemes are optimal}, Proc. Amer. Math. Soc. \textbf{142} (2014), 4315--4320. \arx{1205.6415}.
+\bibitem{P} B. Peng, \emph{Certified Fourier rounding for the real Grothendieck inequality}, preprint (2026), \arx{2610.24417}.
+\bibitem{RS} P. Raghavendra and D. Steurer, \emph{Towards computing the Grothendieck constant}, Proc. 20th ACM--SIAM Symposium on Discrete Algorithms (2009), 525--534. \href{https://doi.org/10.1137/1.9781611973068.58}{doi:10.1137/1.9781611973068.58}.
+\end{thebibliography}
+\end{document}
