@@ -1,0 +1,682 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[letterpaper,textwidth=6.19in,textheight=8.85in,headheight=15pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{174961}
+\definecolor{warm}{HTML}{AE522E}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={A rational counterexample to the Ghioca--Tucker conjecture},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\su}{\operatorname{Supp}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\title[A rational counterexample to the Ghioca--Tucker conjecture]{A rational counterexample to the\\ Ghioca--Tucker conjecture}
+\author{Wentao Li}
+\author[ChatGPT (OpenAI)]{ChatGPT (OpenAI)}
+\date{Research draft, December 13, 2026}
+\begin{document}
+\begin{abstract}
+We construct a quintic endomorphism of projective three-space and a smooth geometrically integral curve, both defined over the rationals. The curve contains a Zariski-dense set of geometric preperiodic points but is not dynamically special in the sense of Ghioca and Tucker. Henriksson's December 8 preprint gives a complex construction with transcendental parameters. We replace the periodic multiplier conditions by smoothness of a single divisor on an abelian surface. A putative witness forces two infinite sequences of pullbacks of this divisor to agree up to a finite correction. The branch values of the Gauss map prevent even one common component. The construction works on a nonempty Zariski open set of extensions. We give explicit integer coefficients and apply the result to the small-points prediction and the relative rank criterion of DeMarco and Mavraki.
+\end{abstract}
+\maketitle
+
+\section{The statement and the obstruction}
+For an endomorphism $f$ of a projective variety, a point or closed subvariety is
+\emph{preperiodic} if its forward orbit is finite. Images are taken with their reduced
+structure. A morphism is polarized if it pulls some ample line bundle back to a tensor
+power of itself with exponent greater than one.
+
+Ghioca and Tucker \cite[Definition 1.1 and Conjecture 1.2]{GT} asked whether a
+subvariety $Z$ of a smooth projective variety $X$ containing a Zariski-dense set of
+preperiodic points for a polarized $f$ must be \emph{dynamically special}. This requires
+a subvariety $Y$ containing $Z$, a polarized endomorphism $g$ of $X$ and integers
+$n\ge1$, $0\le a<b$ with
+\begin{equation}\label{special}
+ f^n(Y)=Y=g(Y),\qquad f^ng=gf^n\text{ on }Y,\qquad g^a(Z)=g^b(Z).
+\end{equation}
+One can require $a>0$ by applying $g$ once. A later formulation allows $g$ to be defined
+only on $Y$ \cite[pp.~2--3]{DM}. Our example treats both conventions.
+
+\begin{theorem}\label{main}
+There exist a degree-five endomorphism $f:\PP^3\to\PP^3$ and a smooth geometrically
+integral complete intersection $Z$ of type $(5,8)$, both over $\Q$, with the following
+properties.
+\begin{enumerate}
+\item The $f$-preperiodic points of $Z(\overline\Q)$ are Zariski dense in $Z$.
+\item For every $n\ge1$, the only closed set $Y$ over $\C$ containing $Z$ with
+$f^n(Y)=Y$ is $\PP^3$.
+\item For every endomorphism $g$ of $\PP^3_{\C}$ of degree greater than one
+commuting with any positive iterate of $f$, the curves $g^j(Z)$ are pairwise distinct.
+\end{enumerate}
+\end{theorem}
+
+The curve has degree $40$ and genus $181$ by adjunction. Section~\ref{sec:explicit}
+specifies one pair $(f,Z)$ by a matrix with entries in $\{0,1,-1\}$. The existence
+proof uses no computation. In particular the rational pair gives a counterexample
+after base change to every field of characteristic zero. Indeed a hypothetical witness
+over an algebraically closed extension is defined over a finitely generated extension
+of $\Q$, which embeds into $\C$. The dense set of geometric points already exists
+over $\overline\Q$.
+
+\subsection{What changes over a number field}
+The diagonal in a product of two CM elliptic curves supplies the classical example of
+Ghioca, Tucker and Zhang \cite[Theorem 1.2]{GTZ}. Its image on the Segre quadric
+has a wandering orbit but is fixed by simultaneous doubling. Thus the diagonal itself
+does not answer the revised question. The extension to projective space for the older
+question is also discussed by Dujardin, Favre and Ruggiero \cite[p.~2]{DFR}.
+
+Henriksson \cite[Theorem 1]{H} takes a curve outside the quadric mapping to the
+diagonal in one step. His construction uses algebraically independent coefficients
+to distinguish normal multipliers over periodic cycles. We use the same geometric
+setup. The obstruction here rests on a finite smoothness condition, so it survives
+on a Zariski open set and admits rational examples. A result on the centralizer of a
+general endomorphism of projective space, such as \cite[Theorem A]{Zhang}, does
+not by itself apply to this constrained family.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+\fill[ink!6,rounded corners=4pt] (1.6,-.53) rectangle (10.2,.86);
+\node[ink] at (8.85,.57) {invariant quadric $Q$};
+\node[warm] (z) at (0,0) {$Z$};
+\node[ink] (d) at (2.45,0) {$D_0$};
+\node[ink] (a) at (4.55,0) {$D_1$};
+\node[ink] (b) at (6.65,0) {$D_2$};
+\node[ink] (c) at (9,0) {$\cdots$};
+\draw[->,warm] (z)--node[above]{$f$}(d);
+\draw[->,ink] (d)--node[above]{$h$}(a);
+\draw[->,ink] (a)--node[above]{$h$}(b);
+\draw[->,ink] (b)--node[above]{$h$}(c);
+\end{tikzpicture}
+\caption{The first image is the diagonal. Every infinite subsequence of the $D_j$
+has dense union in the quadric. A periodic irreducible variety containing $Z$
+must contain both the quadric and points outside it.}
+\end{figure}
+
+\subsection{Proof strategy}
+A witness induces the same image under $g^a$ and $g^b$ on infinitely many curves
+in the quadric. Upstairs on an abelian surface, a component of the resulting
+correspondence has projections whose differentials differ by a scalar of modulus
+different from one. We then compare the orders of vanishing of a hypersurface
+equation transverse to the quadric. This comparison works even if $g$ moves the
+quadric or ramifies along it. It forces curves to coincide in two lists of pullbacks.
+The Gauss map detects the iterate that produced a curve, and its genus detects
+the scale. The two tests together exclude every coincidence.
+
+\section{A quadric and a curve over the rationals}\label{sec:quadric}
+Let $E:y^2=x^3-x$ with origin the point at infinity and let
+$\pi:E\to\PP^1$ be the quotient by sign, given by $x$. Put $T=E^2$ and
+\[
+ \alpha=2+\ii,\quad \beta=2-\ii,\quad
+ A=([\alpha],[\beta]):T\to T,\qquad \rho=\beta/\alpha.
+\]
+Here $[\ii](x,y)=(-x,\ii y)$. In invariant tangent coordinates $dA$ is
+$\operatorname{diag}(\alpha,\beta)$. Both factors have degree five and $\rho$ is
+not a root of unity, since $\alpha,\beta$ are nonassociate Gaussian primes.
+Let $L_c$ be the map on the quotient induced by $[c]$.
+
+Use coordinates $(X:Y:Z_0:W)$ and the quadric $Q=V(q)$, where
+\[
+ q=XW-Y^2-Z_0^2.
+\]
+Over $\Q(\ii)$ identify $Q$ with $\PP^1\times\PP^1$ by
+\begin{equation}\label{segre}
+ \begin{pmatrix} X&Y+\ii Z_0\\Y-\ii Z_0&W\end{pmatrix}
+ =\binom{s}{t}\begin{pmatrix}u&v\end{pmatrix}.
+\end{equation}
+Complex conjugation interchanges the factors in these coordinates. Consequently
+$h=(L_\alpha,L_\beta)$ descends to $\Q$, as does the diagonal
+$D_0=Q\cap V(Z_0)$. Write $\eta:T\to Q$ for $\pi\times\pi$ followed by
+\eqref{segre}. Then $\eta A=h\eta$. For $j\ge0$ define
+\[
+ L_j'=A^j\{(P,P):P\in E\},\qquad D_j=\eta(L_j')=h^j(D_0).
+\]
+The inverse image of $D_j$ is the union of the sign changes of $L_j'$,
+whose tangent slopes at zero are $\pm\rho^j$. Thus the $D_j$ are pairwise
+distinct. Any infinite collection of them has dense union in $Q$.
+
+\subsection{The normal section}
+Choose homogeneous quintics $F=(F_X,F_Y,F_{Z_0},F_W)$ restricting to the four
+coordinates of $h$ in \eqref{segre}. For now assume they have no common projective
+zero and write $f=[F]$. This is a finite surjective map, since $f^*\OO(1)=\OO(5)$
+rules out contracted curves. As $Q$ is invariant, define the octic $B$ by
+\begin{equation}\label{octic}
+                    q(F)=q B.
+\end{equation}
+The restriction $B|_Q$ measures the first-order action in the normal direction.
+The essential hypothesis will be
+\begin{equation}\label{smooth}
+  C=\dv_T(\eta^*(B|_Q))\quad\text{is a smooth divisor on }T.
+\end{equation}
+In particular the section is nonzero. Its line bundle has degree 16 on each
+factor and is the external product of two degree-16 line bundles. The divisor is
+ample and connected, hence irreducible by smoothness. Indeed $H^1(T,\OO_T(-C))=0$
+by K\"unneth, so $H^0(C,\OO_C)=\C$. Adjunction gives
+$2g(C)-2=C^2=2\cdot16^2$, so $g(C)=257$.
+
+\begin{prop}\label{exist}
+For a nonempty Zariski open set of quintic extensions, the map $f$ is everywhere
+defined, \eqref{smooth} holds and
+\begin{equation}\label{curve}
+                        Z=V(B,F_{Z_0})
+\end{equation}
+is a smooth geometrically integral curve. This open set is defined over $\Q$ in
+an affine space with rational coordinates.
+\end{prop}
+\begin{proof}
+The restriction map on quintics is onto the forms of bidegree $(5,5)$ by pairing
+factors in a monomial. The four target forms descend by conjugation and
+interchange, and have a rational lift $F^0$ as in Section~\ref{sec:explicit}.
+All lifts with this normalization are $F^0+qR$ for four arbitrary cubics $R$.
+At a point off $Q$ a base point imposes four independent affine conditions on
+$R$, while the point varies in dimension three. There are no base points on $Q$.
+
+On $Q$ the new octic restricts to
+\[
+                   B^0|_Q + (dq)_{F^0}(R)|_Q .
+\]
+The linear part has no base points since $Q$ is smooth, $F^0$ has no base
+points there, and the values of the cubics are arbitrary at any fixed point.
+Its pullback to $T$ has no base points either. Bertini in characteristic zero
+applied to the span with the constant term gives \eqref{smooth} for a general
+choice. Indeed our affine family maps onto a dense subset of that projective
+linear system.
+
+Off $Q$, the locus defining \eqref{curve} is the inverse image of the smooth
+diagonal $D_0$ under the universal evaluation map to $\PP^3$. This map is
+smooth there on its domain, by variation of the four values of $R$. Generic
+smoothness for projection to the parameter space gives smoothness of the
+general fiber off $Q$.
+
+On $Q$, the divisor $F_{Z_0}|_Q=0$ is the inverse image of the diagonal by $h$.
+It is reduced and has at most finitely many singular points. Indeed it is given
+by equality of two nonconstant separable maps of curves in different variables,
+and a singular point requires both differentials to vanish. The base-point-free
+variation of $B|_Q$ avoids these finitely many points and cuts the smooth locus
+transversely by Bertini. Thus the two differentials in \eqref{curve} are already
+independent on the tangent plane of $Q$ at every intersection there.
+
+Two positive-degree hypersurfaces in $\PP^3$ meet in dimension at least one,
+and the preceding tests give a smooth complete intersection of dimension one.
+It is connected by the Koszul resolution and the vanishing of intermediate
+cohomology of line bundles on $\PP^3$. This proves geometric integrality.
+The conditions are open by projectivity and the Jacobian criterion. Conjugation
+swaps the two factors in \eqref{smooth}, so all conditions descend. Rational
+parameters are Zariski dense.
+\end{proof}
+
+
+\begin{lemma}\label{orbit}
+Suppose \eqref{smooth} holds and \eqref{curve} is a smooth complete intersection.
+Then $f(Z)=D_0$, $Z\not\subset Q$ and conclusions (1) and (2) of Theorem~\ref{main}
+hold for rational coefficients.
+\end{lemma}
+\begin{proof}
+The equations give $f(Z)\subseteq D_0$ and finiteness gives equality. If $Z$ lay
+in $Q$, an irreducible curve in $\eta^{-1}(Z)$ would lie in $C$ and in
+$A^{-1}\eta^{-1}(D_0)$. The latter is a union of translates of elliptic curves
+since $\eta^{-1}(D_0)$ is the union of the diagonal and antidiagonal. This
+contradicts the genus and irreducibility of $C$.
+
+Images of diagonal torsion points are dense in $D_0$ and preperiodic under $h$.
+Lifting under $f|_Z$ gives infinitely many preperiodic points, all algebraic for
+rational data. Finally, if $f^n(Y)=Y$, its finitely many irreducible components
+are permuted. Indeed each component must occur as an image of a component,
+by closedness of images and irreducibility. A component containing $Z$ is fixed
+by $f^m$ for some multiple $m$ of $n$. It contains $D_{km-1}=f^{km}(Z)$ for
+every $k\ge1$, hence contains $Q$. As it also meets the complement of this
+hypersurface it is all of $\PP^3$.
+\end{proof}
+
+\section{A correspondence forced by a witness}\label{sec:correspondence}
+Work over $\C$. Suppose that a degree-$l$ endomorphism $g$ of $\PP^3$, $l>1$,
+commutes with $f^n$ and that $g^a(Z)=g^b(Z)$ for $0\le a<b$. Applying $f^{kn}$
+gives
+\begin{equation}\label{many}
+           g^a(D_{kn-1})=g^b(D_{kn-1})\qquad(k\ge1).
+\end{equation}
+By density and properness the two surfaces $g^a(Q)$ and $g^b(Q)$ agree.
+Write $H$ for this irreducible hypersurface. It is invariant under $f^n$.
+We make no assumption that $H=Q$.
+
+\begin{lemma}\label{corr}
+There is a translate $V$ of an abelian surface in $T\times T$, with projections
+$u,v:V\to T$ finite and \'{e}tale, satisfying
+\[
+ g^a\eta u=g^b\eta v,\qquad
+ (A^m\times A^m)(V)=V
+\]
+for a multiple $m\ge1$ of $n$. In translation-invariant tangent coordinates,
+\begin{equation}\label{ratio}
+                dv=\lambda\,du,\qquad |\lambda|^2=l^{a-b}<1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Consider the closed set
+\[
+         W_*=\{(x,y)\in T\times T:g^a\eta(x)=g^b\eta(y)\}.
+\]
+Both projections are finite, by base change of finite maps to $H$.
+By \eqref{many} choose a curve $J_1\subset W_*\cap(L_{n-1}'\times L_{n-1}')$
+projecting onto both factors of this product. Indeed every point of the first
+curve has a partner on the second, and the projections are finite. Set
+$J_{k+1}=(A^n\times A^n)(J_k)$. Commutation keeps the curves in $W_*$ and
+their projections on both sides are $L_{kn-1}'$ for $J_k$.
+
+Only finitely many components occur in $W_*$, of dimension at most two.
+One surface component contains infinitely many $J_k$. Its successive images
+are again surface components by finiteness and commutation. Taking an eventual
+periodic image gives $V$, still containing infinitely many $J_k$. The projections
+are finite surjections by dimension.
+
+\smallskip
+\noindent\emph{Why the component is a translate.}
+Put $\Phi=(A^m\times A^m)|_V$ for a return iterate. For torsion $x\in T$, every
+point over $x$ has finite forward orbit under $\Phi$ because $u$ is finite and
+$A^m$ preserves torsion of bounded order. Its second coordinate is torsion since
+the difference $A^{mr}-A^{ms}$ is an isogeny for $r>s\ge0$. The points obtained
+this way are dense in $V$ since their projection is dense and $u$ is finite.
+Raynaud's Manin--Mumford theorem \cite{Ray} makes $V$ a torsion translate of
+an abelian subvariety. Both projections are now translates of isogenies, hence
+\'etale.
+
+\smallskip
+\noindent\emph{Why the scale is scalar.}
+The linear map $dv(du)^{-1}$ preserves the tangent direction of each $L_{kn-1}'$
+with $J_k\subset V$. The projections of $J_k$ are both that curve and the
+differentials are invertible. These directions are pairwise distinct. A linear
+automorphism of a two-dimensional complex vector space fixing three distinct
+lines is scalar.
+
+Let $\omega$ be the sum of the invariant area forms on the two elliptic factors,
+normalized to represent $c_1(\eta^*\OO_{\PP^3}(1))$. In particular $v^*\omega=
+|\lambda|^2u^*\omega$. Pulling the hyperplane class back by the two equal maps
+$g^a\eta u$ and $g^b\eta v$ gives $l^a[u^*\omega]=l^b[v^*\omega]$. The first
+class is ample, giving \eqref{ratio}.
+\end{proof}
+
+\section{Two tests for common components}\label{sec:gauss}
+The following facts use only the geometry of $C$ and the derivatives of
+$A,u,v$. For $j\ge0$ put
+\[
+              U_j=(A^j u)^*C,\qquad V_j=(A^j v)^*C
+\]
+as effective divisors on $V$. The letter $V$ without a subscript denotes the
+surface. Every irreducible component in either list is a smooth curve mapping
+finite \'{e}tale onto $C$.
+
+\begin{lemma}\label{nocoin}
+Distinct terms in the $U$ list share no irreducible component. No term in the
+$U$ list shares a component with any term in the $V$ list.
+\end{lemma}
+\begin{proof}
+Use translation to identify tangent spaces of $T$. The tangent line to $C$
+defines the Gauss map
+\[
+                   \gamma:C\longrightarrow\PP^1.
+\]
+Since $\gamma^*\OO(-1)=T_C$ and $g(C)>1$, this map has positive degree.
+Its finite set of branch values $\mathcal B$ contains at least three points.
+Indeed for a map of degree $e$ each branch value accounts for at most $e-1$
+units of ramification, while Riemann--Hurwitz requires $2e+2g(C)-2$.
+
+Let a common component $J$ map to $C$ by $r=A^j u$ and $s=A^k w$, with
+$w=u$ or $v$, restricted to $J$. In slope coordinates on $\PP^1$,
+\[
+              \gamma\circ s = \rho^{k-j}\,(\gamma\circ r).
+\]
+To see this, the two tangent lines come from the same line $T_xJ$ by applying
+$\operatorname{diag}(\alpha^j,\beta^j)du$ and
+$\operatorname{diag}(\alpha^k,\beta^k)dw$. The scalar in \eqref{ratio} disappears
+on projectivizing. Since $r,s$ are surjective and \'{e}tale, both compositions
+have exactly the branch values $\mathcal B$. Thus $\rho^{k-j}\mathcal B=\mathcal B$.
+Some member is neither zero nor infinity, so the infinite order of $\rho$
+forces $j=k$.
+
+If $w=v$, the two maps $r,s:J\to C$ have the same degree, since both are
+\'etale and $2g(C)-2>0$. Consequently the two integrals of the area form
+$\omega|_C$ pulled back to $J$ are equal and positive. But $ds=\lambda\,dr$
+when $j=k$, so their ratio is $|\lambda|^2<1$. This contradiction proves both
+claims.
+\end{proof}
+
+\begin{lemma}\label{wander}
+The curves $A^j(C)$, $j\ge0$, are pairwise distinct.
+\end{lemma}
+\begin{proof}
+If $A^{r+t}(C)=A^r(C)$ with $t>0$, then $A^t(C)$ lies in the finite union
+of translates $C+\ker A^r$, and so equals one translate. Composing $A^t|_C$
+with translation back gives a self-map of $C$. Its degree is $5^t$ by integration
+of $\omega$, since $(A^t)^*\omega=5^t\omega$. This is impossible by
+Riemann--Hurwitz.
+\end{proof}
+
+\section{The transverse divisor identity}\label{sec:div}
+This step compares two pullbacks of the same hypersurface. It does not require
+a classification of maps commuting with $f$.
+
+Let $P$ be a reduced homogeneous equation of $H$ and $G$ a homogeneous lift
+of $g$. In the following equations superscripts on homogeneous maps mean
+composition. For $j=a,b$ write
+\begin{equation}\label{gj}
+                   P(G^j)=q^{e_j}R_j,\qquad q\nmid R_j .
+\end{equation}
+Both orders $e_j$ are positive because $g^j(Q)=H$. For every positive multiple
+$N$ of the return time $m$ in Lemma~\ref{corr}, write
+\begin{equation}\label{fm}
+ q(F^N)=q B_N,\qquad B_N=\prod_{i=0}^{N-1}B(F^i),\qquad
+ P(F^N)=P^{s_N}K_N,\quad P\nmid K_N .
+\end{equation}
+The first order along $Q$ in the left identity is exactly one, since $B|_Q$
+is nonzero and $h$ is surjective.
+
+Comparing $P(G^j F^N)$ with $P(F^N G^j)$ at the generic point of $Q$ gives
+$e_j=s_N e_j$. Indeed $R_j(F^N)$ is nonzero there and so is $K_N(G^j)$
+because $g^j$ maps $Q$ onto $H$. Hence $s_N=1$. The homogeneous lifts of
+commuting projective maps differ only by a nonzero scalar. Cancel $q^{e_j}$
+in the comparison and restrict to $Q$ to get, as divisors,
+\begin{equation}\label{ord}
+ e_j\,\dv(B_N|_Q)+(h^N)^*\dv(R_j|_Q)
+    = \dv(R_j|_Q)+\dv(K_N(G^j)|_Q).
+\end{equation}
+Only restrictions to the smooth quadric are used, even if $H$ is singular.
+
+Pull back \eqref{ord} for $a$ by $\eta u$ and for $b$ by $\eta v$.
+The last terms agree by Lemma~\ref{corr}. Write
+\[
+ D=(\eta u)^*\dv(R_a|_Q)-(\eta v)^*\dv(R_b|_Q),\qquad
+ \Phi=(A^m\times A^m)|_V.
+\]
+Subtraction and \eqref{fm} give for every $N\in m\Z_{>0}$
+\begin{equation}\label{key}
+ \boxed{\displaystyle
+          e_a\sum_{i=0}^{N-1} U_i-e_b\sum_{i=0}^{N-1} V_i
+           = D-(\Phi^{N/m})^*D .}
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose a rational extension as in Proposition~\ref{exist}. Lemma~\ref{orbit}
+gives the first two claims. If the third fails, \eqref{key} holds. By
+Lemma~\ref{nocoin} the $U_i$ have pairwise disjoint sets of components.
+Choose $j$ and a component $J$ of $U_j$ outside the finite support of $D$.
+For every multiple $N>j$ of $m$, the coefficient of $J$ on the left of
+\eqref{key} is strictly positive by the same lemma. It follows that
+$\Phi^{N/m}(J)$ is a component of the support of $D$ for every such $N$.
+Yet applying $u$ to these curves gives
+\[
+       u(\Phi^{N/m}(J))= A^N u(J)=A^{N-j}(C).
+\]
+These curves are pairwise distinct by Lemma~\ref{wander}. This contradicts
+finiteness of the support of $D$.
+\end{proof}
+
+
+\section{An explicit quintic over \texorpdfstring{$\Q$}{Q}}\label{sec:explicit}
+Here we give one member of the open set in Proposition~\ref{exist}. In the
+accompanying code and coefficient file the variable $Z_0$ is called \texttt{Z}.
+
+\subsection{Four integral forms}
+Use the pair
+\begin{equation}\label{lattes}
+ (a,b)=\big(s(s^2+(-1+2\ii)t^2)^2,\ t((2+\ii)s^2-\ii t^2)^2\big)
+\end{equation}
+for $L_\alpha$ and its conjugate $(c,d)$ in $(u,v)$ for $L_\beta$.
+These are the Latt\`es coordinates in \cite[Eq.~(1)]{H}. For example, at
+$P=(x,y)$ put $p=x^3-x$, $D=(x^2+1)^2/(4p)$ and
+$w=(3x^2-1)(x-D)/(2p)-1$. Then $2P=(D,yw)$ and adding
+$[\ii]P=(-x,\ii y)$ gives $p(w-\ii)^2/(D+x)^2-D+x$. This simplifies to
+$a(x,1)/b(x,1)$. The coprime degree-five homogenization gives the morphism
+also at the exceptional points of the addition formula.
+
+Define a linear lifting operator $\mathcal L$ on bidegree $(5,5)$ by
+\[
+ s^i t^{5-i}u^j v^{5-j}\longmapsto
+ X^{\min(i,j)}(Y+\ii Z_0)^{(i-j)_+}
+ (Y-\ii Z_0)^{(j-i)_+}W^{5-\max(i,j)},
+\]
+where $z_+=\max(z,0)$. Set
+\[
+ F^0=\mathcal L\left(ac,\ \frac{ad+bc}{2},\
+                 \frac{ad-bc}{2\ii},\ bd\right)^{\!t}
+\]
+with the lift applied entrywise. Conjugation interchanges $\mathcal L(ad)$
+and $\mathcal L(bc)$ and fixes $\mathcal L(ac),\mathcal L(bd)$. All coefficients
+in $F^0$ are integers. Our example is
+\begin{equation}\label{matrix}
+ F=F^0+q\begin{pmatrix}
+ 1&0&1&-1\\
+ 1&1&-1&0\\
+ 0&1&1&1\\
+ 1&-1&0&1
+ \end{pmatrix}
+ \begin{pmatrix}X^3\\Y^3\\Z_0^3\\W^3\end{pmatrix},
+ \qquad Z=V\big(q(F)/q,F_{Z_0}\big).
+\end{equation}
+
+\subsection{Certifying smoothness}
+For homogeneous forms $P_1,P_2$ let $J(P_1,P_2)$ consist of the two forms
+and all six two-column minors of their Jacobian matrix. For each list of
+generators in Table~\ref{ranks}, make one row for every monomial multiple of
+each generator of total degree $t$. The columns are the degree-$t$ monomials.
+The entries are integers.
+
+\begin{table}[ht]
+\centering
+\caption{Ranks modulo 101 for \eqref{matrix}.}\label{ranks}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Generators & $t$ & Rows & Columns & Rank\\
+\midrule
+$F_X,F_Y,F_{Z_0},F_W$ & 17 & 1820 & 1140 & 1140\\
+$J(q,B)$ & 21 & 5460 & 2024 & 2024\\
+$J(F_{Z_0},B)$ & 28 & 11211 & 4495 & 4495\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each full column rank gives a maximal minor nonzero over $\Q$. Thus every
+degree-$t$ monomial lies in the ideal over $\Q$, excluding a common projective
+zero even over $\C$. The first row proves that $f$ is a morphism. The remaining
+rows certify smoothness of the normal section on $Q$ and of the complete
+intersection $Z$.
+
+To check smoothness after pulling the normal section back to $T$, recall that
+$\pi$ has branch values $0,1,-1,\infty$. Substitute each in either factor
+of \eqref{segre}. For each of the resulting eight binary octics, reduction
+modulo $101$ with $\ii\mapsto10$ gives degree eight on the finite chart and gcd
+one with its derivative. The sixteen pairwise intersections of branch lines from
+opposite rulings all give nonzero values. These nonvanishing tests lift to
+characteristic zero by the resultant criterion. Thus the section avoids the
+crossings and meets each branch line transversely. Near a simple branch the
+cover has coordinates $(z,w)\mapsto(z^2,w)$, in which transversality gives a
+nonzero derivative in $w$ after pullback. This proves \eqref{smooth}. The script
+\texttt{check.py} performs the substitutions and the three rank computations.
+
+\section{Consequences for small points and families}\label{sec:family}
+\subsection{Small points}
+In Remark 1.4 of \cite{DM}, DeMarco and Mavraki predict the small-points
+analogues of their Conjectures 1.1 and 1.3 for data over $\overline\Q$.
+For a point base, Conjecture 1.3 would require the curve itself to be special.
+Theorem~\ref{main} gives a generic sequence of distinct algebraic preperiodic
+points of canonical height zero on a nonspecial curve. This contradicts that
+prediction. In the notation of \cite{DM}, the special dimension is at least two
+and the curve has dimension one, so the required power of the Green current
+also vanishes. The numerical height assertion uses only
+$\widehat h_f(f(P))=5\widehat h_f(P)$ on a finite orbit.
+
+\subsection{A varying family}
+We next give a positive-dimensional base on which the rank drops. We use the
+definition of relative special dimension in \cite[pp.~2--3]{DM}. It is the
+least relative dimension of a special family containing the given family, with
+specialness tested over the geometric generic point.
+
+\begin{theorem}\label{family}
+There is a smooth family of geometrically integral curves $\mathcal Z$ over a
+nonempty open $S\subset\A^1$, with a family $\mathcal F$ of quintic endomorphisms
+of $\PP^3$ varying in moduli, all defined over $\Q$, such that
+\[
+ \overline{\mathcal Z\cap\operatorname{PrePer}(\mathcal F)}^{\,\mathrm{Zar}}
+  =\mathcal Z,\qquad
+ \operatorname{rank}_{\mathcal F}(\mathcal Z)=1,\qquad
+ r_{\mathcal F,\mathcal Z}=2.
+\]
+Thus the implication from dense preperiodic points to maximal rank in
+\cite[Conjectures 1.1 and 2.3]{DM} fails also in a nonisotrivial family.
+\end{theorem}
+\begin{proof}
+Vary \eqref{matrix} by adding $\tau q X^3$ to $F_W$. The normal polynomial becomes
+$B_\tau=B+\tau X^3 F_X$. Take the open set of parameters satisfying the conditions
+of Proposition~\ref{exist}, containing $0$. The relative Jacobian criterion gives
+smoothness and flatness of $\mathcal Z=V(B_\tau,F_{Z_0})$ over $S$.
+The geometric fibers are integral, hence the total space is irreducible.
+The fixed point $(1:0:0:0)$ has $F_X=1$ there. In the chart $X=1$ its normal
+multiplier along $Q$ is $B(1,0,0,0)+\tau$ by \eqref{octic}. This is an eigenvalue
+of the full derivative. A polarized endomorphism has only finitely many fixed
+points, since a positive-dimensional fixed locus would contain a curve on which
+the polarization has both unchanged and multiplied degree. Conjugate maps have
+the same finite set of fixed-point eigenvalues. Hence the family varies in moduli.
+
+For the special dimension, the geometric generic curve is nonspecial by the
+preceding proof. To apply the complex argument, any proposed witness involves
+only finitely many coefficients over the prime field and the parameter. Embed
+that finitely generated field into $\C$, sending the parameter to a transcendental
+value. The open conditions persist. Conversely $V(B_\tau)$ is a preperiodic
+surface mapping onto $Q$. It is geometrically integral on the geometric generic
+fiber. The restriction of $B_\tau$ to $Q$ has smooth irreducible pullback to $T$,
+and every positive-degree factor would meet $Q$ in a nonempty divisor.
+Thus the closure of this surface gives a special family containing $\mathcal Z$,
+of relative dimension two. This proves $r_{\mathcal F,\mathcal Z}=2$.
+
+Every fiber has dense preperiodic points by the torsion argument of
+Lemma~\ref{orbit}. Let $\omega_{\rm FS}$ be normalized Fubini--Study and set
+$\omega_k=5^{-k}(\pr_2\circ\mathcal F^k)^*\omega_{\rm FS}$ on $S\times\PP^3$,
+where $\mathcal F$ preserves the parameter. For $k\ge1$, on $\mathcal Z$ the map
+$\pr_2\circ\mathcal F^k$ factors through the fixed curve $D_0$, followed by the
+fixed morphism $h^{k-1}|_{D_0}$. Consequently
+$\omega_k^2|_{\mathcal Z}=0$. Local uniform convergence of Green potentials
+and continuity of products of currents with locally uniformly convergent
+continuous plurisubharmonic potentials give
+$\widehat T_{\mathcal F}^{\,2}\wedge[\mathcal Z]=0$
+as in \cite[Section 2.1]{DM}. The first power is nonzero. On each compact
+fiber curve the restricted potentials converge locally uniformly, and the
+normalized forms have integral $40$ on that curve. Equivalently one can use
+\cite[Proposition 2.2]{DM} for the lower bound. Hence the rank is one.
+\end{proof}
+
+This family does not dominate the moduli space of all quintics. The conclusion
+concerns the relative rank criterion, leaving the separate sparsity question
+in \cite[Conjecture 4.1]{DM} untouched. A formulation allowing a forward image
+of $Z$ to be special also escapes this example, since simultaneous doubling
+on $Q$ fixes $D_0$ and commutes with $h$.
+
+\section{A distinction concerning tangent lines}\label{sec:tangent}
+There is a related subtlety in the older tangent formulation
+\cite[Conjecture 8.2]{Survey}. We record an explicit calculation to distinguish
+two conventions for a differential that has a kernel. This section is independent
+of the preceding disproof.
+
+For a smooth surface map $h$, consider the partially defined action
+$(x,\ell)\mapsto(h(x),dh_x(\ell))$ on tangent lines. Its domain at $x$ consists
+of the lines not killed by $dh_x$. This allows a rank-one differential when the
+specified line has a one-dimensional image.
+
+\begin{prop}\label{tangent}
+For the map $h=(L_\alpha,L_\beta)$ on $Q$ the diagonal $D_0$ is wandering,
+but a dense set of preperiodic points on $D_0$ has an everywhere-defined,
+finite forward orbit of tangent lines under this partial action.
+\end{prop}
+\begin{proof}
+Take $P\in\ker[\alpha^k]\setminus\ker[\alpha^{k-1}]$ for $k\ge1$.
+The union over $k$ is infinite. Each $P$ has odd order and $[\beta]$ is
+invertible on $\ker[\alpha^k]$, by coprimality. The point
+$(\pi(P),\pi(P))$ is preperiodic. The image of its diagonal tangent after
+$j$ steps is spanned, in invariant coordinates upstairs, by
+\[
+ \big(d\pi_{[\alpha^j]P}\alpha^j,\ d\pi_{[\beta^j]P}\beta^j\big).
+\]
+Here each entry is applied to the same nonzero invariant tangent vector.
+The second entry never vanishes, since $[\beta^j]P$ never belongs to $E[2]$.
+The first vanishes for all $j\ge k$, since $[\alpha^j]P=0$. Thus the line
+is eventually vertical over a finite orbit. Wandering was proved in
+Section~\ref{sec:quadric}.
+\end{proof}
+
+In particular one cannot lift preperiodicity of a tangent line through the
+sign quotient merely by checking that the starting point is unramified.
+Upstairs the slopes $\rho^j$ never repeat. Compare the lifting step in
+\cite[author manuscript, proof of Theorem 3.1, Step 4]{GTZ} and
+\cite[author manuscript, Section 2.3]{GNY}. Under the line-by-line convention
+above, the implication stated in \cite[Conjecture 8.2 and Theorem 8.3(b)]{Survey}
+fails. The same example leaves open the version requiring an invertible ambient
+differential along the orbit. The step from $k-1$ to $k$ is critical in
+the first coordinate.
+
+\subsection*{Authorship}
+Wentao Li proposed the research task. ChatGPT (OpenAI) developed the divisor
+argument, the arithmetic example, the computations and the manuscript.
+Henriksson's earlier complex construction is credited in Section 1.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Survey}
+R. Benedetto, P. Ingram, R. Jones, M. Manes, J. H. Silverman and T. J. Tucker,
+\emph{Current trends and open problems in arithmetic dynamics},
+Bull. Amer. Math. Soc. \textbf{56} (2019), 611--685.
+\doi{10.1090/bull/1665}. See \arx{1806.04980v2}, p.~16.
+\bibitem{DM}
+L. DeMarco and N. M. Mavraki,
+\emph{The geometry of preperiodic points in families of maps on $\PP^N$},
+L'Enseign. Math. \textbf{72} (2026), 305--335. \doi{10.4171/LEM/1102}. Numbering and definitions follow
+\arx{2407.10894v2}, Sections 1, 2.1 and 3.1.
+\bibitem{DFR}
+R. Dujardin, C. Favre and M. Ruggiero,
+\emph{On the dynamical Manin--Mumford conjecture for plane polynomial maps},
+J. Eur. Math. Soc., \doi{10.4171/JEMS/1807}. See \arx{2312.14817v3}.
+\bibitem{GNY}
+D. Ghioca, K. D. Nguyen and H. Ye,
+\emph{The dynamical Manin--Mumford conjecture and the dynamical Bogomolov
+conjecture for endomorphisms of $(\PP^1)^n$},
+Compos. Math. \textbf{154} (2018), 1441--1472.
+\doi{10.1112/S0010437X18007157}.
+\href{https://personal.math.ubc.ca/~dghioca/papers/DMM_revised.pdf}{Author manuscript}, pp.~3, 9--10.
+\bibitem{GT}
+D. Ghioca and T. J. Tucker,
+\emph{A reformulation of the dynamical Manin--Mumford conjecture},
+Bull. Aust. Math. Soc. \textbf{103} (2021), 154--161.
+\doi{10.1017/S0004972720000477}. Definition 1.1 and Conjecture 1.2 on p.~155.
+\bibitem{GTZ}
+D. Ghioca, T. J. Tucker and S.-W. Zhang,
+\emph{Towards a dynamical Manin--Mumford conjecture},
+Int. Math. Res. Not. \textbf{2011} (2011), 5109--5122.
+\doi{10.1093/imrn/rnq283}.
+\href{https://personal.math.ubc.ca/~dghioca/papers/newcounter.pdf}{Author manuscript}, pp.~2--6.
+\bibitem{H}
+A. Henriksson, \emph{A counterexample to the special-subvariety form of
+dynamical Manin--Mumford}, preprint, December 8, 2026.
+\doi{10.5281/zenodo.24961306}. See especially Sections 2--5.
+\bibitem{Ray}
+M. Raynaud, \emph{Sous-vari\'et\'es d'une vari\'et\'e ab\'elienne et points de torsion},
+in \emph{Arithmetic and Geometry}, vol.~I, Progress in Mathematics \textbf{35},
+Birkh\"auser, 1983, 327--352. \doi{10.1007/978-1-4757-9284-3\_14}.
+\bibitem{Zhang}
+Y. Zhang, \emph{A general endomorphism of $\PP^k$ has trivial iterated centralizer},
+\arx{2609.09858v2}, Theorem A and Corollary 1.2.
+\end{thebibliography}
+\end{document}

@@ -2,7 +2,7 @@
 
 Wentao Li’s working record of attempts on the [ProofAtlas Top 500](https://www.proofatlas.ai/open-problems/). The numbers below follow the December 5, 2026 edition. Each entry gives the question, the progress made and links to the available arguments or checks.
 
-**54 entries** · 38 partial results · 9 candidate proofs · 6 prior results · 1 full counterexample.
+**55 entries** · 38 partial results · 9 candidate proofs · 7 prior results · 1 full counterexample.
 
 **Candidate proofs** · [Binary deletion channel](problems/189/) · [Real Grothendieck constant](problems/241/) · [Curvature on the sphere](problems/259/) · [Kronecker coefficients](problems/292/) · [Planar limit shapes](problems/326/) · [Square-lattice site percolation](problems/336/) · [Lieb–Oxford](problems/378/) · [Witsenhausen](problems/380/) · [Kazhdan–Lusztig](problems/421/)
 
@@ -92,6 +92,7 @@ The full counterexample is [#495, the Ballier–Stein domino conjecture](problem
 | Problem | Status | Progress |
 |---|---|---|
 | [138 · Manins Conjecture on the Asymptotic Density of Rational Points on Fano Varieties](problems/138/) | Prior result | Batyrev and Tschinkel disproved the Zariski-open formulation. Our separate notes test adaptations of that construction to the modern thin-set conjecture for smooth Fano varieties. |
+| [372 · The Ghioca–Tucker conjecture](problems/372/) | Prior result | [Paper](problems/372/dmm.pdf) · Henriksson proposed a complex counterexample. This draft gives explicit equations over ℚ and a family with dynamical rank 1 and special dimension 2. |
 | [494 · Uniqueness Conjecture for Markov Numbers](problems/494/) | Partial progress | The notes give arithmetic tests on potential pairs of Markov triples with the same largest entry. |
 
 ### Probability, ergodic theory & dynamics
