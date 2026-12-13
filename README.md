@@ -2,7 +2,7 @@
 
 Wentao Li’s working record of attempts on the [ProofAtlas Top 500](https://www.proofatlas.ai/open-problems/). The numbers below follow the December 5, 2026 edition. Each entry gives the question, the progress made and links to the available arguments or checks.
 
-**55 entries** · 38 partial results · 9 candidate proofs · 7 prior results · 1 full counterexample.
+**55 entries** · 37 partial results · 9 candidate proofs · 8 prior results · 1 full counterexample.
 
 **Candidate proofs** · [Binary deletion channel](problems/189/) · [Real Grothendieck constant](problems/241/) · [Curvature on the sphere](problems/259/) · [Kronecker coefficients](problems/292/) · [Planar limit shapes](problems/326/) · [Square-lattice site percolation](problems/336/) · [Lieb–Oxford](problems/378/) · [Witsenhausen](problems/380/) · [Kazhdan–Lusztig](problems/421/)
 
@@ -52,7 +52,7 @@ The full counterexample is [#495, the Ballier–Stein domino conjecture](problem
 | [452 · Berge-Fulkerson conjecture](problems/452/) | Partial progress | A second certificate covers an infinite family with unbounded cutwidth. It closes 377 five-port signature bounds under three joins and rules out both proposed signatures throughout the family. |
 | [455 · Caccetta-Haggkvist Conjecture on Directed Girth](problems/455/) | Partial progress | Layered directed graphs exhibit large minimum support for fractional out-neighborhood certificates. |
 | [476 · Rota Basis Conjecture](problems/476/) | Partial progress | Four advance arrangements suffice for the repeated-basis setting analyzed in the note. |
-| [478 · Erdos-Ulam Problem on Dense Rational Distance Sets](problems/478/) | Partial progress | The notes examine Möbius orbits as candidates for dense rational-distance sets. |
+| [478 · The Erdős–Ulam problem](problems/478/) | Prior result | [Cross-distances](problems/478/cross-distances/) · A four-landmark deduction from the recent height preprint and a stronger two-set bound under Bombieri–Lang. |
 | [481 · Two-Family Classification Conjecture for Ovoids in PG(3,q)](problems/481/) | Partial progress | Exchange and covering arguments constrain perturbations of known ovoids with a fixed polarity. |
 | [491 · Borsuk Partition Conjecture in Dimension 4](problems/491/) | Partial progress | The partition bound is proved for bounded abelian isometry orbits, with the regular simplex handled separately in the note. |
 | [492 · Chvátal's Toughness Conjecture for Hamiltonicity](problems/492/) | Partial progress | Endpoint counts constrain repeated graph constructions proposed as tough non-Hamiltonian examples. |
