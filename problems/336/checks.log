@@ -1,0 +1,10 @@
+4 neighbours: 10205 rooted sets including the empty outcome through degree 20, both counts agree
+8 neighbours: 362 rooted sets including the empty outcome through degree 20, both counts agree
+Formal roots vs binomial lists, exact beta integrals, swap symmetry through degree 20 OK
+Prefix at degree 20: 8372593528161553/15622444249251840
+Overlap at degree 20: 9144497438452769/109530094869795600
+Rectangular approximation at L=8, K=4: 868355112571661832522572173/1653881542788647543622451200
+Direct rational grid bounds vs scaled integer maxima at L=1,5,9,16,20 OK
+Known tree pair with threshold 1-1/sqrt(2): 99 exact phase tests OK
+Four/eight-neighbour crossing alternative: all 8704 configurations OK
+All finite checks passed. No floating point was used.

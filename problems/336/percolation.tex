@@ -1,0 +1,417 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,tikz}
+\usepackage[letterpaper,textwidth=6.2in,textheight=8.8in,headheight=15pt,headsep=.24in,centering]{geometry}
+\definecolor{ink}{HTML}{174961}
+\definecolor{warm}{HTML}{AE522E}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={A lattice-animal series for the square-lattice site threshold},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pc}{p_{\rm c}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\coeff}[2]{[x^{#1}y^{#2}]}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title[A lattice-animal series for the site threshold]{A lattice-animal series for the\\ square-lattice site threshold}
+\author{Wentao Li}
+\author[ChatGPT (OpenAI)]{ChatGPT (OpenAI)}
+\date{Research draft, December 13, 2026}
+\begin{document}
+\begin{abstract}
+We express the critical probability of independent nearest-neighbor site percolation on the square lattice as a series of rational numbers. The input to the formula consists of two tables counting finite connected sets by volume and external vertex boundary. A square-root transformation turns the matching relation for the two lattices into an indicator of the subcritical phase. Integrating each monomial then gives a factorial ratio. The sum of absolute weights is at most $3/2$ even before cancellations between lists of connected sets. We obtain a power bound on the absolute tail in the total number of sites examined and two error certificates using only finite tables. We also prove a sharp inequality between the two animal sums at independent densities. Equality determines both critical probabilities uniquely. The power bound has a very small exponent. The purpose of the formula is exact representation, and its low-degree truncations give poor numerical estimates.
+\end{abstract}
+\maketitle
+
+\section{An expression in finite counts}
+In independent site percolation on $\Z^2$ each vertex is occupied with probability $p$. Let $G_4$ join vertices at distance one in the $\ell^1$ norm and let $G_8$ use the $\ell^\infty$ norm instead. Write $\theta_d(p)$ for the probability that the origin belongs to an infinite occupied component of $G_d$. Our target is
+\[
+ \pc=\inf\{p:\theta_4(p)>0\}.
+\]
+The matching graph $G_8$ enters the calculation because a vacant path can pass diagonally between two occupied vertices that do not share an edge of $G_4$.
+
+A rooted animal in $G_d$ is a finite nonempty connected vertex set $S$ containing the origin. Count each set once, keeping its actual position and orientation. Write $\partial_d S$ for the set of vertices outside $S$ adjacent to $S$. Use two formal variables and form the series
+\begin{equation}\label{animals}
+ A(x,y)=y+\sum_{S\text{ in }G_4} x^{|S|}y^{|\partial_4 S|},
+ \qquad
+ B(x,y)=x+\sum_{S\text{ in }G_8} y^{|S|}x^{|\partial_8 S|}.
+\end{equation}
+The two extra monomials account for an unoccupied root in the corresponding experiment. The reversal of $x,y$ in $B$ is essential. For example the beginning of $A$ is $y+xy^4+4x^2y^6+\cdots$, while $B$ starts with $x+yx^8+\cdots$.
+
+Define a rational coefficient array by taking formal roots with constant term one,
+\begin{equation}\label{array}
+ h_{ij}=\coeff{i}{j}\frac{\sqrt{1-B}-\sqrt{1-A}}{\sqrt{1-AB}} .
+\end{equation}
+Each entry requires just the two counts through total degree $i+j$. A connected set of size at most $n$ containing 0 is contained in $[-n,n]^2$, so these are finite instructions.
+
+\begin{theorem}\label{main}
+The critical probability for $G_4$ is
+\begin{equation}\label{answer}
+ \boxed{\displaystyle \pc=\frac12+\frac12\sum_{n=1}^{\infty}
+ \frac{1}{n+1}\sum_{i=0}^n\frac{h_{i,n-i}}{\binom ni}.}
+\end{equation}
+The sum of the absolute values of the individual contributions after the initial $1/2$ is at most $3/2$. This bound holds even if one expands the powers of $A$ and $B$ into ordered lists before collecting like terms. The total absolute weight beyond degree $N$ is $O(N^{-\alpha})$ for an explicit $\alpha>0$. Theorem~\ref{tail} gives constants, and Section~\ref{sec:cert} gives two alternatives based on the computed tables.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.39cm,y=.39cm, every node/.style={font=\small}]
+\foreach \u in {0,13}{
+ \begin{scope}[xshift=\u*0.39cm]
+ \foreach \a in {-2,-1,...,3}{
+   \draw[black!13] (\a,-2)--(\a,3);
+   \draw[black!13] (-2,\a)--(3,\a);}
+ \foreach \i in {-2,-1,...,3}
+   \foreach \j in {-2,-1,...,3}\fill[black!30] (\i,\j) circle (1.05pt);
+ \draw[ink,very thick] (0,0)--(1,0)--(1,1);
+ \foreach \s in {(0,0),(1,0),(1,1)}\fill[ink] \s circle (3pt);
+ \draw[white,line width=.6pt] (0,0) circle (1.45pt);
+ \foreach \s in {(-1,0),(0,1),(0,-1),(1,-1),(2,0),(2,1),(1,2)}
+     \draw[warm,fill=white,line width=.85pt] \s circle (2.5pt);
+ \end{scope}}
+\begin{scope}[xshift=5.07cm]
+ \draw[ink,dashed] (0,0)--(1,1);
+ \foreach \s in {(-1,-1),(-1,1),(2,-1),(0,2),(2,2)}
+     \draw[warm,fill=white,line width=.85pt] \s circle (2.5pt);
+\end{scope}
+\node at (.5,-3.05) {$G_4\qquad x^3 y^7$};
+\node at (13.5,-3.05) {$G_8\qquad y^3 x^{12}$};
+\end{tikzpicture}
+\caption{The same three vertices give two different monomials. Filled disks mark the animal. Open circles mark its external vertex boundary, counting a shared neighbor once. The ring inside the lower left disk marks the root.}
+\end{figure}
+
+\subsection{How the transformation works}
+On the line $(x,y)=(p,1-p)$ the two series in \eqref{animals} count finite-cluster probabilities. Write $F=A(p,1-p)$ and $G=B(p,1-p)$. By Russo's matching theorem \cite[Theorem 1]{Russo}, away from a single point one of $F,G$ equals one and the other is strictly smaller. Consequently the quotient in \eqref{array} is exactly $+1$ below $\pc$ and $-1$ above it. The integral of this sign function recovers the location of the jump.
+
+There is another way to see the threshold in the same counts. Remove the empty-root term from each series and lower each boundary exponent by one. Evaluated at independently chosen site densities, the resulting sums have product at most one. Equality holds at exactly one pair of densities (Theorem~\ref{pair}). This gives two sequences of rational bounds that approach the answer from opposite directions.
+
+The key analytic issue is that the denominator in \eqref{array} vanishes at the transition. Replacing the square roots by first powers still gives the correct pointwise sign, but a linear lower bound on the percolation probability then gives a nonintegrable estimate for the absolute series. The square roots make the singularity in the absolute majorant integrable. This gives freedom to sum by total degree instead of following a prescribed cancellation order.
+
+\subsection{Relation to earlier work}
+Sykes and Essam \cite{SE} introduced the matching relation, and Russo \cite{Russo} proved it for the pair used here. That identity alone gives the sum of two unknown critical probabilities. Rooted animal counts and perimeter polynomials are classical \cite{GG,NMW}. Neher, Mecke and Wagner \cite{NMW} study estimates using the mean Euler characteristic and cluster-size scaling. Jacobsen \cite[Sections 1, 6.1 and 7.1]{Jacobsen} gives high-precision estimates from transfer matrices. Mertens \cite{Mertens} and Akhunzhanov, Eserkepov and Tarasevich \cite{AET} compute exact polynomials for finite squares. Passing from finite crossing probabilities to an infinite-volume threshold is a separate problem. Recent preprints \cite{Giraudin,Seung,Xu} report two-sided bounds.
+
+Our answer is an absolutely convergent series with specified rational summands. It uses no estimated critical exponents, limiting numerical roots or threshold as input. It does not identify $\pc$ with an elementary constant. Classical finite-size criteria already permit approximation in principle. The point here is the algebraic operation on the two animal series and the control of its ungrouped coefficients. No improvement to numerical records is claimed.
+
+\section{An integrable bound at the transition}
+We include a site version of the differential argument for sharpness to make the normalization precise. The origin must itself be occupied. For background on the finite-set criterion and differential inequality see Duminil-Copin and Tassion \cite{DT}.
+
+\begin{lemma}\label{linear}
+For either graph, write $p_0$ for its site threshold and $\theta$ for its site percolation probability. For $p_0<p<1$,
+\[
+ \theta(p)> \frac{p-p_0}{1-p_0}.
+\]
+\end{lemma}
+\begin{proof}
+For a finite set $S$ containing the origin let $D$ be the occupied component of 0 within $S$, possibly empty. Define
+\[
+ h_p(S)=\E_p\left|\{y\notin S:y\text{ is adjacent to }D\}\right|.
+\]
+Explore $D$ using sites of $S$ alone. Conditional on its nonempty value, its vertices are occupied, its neighbors in $S\setminus D$ are vacant and every other site retains its independent law. An infinite simple occupied path from 0 has a last departure from $D$. The next vertex $y$ must lie outside $S$, and from $y$ the path continues to infinity off $D$. For each candidate $y$ the conditional probability of such a continuation is at most $\theta(p)$ by domination and translation invariance. If $D$ is empty no departure is possible. Thus $\theta(p)\le h_p(S)\theta(p)$, which gives $h_p(S)\ge1$ whenever $p>p_0$.
+
+For a finite box $\Lambda$ containing 0, declare the exterior occupied and let $H_\Lambda$ be the event that 0 is connected to the exterior. Write $a_\Lambda(p)=\Prb_p(H_\Lambda)$. Explore inward from the exterior. Reveal all occupied sites reachable from outside and their vacant neighbors inside the box, including all vacant sites adjacent to the exterior. The unrevealed set $S$ still has the product law conditional on the exploration history.
+
+On failure, if 0 is a revealed vacant site it is itself pivotal. Otherwise $0\in S$. Each neighbor of $S$ outside $S$ is then a revealed vacant site adjacent to the exterior or its occupied component. Such a site is pivotal if it has a neighbor in the occupied component of 0 within $S$. Hence the conditional expected number of vacant pivotals on failure is at least $h_p(S)\ge1$ in this case as well. Failure is determined by the exploration. By the finite product differentiation formula, and independence of pivotality from the state of the tested site,
+\[
+ (1-p)a_\Lambda'(p)=\E_p[\#\text{ vacant pivotals}]\ge 1-a_\Lambda(p).
+\]
+For strictness we keep a surplus in this estimate. The ratio $h_p(S)/p$ is the expected boundary count conditional on 0 being occupied. It is nondecreasing by coupling all other sites, since the counted set consists of sites \emph{outside the fixed set} $S$ adjacent to $D$. Thus $h_p(S)\ge p/r$ for $p_0<r<p$, and hence $h_p(S)\ge p/p_0$. Here $p_0>0$ by counting simple paths, and $p_0<1$ by matching and positivity of the other threshold.
+
+In boxes containing $Q_2=[-2,2]^2\cap\Z^2$, the root is unrevealed whenever all $d$ neighbors are vacant. This event has probability $(1-p)^d$ and places the root in $S$, guaranteeing failure. We can therefore add $(p/p_0-1)(1-p)^d$ to the right side of the preceding differential inequality. Differentiating $(1-a_\Lambda(p))/(1-p)$ and integrating from $r$ to $p$ gives
+\[
+ \frac{1-a_\Lambda(p)}{1-p}
+ \le \frac{1}{1-r}-\int_r^p (s/p_0-1)(1-s)^{d-2}\dd s .
+\]
+Exhaust the lattice by boxes, so $a_\Lambda(p)$ decreases to $\theta(p)$, and then let $r\downarrow p_0$. The integral is strictly positive.
+\end{proof}
+
+For $p\ne\pc$ put
+\begin{equation}\label{distance}
+ t(p)=\begin{cases}
+ (\pc-p)/\pc,&p<\pc,\\
+ (p-\pc)/(1-\pc),&p>\pc .
+ \end{cases}
+\end{equation}
+The pushforward of Lebesgue measure on $[0,1]$ by $t$ is uniform. In fact the two inverse branches have absolute slopes $\pc$ and $1-\pc$. This elementary fact keeps the estimates independent of the unknown threshold.
+
+For any finite nonempty $S$ in \eqref{animals}, the event that $S$ is exactly the occupied component of 0 requires all of $S$ occupied and its boundary vacant. No other sites are constrained. Hence
+\begin{equation}\label{finite}
+ F=1-\theta_4(p),\qquad G=1-\theta_8(1-p).
+\end{equation}
+The matching theorem gives $\pc(G_8)=1-\pc$. Below $\pc$ we have $F=1$ and $1-G\ge t(p)$ by Lemma~\ref{linear}. Above $\pc$ we have $G=1$ and $1-F\ge t(p)$. In particular
+\begin{equation}\label{master}
+ 1-FG\ge t(p),\qquad \int_0^1 (FG)^k\dd p\le\frac1{k+1}.
+\end{equation}
+
+\subsection{A sharp inequality at independent densities}
+For $0\le u<1$ and $d\in\{4,8\}$ define
+\[
+ C_d(u)=\sum_{S\text{ in }G_d} u^{|S|}(1-u)^{|\partial_d S|-1}.
+\]
+Each sum uses its own occupation density. In particular the second argument in the following inequality is free to vary independently of the first.
+
+\begin{theorem}\label{pair}
+For all $0\le u,v<1$,
+\[
+             C_4(u)\,C_8(v)\le1.
+\]
+Equality holds exactly at $(u,v)=(\pc,1-\pc)$.
+\end{theorem}
+\begin{proof}
+For either graph with threshold $p_0$ the cluster expansion gives
+\[
+ 1+C_d(u)=\frac{1-\theta_d(u)}{1-u}.
+\]
+Up to and including $p_0$ the right side is $1/(1-u)$, using continuity at criticality \cite[Proposition 1]{Russo}. For $p_0<u<1$ it is strictly less than $1/(1-p_0)$ by Lemma~\ref{linear}. Thus $C_d$ has a unique maximum, equal to $p_0/(1-p_0)$. The two maxima are reciprocal by matching.
+\end{proof}
+
+\section{From the phase indicator to rational numbers}
+For $k\ge0$ and $m\ge1$ write
+\[
+ b_k=4^{-k}\binom{2k}{k},\qquad a_m=b_{m-1}-b_m=\frac{b_m}{2m-1}.
+\]
+Both sequences are positive. The binomial theorem gives
+\[
+ (1-z)^{-1/2}=\sum_{k\ge0} b_k z^k,\qquad
+ 1-\sqrt{1-z}=\sum_{m\ge1}a_m z^m .
+\]
+The second series sums to 1 at $z=1$ by monotone convergence. Define
+\begin{equation}\label{lists}
+ H(A,B)=\sum_{k\ge0}\sum_{m\ge1} b_k a_m (AB)^k(A^m-B^m).
+\end{equation}
+As a formal series this is exactly the quotient in \eqref{array}, since $A$ and $B$ have zero constant term. For real arguments $F,G$ away from $\pc$ both expansions used in the quotient converge, and
+\[
+ \frac{1+H(F,G)}2=\ind_{\{p<\pc\}}.
+\]
+We do not assign a value at $\pc$.
+
+Before summing any opposite signs, the absolute mass of \eqref{lists} including the prefactor $1/2$ is
+\begin{equation}\label{major}
+ M(F,G)=\frac{2-\sqrt{1-F}-\sqrt{1-G}}{2\sqrt{1-FG}}
+       =\frac1{\sqrt{1-FG}}-\frac12 .
+\end{equation}
+The last equality uses $F=1$ or $G=1$. By \eqref{master}, $\int_0^1 M(F,G)\dd p\le\int_0^1(t^{-1/2}-1/2)\dd t=3/2$. Each power in \eqref{lists} expands into nonnegative monomials indexed by ordered lists of animals, allowing the empty-root outcome. Tonelli's theorem applied separately to the absolute weights and then absolute convergence justify arbitrary regrouping and integration. In particular
+\[
+ \int_0^1 p^i(1-p)^j\dd p=\frac{i!\,j!}{(i+j+1)!}
+\]
+proves \eqref{answer} and the absolute bound in Theorem~\ref{main}. The next section proves the tail claim.
+
+\subsection{A second interpretation}
+The same argument gives all moments of the point mass at the transition. For every positive integer $r$, integrate the phase indicator against $rp^{r-1}$ to obtain
+\[
+ \pc^r=\frac12+\frac{r}{2}\sum_{i,j\ge0}h_{ij}
+                   \frac{(i+r-1)!\,j!}{(i+j+r)!}.
+\]
+The constant coefficient $h_{00}$ is zero. The weight is bounded for each fixed $r$, so absolute convergence still holds. Nothing in the proof of the identities through this point requires a rate for the decay of finite-cluster tails.
+
+\section{An absolute tail bound by total degree}\label{sectail}
+Here we bound the weight of all omitted lists, including both possible signs. This is stronger than bounding the error of the signed partial sum. The constants are intentionally conservative.
+
+\subsection{A uniform estimate for large finite clusters}
+Write $Q_n=[-n,n]^2\cap\Z^2$. For each of our two graphs let $R$ be the maximum $\ell^\infty$ distance of a site of the root cluster from 0, with values 0 for the empty outcome and $\infty$ for an infinite cluster. Set
+\[
+ \delta=10^{-10},\quad
+ \phi(x)=x^3(1-\sqrt{1-x})^{12},\quad
+ \rho=\phi(\delta)^4,\quad
+ \varepsilon_s=(1-\rho)^s+2^{-s}\qquad (s\ge1).
+\]
+\begin{lemma}\label{rad}
+For either graph and every site density,
+\[
+  \Prb\{3\cdot5^{2s}\le R<\infty\}\le \varepsilon_s .
+\]
+\end{lemma}
+\begin{proof}
+Call the sites in question black and the others white. If the black graph is $G_4$ the white one is $G_8$, and conversely. At any scale $n$, let $x_n$ be the probability of a horizontal black crossing of $Q_n$, and let $f_n$ be the failure probability for a horizontal black crossing of $[-3n,3n]\times[-n,n]$. Rectangles include their boundaries.
+
+Two facts about these site crossings will be used. The horizontal black crossing of a square and the vertical white crossing are complementary events, by the planar matching alternative. One can see the alternative by taking the exterior vertex boundary of the four-neighbor set reachable from a wired side. If the opposite side is missed, the separating boundary joins the other two sides by eight-neighbor steps. Crossings of opposite colors in transverse directions cannot coexist, since every intersection between a grid edge and a nearest or diagonal edge is at a grid vertex or along a common edge. For the second fact, Russo's rectangle inequalities \cite[Lemma 1, (2.3) and (2.3a)]{Russo} give
+\[
+ 1-f_n\ge\phi(x_n).
+\]
+They apply to both colors. In particular if $x_n\ge1-\delta$ then $f_n\le 3\delta+12\sqrt{\delta}<1/338$.
+
+Four long crossings in the strips along the sides of $Q_{3n}$, each strip of width $2n$, form a connected barrier around the origin. Indeed, the crossings meet or connect in the corner squares. If two diagonals of the same color cross, their endpoints are adjacent in $G_8$. Any lattice path from the origin to the rim $\{\|v\|_\infty=3n\}$ crosses one of the strips transversely, by considering the side first reached. Thus a white barrier blocks a black path, and a black barrier connects to such a path.
+
+First suppose $x_{5^j}<1-\delta$ for every $0\le j<s$. At each of these scales the probability of a white barrier is at least $\phi(\delta)^4$ by the matching alternative, the rectangle inequality, rotation symmetry and positive association. The barrier events use disjoint annuli $n\le\|v\|_\infty\le3n$ at successive scales, so the probability of avoiding all of them is at most $(1-\rho)^s$.
+
+Otherwise $f_{5^j}<1/338$ at some $j<s$. We use
+\begin{equation}\label{glue}
+ f_{5n}\le (13f_n)^2 .
+\end{equation}
+Inside the rectangle of length $30n$ and height $10n$ choose two disjoint horizontal strips of height $2n$. In each, seven translated $6n$ by $2n$ rectangles spaced $4n$ apart span its length. Require their long crossings and vertical crossings of the six square overlaps. Each square failure has probability at most $f_n$, by restricting a long crossing. These thirteen events suffice by transverse intersection. The two strips depend on disjoint sets of sites, which proves \eqref{glue}. It follows by iteration that
+\[
+ f_{5^i}\le 169^{-1}2^{-2^{i-j}}\qquad (i\ge j).
+\]
+
+Beginning at $i=2s$, require a black barrier at each scale $n=5^i$, as well as a connection to the next barrier. For the connection use a vertical crossing of $[-n,n]\times[0,18n]$. It intersects the top strips of the two barriers in transverse crossings. Four rectangles with three square overlaps suffice, so the combined failure probability for the barrier and connector is at most $11f_n$. If all these events hold, every black path from the origin reaching the first rim belongs to an infinite component. The exceptional probability is at most
+\[
+ \frac{11}{169}\sum_{i\ge2s}2^{-2^{i-j}}
+ \le \frac{11}{169}\sum_{i\ge2s}2^{-(i-j)}\le 2^{-s}.
+\]
+This proves the assertion in both cases.
+\end{proof}
+
+\subsection{From radius to degree}
+Let $P_N$ denote the expression in \eqref{answer} through $n=N$. The total degree of an animal monomial is its volume plus its external boundary, which is exactly the number of sites whose states determine that particular cluster. The empty-root outcome costs one site. Define
+\[
+ L_s=9(6\cdot5^{2s}+1)^2,\qquad N_s=2^s L_s .
+\]
+\begin{theorem}\label{tail}
+For $s\ge1$ and $N\ge N_s$, the absolute mass in \eqref{answer} beyond degree $N$, even before collecting terms of like degree, is at most
+\[
+ 10\sqrt{\varepsilon_s+2^{-s}} .
+\]
+In particular one can take $\alpha=-\log(1-\rho)/(2\log 1250)>0$ in Theorem~\ref{main}.
+\end{theorem}
+\begin{proof}
+Put $z=1-1/N$, $f=A(zp,z(1-p))$ and $g=B(zp,z(1-p))$. The missing mass $F-f$ is the expectation on finite clusters of $1-z^{\cost}$, with $\cost$ the total degree. A cluster in $Q_{3\cdot5^{2s}}$ has cost at most $L_s$ since each occupied vertex contributes at most nine sites. Thus by Lemma~\ref{rad} and $1-z^a\le a/N$,
+\[
+ 0\le F-f,\ G-g\le \eta,\qquad \eta=\varepsilon_s+2^{-s}.
+\]
+In the following calculation $M(f,g)$ means the \emph{first} expression in \eqref{major}, before the simplification when one argument equals one. Its series has nonnegative coefficients in its two arguments. With $w=1-FG$ and $w'=1-fg$, we have $t\le w\le w'\le w+2\eta$. Changing first the denominator and then the numerator gives
+\[
+ 0\le M(F,G)-M(f,g)
+ \le t^{-1/2}-(t+2\eta)^{-1/2}+\sqrt{\eta}\,t^{-1/2}.
+\]
+Here $u^{-1/2}-(u+2\eta)^{-1/2}$ decreases in $u$ and each square root in the numerator changes by at most $\sqrt\eta$. Integrating with the uniform variable $t$ gives at most $(2\sqrt2+2)\sqrt\eta$.
+
+In the nonnegative expansion of the difference, every ordered list of degree $n$ receives the multiplier $1-z^n$. For $n>N$ it is at least $1-e^{-1}>1/2$. This proves the bound. Finally $N_s\le441\cdot1250^s$ and $\varepsilon_s+2^{-s}\le 3(1-\rho)^s$. Choosing $s=\lfloor\log(N/441)/\log 1250\rfloor$ for large $N$ gives the claimed power.
+\end{proof}
+
+\section{Two finite certificates}\label{sec:cert}
+\subsection{Nested rational intervals}
+Write $C_{d,L}$ for the sum defining $C_d$ restricted to animals with $|S|+|\partial_d S|\le L$. For $L\ge1$ let $m_L$ be the smallest power of two at least $L^2$ and put
+\[
+  T_{d,L}=\max_{0\le j<m_L} C_{d,L}(j/m_L),\qquad
+  D_{d,L}=\frac{T_{d,L}}{1+T_{d,L}}.
+\]
+These require at most $2L^2$ evaluations per table. All arithmetic is rational.
+
+\begin{theorem}\label{brackets}
+The intervals $[D_{4,L},1-D_{8,L}]$ are nested and shrink to $\{\pc\}$. For $L\ge L_s$ their width is at most $2(\varepsilon_s+1/m_L)$.
+\end{theorem}
+\begin{proof}
+The tables increase and the grids are nested. The maximum calculation in Theorem~\ref{pair} gives $D_{d,L}\le p_0$ for the corresponding graph. Fix any dyadic $u<p_0$. Once $u$ belongs to the grid, the lower bound $C_{d,L}(u)/(1+C_{d,L}(u))$ on $D_{d,L}$ increases to $u$. Letting $u$ approach $p_0$ proves convergence for each graph without a rectangle estimate.
+
+For the rate take $u=\lfloor m_L p_0\rfloor/m_L$ in the proof only. With $b=(1-u)(1+C_{d,L}(u))$, we have $1-u\le b\le1$. The omitted probability $1-b$ is at most $\varepsilon_s$ by Lemma~\ref{rad} because there is no infinite cluster at this density and every finite cluster of cost exceeding $L$ reaches radius $3\cdot5^{2s}$. Thus
+\[
+ p_0-D_{d,L}\le p_0-u+\frac{(1-u)(1-b)}{b}\le 1/m_L+\varepsilon_s.
+\]
+Add the two inequalities and use matching.
+\end{proof}
+
+In particular $|P_N-\pc|$ is at most the larger distance from $P_N$ to the two rational endpoints. The program \texttt{brackets.py} computes these bounds using integers, scaling each summand by $m_L^{L-1}$. At $L=26$ the resulting interval rounded outwards is $[0.292854,0.863588]$. This is a deliberately small example. Its width illustrates how much is lost by stopping the cluster enumeration early.
+
+\subsection{An integral certificate}
+For an alternative test that needs only \eqref{master} and the two animal tables, proceed as follows. Write $f=A_{\le L}(p,1-p)$ and $g=B_{\le L}(p,1-p)$ for the total-degree truncations of the individual series. Define the rational numbers
+\begin{align}
+ U_L &= \int_0^1 (1-f)(1-g)\dd p,\label{overlap}\\
+ Q_{L,K} &= \frac12+\frac12\sum_{k=0}^{K-1}\sum_{m=1}^K b_k a_m
+             \int_0^1(fg)^k(f^m-g^m)\dd p .\label{rectangle}
+\end{align}
+These integrals denote finite polynomial evaluations by the same factorial rule as before. The products in \eqref{rectangle} retain \emph{all} degrees after truncating the two input tables.
+
+\begin{theorem}\label{certificate}
+For all positive $L,K$,
+\[
+ \left|\pc-Q_{L,K}\right|\le 2U_L^{1/3}+4b_K,\qquad
+ \left|\pc-P_N\right|\le |P_N-Q_{L,K}|+2U_L^{1/3}+4b_K .
+\]
+The first bound tends to zero as both cutoffs tend to infinity. The second tends to zero if in addition $N\to\infty$.
+\end{theorem}
+\begin{proof}
+Put $u=1-f$, $v=1-g$ and $w=u+v-uv$. Except at a possible single point $w\ge1-FG>0$. Consider
+\[
+ D_L=\frac12\left(1+\frac{\sqrt v-\sqrt u}{\sqrt w}\right).
+\]
+It belongs to $[0,1]$ because $w\ge\max(u,v)$. Below $\pc$ we have $v\ge t$, so
+\[
+ 1-D_L\le \sqrt{u/v}\le \sqrt{uv}/t .
+\]
+Indeed $\sqrt w-\sqrt v\le\sqrt u$. Above $\pc$ the analogous estimate for $D_L$ uses $u\ge t$. On $t<r$ bound the error by one, and on $t\ge r$ use Cauchy--Schwarz. For $0<r\le1$ the resulting integrated error is at most
+\[
+ r+\sqrt{U_L}\left(\int_r^1 t^{-2}\dd t\right)^{1/2}
+ \le r+\sqrt{U_L/r}.
+\]
+Take $r=U_L^{1/3}$, or pass to the limit if $U_L=0$.
+
+Expanding $D_L$ as in \eqref{lists}, the contribution in absolute weight from $k\ge K$ is at most $\sum_{k\ge K}b_k/(k+1)=2b_K$ by \eqref{master} and $b_k/(k+1)=2(b_k-b_{k+1})$. The contribution from $m>K$ is at most $2\sum_{m>K}a_m=2b_K$. This yields the first estimate. The triangle inequality gives the second. Finally $U_L\to0$ by dominated convergence since $(1-F)(1-G)=0$ away from $\pc$, and $b_K\to0$. Absolute convergence proved in Section 3 suffices for the assertion about $P_N$.
+\end{proof}
+
+All comparisons in the first estimate can be performed with rational arithmetic by cubing a nonnegative residual. For example, to achieve a prescribed tolerance, double $K$ until $4b_K$ is below half the tolerance and independently increase $L$ until $8U_L$ is below the cube of half the tolerance. Neither test needs a proposed value of $\pc$.
+
+\section{Examples and reproducibility}
+\subsection{Small terms}
+Exchanging the two graphs reverses the sign of the correction to $1/2$ after exchanging $x$ and $y$. With only the empty outcomes $A=y$ and $B=x$, every homogeneous part therefore integrates to zero. The first surviving contribution comes from the singleton in $G_4$. It contributes $xy^4/2$ to the quotient in degree five and hence
+\[
+ \frac14\int_0^1 p(1-p)^4\dd p=\frac1{120}
+\]
+to the answer. The correction in degree nine is negative. Consequently successive raw partial sums need not bracket the answer or move monotonically toward it.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Degree $n$ & $G_4$ outcomes & $G_8$ outcomes & $P_n-P_{n-1}$\\
+\midrule
+5 & 1 & 0 & $1/120$\\
+6 & 0 & 0 & $1/336$\\
+7 & 0 & 0 & $73/26880$\\
+8 & 4 & 0 & $289/53760$\\
+9 & 0 & 1 & $-13/46080$\\
+10 & 12 & 0 & $703/215040$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{A check with a known asymmetric threshold}
+On a rooted infinite binary tree use two independent Bernoulli trials at each vertex. In the first model call a vertex occupied if either trial succeeds at density $p$. In the second call it occupied if both trials fail. Their respective marginal occupation probabilities are $x=1-(1-p)^2$ and $y=(1-p)^2$. For vertex density $t$ the finite-root probability is the least nonnegative solution of
+\[
+ s=1-t+t s^2,
+\]
+by conditioning on the root and using independence of the two descendant trees. Iteration from zero gives $s=\min(1,(1-t)/t)$ for $t>0$. Inserting the two extinction probabilities into the phase indicator of Section 3 gives one exactly when $y>1/2$, and zero when $y<1/2$. Its integral is $1-1/\sqrt2$. This example checks which side of the threshold the transform selects.
+
+\subsection{Enumeration and arithmetic}
+The accompanying program \texttt{series.py} starts with the origin in a queue. At each step it tests one site. A vacant site creates no new tests. An occupied site appends every as yet unseen neighbor in a fixed order. Prune as soon as the number of tested and queued sites exceeds the cutoff. Every tested site is either in the final animal or in its boundary, and every queued site must eventually be tested. Each completed branch gives exactly one outcome, and a finite animal determines a unique branch. Thus this procedure counts with the rooting convention of \eqref{animals}.
+
+To do the root extractions with integers, substitute $(4x,4y)$ before taking the roots. Indeed $4^m a_m=2\binom{2m-2}{m-1}/m$ is twice a Catalan number, and $4^k b_k$ is an integer. Every input monomial has positive degree. It follows that the scaled root coefficients are integral. Solve each square equation successively by total degree, then perform series division by the denominator, whose constant term is one. Divide out $4^n$ when integrating terms of degree $n$.
+
+The independent program \texttt{check.py} grows occupied sets by adding one adjacent site at a time and removing duplicate sets. The union of the set and its boundary grows by inclusion, which justifies pruning in this enumeration too. Through degree 20 it checks both tables and compares the formal root calculation with the binomial expansion in \eqref{lists}. It also checks the orientation on the tree example and enumerates the crossing alternative on small rectangles.
+
+At degree 20 the sum is $8372593528161553/15622444249251840$, about $0.536$. For comparison, Jacobsen \cite[(2)]{Jacobsen} reports a numerical estimate near $0.592746$. The small-degree computation illustrates the algebra. It would be inappropriate to use it as a high-precision estimate. The proof of convergence is analytic, and none of the tabulated values is needed for the theorem.
+
+\subsection{Why a fractional power helps}
+There is a family of exact identities behind \eqref{array}. Replace the quotient there by
+\[
+ H_\lambda(A,B)=\frac{(1-B)^\lambda-(1-A)^\lambda}{(1-AB)^\lambda},
+ \qquad 0<\lambda<1 .
+\]
+Both $1-(1-z)^\lambda$ and $(1-z)^{-\lambda}$ have nonnegative coefficients. The phase indicator is unchanged and the absolute majorant on the probability line, including the factor $1/2$, is now $(1-FG)^{-\lambda}-1/2$. Its integral is at most $1/(1-\lambda)-1/2$ by \eqref{master}. Hence every such exponent gives the same answer in \eqref{answer}, with rational coefficients for rational $\lambda$. At $\lambda=1$ this argument loses integrability. At the other extreme, every fixed coefficient of $H_\lambda$ tends to zero as $\lambda\downarrow0$, so reducing the total absolute bound comes at the cost of moving the correction to higher degrees. The square root balances these considerations and permits the integer arithmetic above.
+
+\subsection*{Authorship}
+Wentao Li proposed the research task. ChatGPT (OpenAI) developed the argument, manuscript and computational checks in response.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{AET} R. K. Akhunzhanov, A. V. Eserkepov and Y. Y. Tarasevich, \emph{Exact percolation probabilities for a square lattice: Site percolation on a plane, cylinder, and torus}, \arx{2204.01517}.
+\bibitem{DT} H. Duminil-Copin and V. Tassion, \emph{A new proof of the sharpness of the phase transition for Bernoulli percolation and the Ising model}, \arx{1502.03050}, version 3, Section 1 and Section 2. See in particular the discussion of site percolation.
+\bibitem{Giraudin} D. Niedbala Giraudin, \emph{Computer-assisted bounds $0.556921\le p_c\le 0.6463$ for site percolation on the square lattice}, preprint, 2026, \href{https://hexagonmath.org/2611.00065v1}{Hexagon 2611.00065v1}.
+\bibitem{GG} A. J. Guttmann and D. S. Gaunt, \emph{On the asymptotic number of lattice animals in bond and site percolation}, J. Phys. A \textbf{11} (1978), 949--953. \href{https://doi.org/10.1088/0305-4470/11/5/024}{doi:10.1088/0305-4470/11/5/024}.
+\bibitem{Jacobsen} J. L. Jacobsen, \emph{Critical points of Potts and O($N$) models from eigenvalue identities in periodic Temperley--Lieb algebras}, \arx{1507.03027}, Sections 1, 6.1 and 7.1.
+\bibitem{Mertens} S. Mertens, \emph{Exact percolation probability on the square lattice}, \arx{2109.12102}, version 2.
+\bibitem{NMW} R. A. Neher, K. Mecke and H. Wagner, \emph{Topological estimation of percolation thresholds}, \arx{0708.3250}, version 3.
+\bibitem{Russo} L. Russo, \emph{On the critical percolation probabilities}, Z. Wahrscheinlichkeitstheorie verw. Gebiete \textbf{56} (1981), 229--237. \href{https://doi.org/10.1007/BF00535742}{doi:10.1007/BF00535742}. Lemma 1, Proposition 1 and Theorem 1.
+\bibitem{Seung} D. Seung, \emph{Formally verified bounds $0.56275\le p_c\le 0.6275$ for site percolation on the square lattice}, preprint, 2026, \href{https://hexagonmath.org/2612.00400v2}{Hexagon 2612.00400v2}.
+\bibitem{SE} M. F. Sykes and J. W. Essam, \emph{Exact critical percolation probabilities for site and bond problems in two dimensions}, J. Math. Phys. \textbf{5} (1964), 1117--1127. \href{https://doi.org/10.1063/1.1704215}{doi:10.1063/1.1704215}.
+\bibitem{Xu} S. Xu, \emph{Two-sided bounds for site percolation on the square lattice}, preprint, 2026, \href{https://hexagonmath.org/2611.01212v3}{Hexagon 2611.01212v3}.
+\end{thebibliography}
+\end{document}

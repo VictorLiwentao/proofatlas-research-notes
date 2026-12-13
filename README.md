@@ -2,9 +2,9 @@
 
 Wentao Li’s working record of attempts on the [ProofAtlas Top 500](https://www.proofatlas.ai/open-problems/). The numbers below follow the December 5, 2026 edition. Each entry gives the question, the progress made and links to the available arguments or checks.
 
-**53 entries** · 38 partial results · 8 candidate proofs · 6 prior results · 1 full counterexample.
+**54 entries** · 38 partial results · 9 candidate proofs · 6 prior results · 1 full counterexample.
 
-**Candidate proofs** · [Binary deletion channel](problems/189/) · [Real Grothendieck constant](problems/241/) · [Curvature on the sphere](problems/259/) · [Kronecker coefficients](problems/292/) · [Planar limit shapes](problems/326/) · [Lieb–Oxford](problems/378/) · [Witsenhausen](problems/380/) · [Kazhdan–Lusztig](problems/421/)
+**Candidate proofs** · [Binary deletion channel](problems/189/) · [Real Grothendieck constant](problems/241/) · [Curvature on the sphere](problems/259/) · [Kronecker coefficients](problems/292/) · [Planar limit shapes](problems/326/) · [Square-lattice site percolation](problems/336/) · [Lieb–Oxford](problems/378/) · [Witsenhausen](problems/380/) · [Kazhdan–Lusztig](problems/421/)
 
 A candidate proof is a manuscript for a stated interpretation of the question. The linked notes explain any limits on that interpretation. The status describes what the linked record establishes. Partial results can include restricted theorems and obstructions to a proposed proof.
 
@@ -99,6 +99,7 @@ The full counterexample is [#495, the Ballier–Stein domino conjecture](problem
 | Problem | Status | Progress |
 |---|---|---|
 | [326 · Realizable limit shapes in the plane](problems/326/) | Candidate proof | [Paper](problems/326/fpp-shapes.pdf) · Countably many radial tests and interpolation theorems for random travel times. |
+| [336 · Square-lattice site percolation](problems/336/) | Candidate proof | [Paper](problems/336/percolation.pdf) · An absolutely convergent series for the threshold from counts of finite connected sets on two lattices. |
 | [387 · p-adic Littlewood conjecture](problems/387/) | Partial progress | Digit-block relations constrain candidate exceptions to the mixed Littlewood conjecture. |
 | [407 · Decidability of conjugacy for shifts of finite type](problems/407/) | Partial progress | Explicit factorizations test changes to edges between two components. The general conjugacy decision problem remains open. |
 | [439 · Strict convexity in planar first-passage percolation](problems/439/) | Prior result | Earlier work implies the listed claim. Three related manuscripts treat flat faces, interfaces and concentration. |
