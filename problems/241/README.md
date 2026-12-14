@@ -2,7 +2,7 @@
 
 **Functional analysis** · December 12, 2026
 
-The exact evaluation of the classical constant remains open. This folder contains a proposed series and a separate result about equality.
+The moment formula gives rational approximations and witnesses converging to the same sharp constant. [Computability was known](https://www.dsteurer.org/paper/grothendieck.pdf). The separate nonattainment argument concerns equality at finite matrix sizes.
 
 ## Can a finite matrix attain the constant?
 
@@ -12,7 +12,7 @@ The new draft argues that for each fixed number of rows there is a strict gap be
 
 ## A moment series for the constant
 
-**Candidate proof for the series interpretation**
+**Rational series with matrix witnesses**
 
 [Paper](grothendieck.pdf) · [LaTeX](grothendieck.tex) · [Proof audit and source comparison](verification.md) · [Coefficient rules](formula.py) · [Tests](verify.py) · [Output](checks.log)
 

@@ -1,3 +1,5 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
 \documentclass[11pt,reqno,oneside]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,xcolor}
@@ -25,10 +27,10 @@
 \title[Packets and bitableaux]{A packet rule and a second tableau\\for Kronecker coefficients}
 \author{Wentao Li}
 \author[ChatGPT (OpenAI)]{ChatGPT (OpenAI)}
-\date{Research draft, December 12, 2026}
+\date{Original draft December 12, 2026 \enspace$\cdot$\enspace Revised December 13, 2026}
 \begin{document}
 \begin{abstract}
-We give a finite counting rule for arbitrary triples of partitions. The objects are three-dimensional tables that can occur as the largest member of a collection whose marked entries admit a specified grouping into packets of prime size. We construct a weight-preserving bijection from all three-dimensional tables to three semistandard tableaux and one such distinguished table. This yields the Schur expansion of the triple Cauchy product without assuming its positivity. On lexicographic bitableaux the construction gives a second recording tableau compatible with Harman and Wilson's bottom crystal. The grouping test is global. It encodes cancellation modulo a prime and can require factorially many tables. We do not obtain a polynomial-time verifier or membership in $\#\mathrm P$.
+We give a finite counting rule for arbitrary triples of partitions. The objects are three-dimensional tables that can occur as the largest member of a collection whose marked entries admit a specified grouping into packets of prime size. We construct a weight-preserving bijection from all three-dimensional tables to three semistandard tableaux and one such distinguished table. This yields the Schur expansion of the triple Cauchy product without assuming its positivity. On lexicographic bitableaux the construction gives a second recording tableau compatible with Harman and Wilson's bottom crystal. A second rule compresses permutations of letters occurring once. It removes the choice of prime and gives a fixed-parameter algorithm in the total multiplicity of nonsingleton letters on two axes. The grouping test is global. It encodes cancellation modulo a prime and can require factorially many tables. We do not obtain a polynomial-time verifier or membership in $\#\mathrm P$.
 \end{abstract}
 \maketitle
 
@@ -105,7 +107,7 @@ where $P_{\rm row}$ denotes ordinary row insertion. For every pair of tableaux $
 The second word $v$ is the row word of the new tableau $P$. Its last letter already distinguishes these examples. We compute the grouping test for them next.
 
 \subsection{Scope}
-The distinction between a counting set and an efficient test is important here. The rule groups equal marks. The proof and implementation use linear elimination over $\F$. Thus modular cancellation is present in recognizing the objects, although each accepted board contributes one. In particular the result does not meet a definition of a positive rule that requires polynomial-time recognition, or one prohibiting cancellation inside the test. See Panova \cite[Problems 5.1 and 5.16]{Pan} and Lauda and Panova \cite[p.~1]{LP}. The latter give polynomially verifiable objects when one partition has two rows. Other related approaches include the spanning families of Amanov and Yeliussizov \cite{AY} and the alternating hook expansions of Campbell \cite{Camp}. Our main construction is the assignment of recording tableaux, which is stronger than taking leading coordinates of a kernel.
+Section~\ref{sec:compress} gives a separate rational rank test on smaller tables. The distinction between a counting set and an efficient test is important here. The rule groups equal marks. The proof and implementation use linear elimination over $\F$. Thus modular cancellation is present in recognizing the objects, although each accepted board contributes one. In particular the result does not meet a definition of a positive rule that requires polynomial-time recognition, or one prohibiting cancellation inside the test. See Panova \cite[Problems 5.1 and 5.16]{Pan} and Lauda and Panova \cite[p.~1]{LP}. The latter give polynomially verifiable objects when one partition has two rows. Other related approaches include the spanning families of Amanov and Yeliussizov \cite{AY} and the alternating hook expansions of Campbell \cite{Camp}. Our main construction is the assignment of recording tableaux, which is stronger than taking leading coordinates of a kernel.
 
 \newpage
 \subsection{A small example}\label{ex}
@@ -335,6 +337,138 @@ An old letter $i$ need only take colors $1,\ldots,i$. The greatest profile of \e
 Recover the input margins by replacing the recorded shape by the tableau's content. Run the insertion of Section~\ref{sec:algorithm} on this fiber and look up the output profile and board. Lemma~\ref{two} gives exactly one source leader. For \eqref{triple} repeat in reverse axis order. For Theorem~\ref{bit}, undo the top recording once. A path from the constant-row tableau to $Q$ in its ordinary tableau crystal then specifies the bottom lowering moves on $T_0$. The crystal isomorphism makes the answer independent of path.
 
 \newpage
+\section{A prime-free count on smaller tables}\label{sec:compress}
+
+The factorial example of Section~\ref{sec:size} has only one table if we
+forget the names of the letters that occur once. This section gives a
+second counting set for all triples. It retains the sign of each relabeling,
+and uses no prime. It changes the labels of the count, so we keep the
+original packets for the recording correspondence.
+
+Call a letter on axis one or two a \emph{singleton} if its prescribed
+multiplicity is one. Let
+\[
+ k=\sum_{\mu_i>1}\mu_i+\sum_{\nu_j>1}\nu_j .
+\]
+On each of these axes replace all singleton letters by a star. A
+\emph{pattern} is the resulting multiset of triples. Discard patterns in
+which a triple with exactly one star occurs more than once.
+For each remaining pattern $P$, sort its triples lexicographically with
+the star first. On each axis independently replace the stars, in order,
+by the increasing list of its singleton letters. Write $B_P$ for this lift.
+
+Let $G$ be the product of the two permutation groups on the singleton
+letters, and $\epsilon$ the product of their signs. For each $P$ define
+the signed column $v_P$ on boards by
+\[
+ v_P(gB_P)=\epsilon(g)\quad(g\in G),\qquad
+ v_P(T)=0\quad\text{off this orbit}.
+\]
+Write $M$ for the integer matrix of all marks, with one row per label and
+one column per board. Form the columns $Mv_P$ in increasing lexicographic
+order of the sorted patterns. Count $P$ once if its column belongs to the
+rational span of the earlier columns, with the empty span equal to zero.
+
+\begin{thm}\label{thm:compressed}
+The number of patterns counted is $g_{\lambda\mu\nu}$. One may return zero
+immediately if $n>0$ and $\lambda_1<n-k$. Otherwise the rule can be
+evaluated in $2^{O(k\log(k+2))}(n+1)^{O(1)}$ bit operations, without listing
+all labeled boards.
+\end{thm}
+
+\begin{proof}
+The case $n=0$ gives one zero column. Suppose $n>0$.
+Over $\mathbb F_p$ for every prime $p>n$, Theorem~\ref{main} identifies
+the nullity of $M$ with $g_{\lambda\mu\nu}$, since each leader contributes
+one dimension. For sufficiently large primes the rank equals the rational
+rank. Indeed, all larger minors vanish over the integers, and some maximal
+nonzero minor stays nonzero away from finitely many primes. The empty
+minor covers rank zero. Thus the rational kernel has the same dimension.
+
+\emph{Alternation.} The singleton letters on a given axis form a final
+interval. In an element of $\ker M$ the coefficients of two boards related
+by swapping adjacent singleton letters are negatives of each other. To
+see this, lower the later letter to the earlier one. If the two occurrences
+have different remaining coordinates, the output has exactly two preimages,
+each contributing one mark. If the coordinates agree, there is just one
+preimage and its coefficient vanishes. Adjacent transpositions generate
+the group on the interval. This proves the sign relation for $G$.
+
+Two boards have the same pattern precisely when related by $G$. Within a
+pattern the stabilizer can permute occurrences of each identical triple
+in the collapsed list. A transposition in a one-star class has negative
+sign and forces zero. In a two-star class it permutes both singleton sets
+together and has positive sign. A zero-star class has no effect. Thus the
+surviving $v_P$ are well defined, and their disjoint supports make them a
+basis of the alternating subspace. This subspace contains $\ker M$.
+The matrix with columns $Mv_P$ therefore has nullity $g_{\lambda\mu\nu}$.
+Counting the columns that do not increase rank gives the asserted rule.
+
+\emph{Why a short first row forces zero.} Suppose a nonzero kernel vector
+exists. Restrict it to a fixed multiset of pairs of first and second
+letters on which its coefficients do not all vanish. This restriction
+still satisfies the third-axis equations. Let $L$ count pairs with two singleton letters. Then $L\ge n-k$. Permuting
+these $L$ pairs simultaneously on the first two axes has sign $+1$.
+Consequently forgetting their identities by merging them into one new
+symbol gives a nonzero vector. Indeed, boards in any one fiber have equal
+coefficients because their third letters on these pairs differ only by
+a permutation. The merge commutes with third-axis moves, counting occurrences.
+
+Treat the third letters as rows and the resulting pair symbols as entries.
+Choose any alphabet order and maximize the row-major multiplicity profile
+in this nonzero vector. Lemma~\ref{twoRows} applies over $\mathbb Q$ by the
+same proof. Fixing the other rows and the combined entries of each adjacent
+pair forces strict columns, as in Section~\ref{sec:fill}. The merged symbol
+occurs $L$ times, hence occupies at least $L$ columns. This proves
+$\lambda_1\ge L\ge n-k$.
+
+\emph{Computing the columns without expanding the orbits.}
+For a label $(a,s,Y)$, try changing one $s-1$ back to $s$ on axis $a$
+of $Y$, taking each distinct source board $T$ once. Its contribution is
+$v_P(T)$ times the number of occurrences in $T$ of the restored triple.
+The multiplicity belongs to the source. The sign can be found by comparing
+the singleton orders with those in the lift, with arbitrary choices
+among tied triples of a surviving pattern.
+
+It suffices to use the following list of rows.
+\begin{itemize}
+\item For moves on axis three, or between two nonsingletons on a compressed
+axis, take the labels produced on each $B_P$. All relabelings commute with
+that move, so omitted rows are signed copies.
+\item A move between singleton letters gives zero on every alternating
+column by the two-preimage argument.
+\item The only remaining move on either compressed axis lowers its first
+singleton to the last nonsingleton, when both exist. Swap each singleton
+in turn into the first singleton position in $B_P$, and use its label
+for this move. Any other relabeling producing that choice differs on the
+left by a permutation fixing the first singleton, which commutes with
+the move. The remaining rows are again signed copies.
+\end{itemize}
+Here the sign of a row copy is common to every column. In particular a
+row omitted from this enumeration either vanishes or follows from a row
+on the list. If $D$ patterns survive, at most $3nD$ rows are needed. The
+number of possible preimages of a label is at most $n$ and each contributes
+at most $n$ marks. Thus the entries have magnitude at most $n^2$.
+
+After the first-row test there are at most $k+1$ third letters and at most
+$k+1$ symbols on each compressed axis. At most $k$ triples differ from
+$(\star,\star,j)$ for some $j$. List just those exceptional triples in
+sorted order. The remaining multiplicities are forced by $\lambda$.
+There are at most $(k+1)^{3k+1}$ lists, including invalid ones. Checking
+margins, forming the required rows and computing their signs take polynomial
+time in the list count and $n+1$. Exact elimination has the same type of
+bound, since the minors have bit length $O(D\log((D+1)(n+1)))$ by the
+determinant expansion. This proves the stated complexity.
+\end{proof}
+
+For $\mu=\nu=(1^n)$ and $\lambda=(n)$ the sole pattern consists of
+$n$ copies of $(\star,\star,1)$. All rows vanish. Thus the count is one
+without writing out the $n!$ boards. For $\lambda=(n-1,1)$ and $n\ge2$ the
+first-row test instead gives zero. These examples distinguish the size
+of an expanded witness from the work of counting. The reduced rule still
+uses signed comparisons, and $k$ can grow with $n$. It does not supply an
+unrestricted polynomial-time membership test.
+
 \section{Worked output and reproducibility}
 Consider the staircase of size six, with $\mu=\nu=\lambda=(3,2,1)$. Here $p=7$. The following table lists all the contributing boards. The last two columns give sizes for one witness per board produced by elimination. Repetitions contribute to the copy count. Each copy has nine marks.
 \[
@@ -357,6 +491,8 @@ The programs accompanying this paper use only integer arithmetic and exact fract
 The second check enumerates the bitableaux for both alphabets of size three and shapes of at most three rows through size five. It checks all fibers, including empty ones, and commutation of the two sets of operators including undefined edges. The third check enumerates piles directly on small inputs, independently of elimination. A fourth checks the three successive recordings in \eqref{triple} on every board for alphabets of size two through degree five and alphabets of sizes $(3,2,2)$ in degrees two through four. These checks illustrate the constructions. The arguments in Sections 2--5 establish the uniform statements.
 
 \smallskip
+The compressed count was checked against symmetric-group characters on all ordered triples through size five, including the empty case, and selected families through size ten. A separate test multiplies the triple Cauchy character by three Vandermonde determinants and extracts strictly dominant coefficients. It agrees with the uncompressed mark-matrix nullities for 678 ordered triples of sizes seven through nine on alphabets of sizes $(2,2,3)$ at both primes 11 and 13.
+
 \noindent\textbf{Provenance.} This draft was produced in Wentao Li's research project. ChatGPT developed the construction, proofs, and checking programs in this session. The bottom crystal and the insertion question are due to Harman and Wilson.
 
 \begin{thebibliography}{9}

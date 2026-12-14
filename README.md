@@ -8,6 +8,8 @@ Wentao Li’s working record of attempts on the [ProofAtlas Top 500](https://www
 
 A candidate proof is a manuscript for a stated interpretation of the question. The linked notes explain any limits on that interpretation. The status describes what the linked record establishes. Partial results can include restricted theorems and obstructions to a proposed proof.
 
+For [#189](problems/189/), [#241](problems/241/), [#336](problems/336/) and [#378](problems/378/), the proposed answers are convergent formulas with error bounds. A series alone does not establish the first evaluation of a constant. The [Lieb–Oxford argument](problems/378/) also constructs laws approaching the bound from below.
+
 The full counterexample is [#495, the Ballier–Stein domino conjecture](problems/495/). Its [paper and Lean development](https://github.com/VictorLiwentao/ballier-stein-domino) have their own repository. See also [Wentao Li’s mathematics catalogue](https://github.com/VictorLiwentao/math).
 
 ## Problems by area
@@ -17,15 +19,15 @@ The full counterexample is [#495, the Ballier–Stein domino conjecture](problem
 | Problem | Status | Progress |
 |---|---|---|
 | [282 · The Word Problem for One-Relation Monoids](problems/282/) | Partial progress | A run comparison decides equality for a restricted family in the monadic case. |
-| [292 · A counting rule for Kronecker coefficients](problems/292/) | Candidate proof | [Paper](problems/292/kronecker.pdf) · A tableau correspondence covers all triples. The grouping test uses modular cancellation. Membership in #P remains open. |
-| [421 · A combinatorial interpretation of Kazhdan–Lusztig polynomials](problems/421/) | Candidate proof | [Research folder](https://github.com/VictorLiwentao/math/tree/main/docs/research-notes/kazhdan-lusztig-polynomials) · [Paper](https://github.com/VictorLiwentao/math/blob/main/docs/research-notes/kazhdan-lusztig-polynomials/masks.pdf) · A nonrecursive mask rule and a [separate canonical basis question](problems/421/canonical-leaves/). |
+| [292 · A counting rule for Kronecker coefficients](problems/292/) | Candidate proof | [Paper](problems/292/kronecker.pdf) · A tableau correspondence and a [prime-free count](problems/292/kronecker.pdf#page=10) cover all triples. Both tests use cancellation. Membership in #P remains open. |
+| [421 · A combinatorial interpretation of Kazhdan–Lusztig polynomials](problems/421/) | Candidate proof | [Research folder](https://github.com/VictorLiwentao/math/tree/main/docs/research-notes/kazhdan-lusztig-polynomials) · [Paper](https://github.com/VictorLiwentao/math/blob/main/docs/research-notes/kazhdan-lusztig-polynomials/masks.pdf) · A comparison with [Henriksson’s earlier rule](https://doi.org/10.5281/zenodo.24988323) and a [separate canonical basis question](problems/421/canonical-leaves/). |
 
 ### Analysis & PDE
 
 | Problem | Status | Progress |
 |---|---|---|
 | [202 · Banach-Mazur Rotation Problem](problems/202/) | Partial progress | An orbit criterion tests compact distortions of Hilbert norms. The unrestricted rotation problem remains open. |
-| [241 · The real Grothendieck constant](problems/241/) | Candidate proof | [Series](problems/241/grothendieck.pdf) · [Finite nonattainment](problems/241/nonattainment/) · The exact evaluation remains open. |
+| [241 · The real Grothendieck constant](problems/241/) | Candidate proof | [Series](problems/241/grothendieck.pdf) · [Finite nonattainment](problems/241/nonattainment/) · Rational witnesses and an error bound. Computability was already known. |
 | [330 · The balanced trilinear Hilbert transform](problems/330/) | Prior result | The listed L⁴ estimate follows from earlier bounds. |
 | [463 · Stone-Weierstrass Problem for C*-Algebras (Pure States and Zero)](problems/463/) | Partial progress | Reductions through prime quotients and support projections isolate an obstruction. See also [outer cyclic actions](problems/463/outer-actions/). |
 | [475 · Hot Spots Conjecture for Convex Planar Domains](problems/475/) | Prior result | Two preprints on nonsmooth planar domains cover the strict hot-spots statement for bounded convex planar domains, including eigenvalue multiplicity. |
@@ -35,7 +37,7 @@ The full counterexample is [#495, the Ballier–Stein domino conjecture](problem
 
 | Problem | Status | Progress |
 |---|---|---|
-| [380 · Witsenhausen’s two-controller problem](problems/380/) | Candidate proof | [Paper and Lean development](https://github.com/VictorLiwentao/witsenhausen-counterexample) · A limit formula gives the cost and selects policies at ties. |
+| [380 · Witsenhausen’s two-controller problem](problems/380/) | Candidate proof | [Paper and Lean development](https://github.com/VictorLiwentao/witsenhausen-counterexample) · The [two-action theorem](https://github.com/VictorLiwentao/witsenhausen-counterexample/blob/main/verification/Controls.lean) checks optimality in the original Gaussian model, including ties. |
 
 ### Combinatorics & discrete geometry
 
@@ -61,7 +63,7 @@ The full counterexample is [#495, the Ballier–Stein domino conjecture](problem
 
 | Problem | Status | Progress |
 |---|---|---|
-| [189 · Capacity of the binary deletion channel](problems/189/) | Candidate proof | [Paper](problems/189/deletion.pdf) · An explicit series for every deletion probability and a uniqueness argument for the optimal stationary input. |
+| [189 · Capacity of the binary deletion channel](problems/189/) | Candidate proof | [Paper](problems/189/deletion.pdf) · A single update per length gives a capacity series. The paper also argues that the optimal stationary input is unique. |
 | [294 · Computability of the Shannon Capacity of Finite Graphs](problems/294/) | Partial progress | A type-class reduction relates Shannon capacity to finite symmetry problems. See also [five related papers](problems/294/zero-error/). |
 
 ### Geometry & topology
@@ -100,7 +102,7 @@ The full counterexample is [#495, the Ballier–Stein domino conjecture](problem
 | Problem | Status | Progress |
 |---|---|---|
 | [326 · Realizable limit shapes in the plane](problems/326/) | Candidate proof | [Paper](problems/326/fpp-shapes.pdf) · Countably many radial tests and interpolation theorems for random travel times. |
-| [336 · Square-lattice site percolation](problems/336/) | Candidate proof | [Paper](problems/336/percolation.pdf) · An absolutely convergent series for the threshold from counts of finite connected sets on two lattices. |
+| [336 · Square-lattice site percolation](problems/336/) | Candidate proof | [Paper](problems/336/percolation.pdf) · A series from two lattice counts with an absolute tail bound. No improved numerical estimate is claimed. |
 | [387 · p-adic Littlewood conjecture](problems/387/) | Partial progress | Digit-block relations constrain candidate exceptions to the mixed Littlewood conjecture. |
 | [407 · Decidability of conjugacy for shifts of finite type](problems/407/) | Partial progress | Explicit factorizations test changes to edges between two components. The general conjugacy decision problem remains open. |
 | [439 · Strict convexity in planar first-passage percolation](problems/439/) | Prior result | Earlier work implies the listed claim. Three related manuscripts treat flat faces, interfaces and concentration. |

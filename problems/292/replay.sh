@@ -15,3 +15,5 @@ run_check correspondence.py triple.log
 python3 demo.py 3,2,1 3,2,1 3,2,1 >build/demo.log
 diff -u demo.log build/demo.log
 echo "The staircase example matched demo.log"
+run_check test_compress.py compressed.log
+run_check alternant.py alternant.log

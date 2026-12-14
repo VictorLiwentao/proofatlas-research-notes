@@ -33,7 +33,7 @@ Its integral is $2p_c-1$. Expanding the square roots turns the integral into a s
 
 ## What this answers
 
-The [listed question](verification.md#target) asks for an exact value. The manuscript takes an explicit series with a proved tail bound as an answer. Every coefficient is computed from finite sets without using $p_c$, an estimated exponent or a numerical root. The paper also gives nested rational intervals converging to the same value.
+The [listed question](verification.md#target) asks for an exact value. The paper derives a rational series with a bound on the absolute tail, including before opposite signs are combined. Every coefficient is computed from finite sets without using $p_c$, an estimated exponent or a numerical root. The paper also gives nested rational intervals converging to the same value.
 
 The interpretation matters. Classical methods already permit approximation in principle. The paper gives no elementary closed form or improved numerical estimate. At degree 26 the [partial sum](coefficients.txt) is about $0.541$ and the [certified interval](brackets.txt) is still very wide. The familiar estimate near $0.592746$ comes from earlier numerical work. The catalogue label records a proposed answer under the series interpretation. No claim of priority, formal verification or acceptance by ProofAtlas is made.
 

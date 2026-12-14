@@ -1,0 +1,14 @@
+n=0: 1 triples, 1 surviving patterns, 1 selected
+n=1: 1 triples, 1 surviving patterns, 1 selected
+n=2: 8 triples, 6 surviving patterns, 4 selected
+n=3: 27 triples, 44 surviving patterns, 11 selected
+n=4: 125 triples, 670 surviving patterns, 43 selected
+n=5: 343 triples, 9626 surviving patterns, 149 selected
+n=6: 99 triples with at most 3 nonsingleton occurrences per compressed axis
+n=7: 135 triples with at most 3 nonsingleton occurrences per compressed axis
+n=8: 88 triples with at most 2 nonsingleton occurrences per compressed axis
+n=9: 120 triples with at most 2 nonsingleton occurrences per compressed axis
+n=10: 168 triples with at most 2 nonsingleton occurrences per compressed axis
+n=8: 8! boards reduced to one pattern, both third margins passed
+n=20: 20! boards reduced to one pattern, both third margins passed
+n=100: 100! boards reduced to one pattern, both third margins passed

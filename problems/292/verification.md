@@ -24,6 +24,15 @@ The record asks the reader for a concrete family of objects counted without subt
 - **Second tableau.** The two previously balanced axes give a subset of the bottom-highest bitableaux by sorting. Equality follows from the first two recordings and ordinary Cauchy, compared with the skew-word decomposition. Applying the last recording on a bottom-highest bitableau and retaining ordinary insertion of the original bottom word gives the full map. The inverse uses the saved output profile and the ordinary bottom crystal component.
 - **Shortcut.** A letter in row r of a semistandard tableau is at least r. Since the leading profile of every nonzero pile has this property, dropping recolorings that increase a letter cannot alter any leading position. This applies to every linear combination arising during collision resolution.
 
+## Prime-free count and size of the test
+
+The [second rule](kronecker.pdf#page=10) computes the nullity over the rationals. For a fixed integer mark matrix, its rank agrees with its modular rank outside finitely many primes by the maximal-minor criterion. The count therefore follows from the first theorem. Individual leaders need not agree.
+
+* Swapping adjacent singleton letters negates a kernel coefficient. A fixed point of this swap forces zero. A repeated pair of stars allows a simultaneous swap on both axes, whose two signs multiply to one.
+* The first-row obstruction uses a fixed multiset of first and second letters. All permutations of the double-singleton pairs preserve the coefficients. Merging those pairs into one symbol is injective on the invariant subspace over the rationals. The two-row argument forces strict columns, hence at most one copy of this symbol per column.
+* For a move from a singleton to a nonsingleton, the implementation brings each possible singleton into the first singleton position. For each inverse move, the restored **source** multiplicity determines the entry. The sign is computed by comparing the two lists of singleton names with their orders in the lift.
+* The compressed matrix has at most $3nD$ rows for $D$ surviving patterns. The parameter bound controls the number of patterns once the first-row obstruction has been applied. The algorithm uses signed rational elimination. No claim of a cancellation-free or unrestricted polynomial-time test follows. The reduction is a statement about this rule, with no priority claim for tractability in this regime.
+
 ## Exact tests
 
 The scripts were run with Python 3.12.14. The two primes for each size are separate test cases. Counts of inputs below include these repeated sizes.
@@ -34,6 +43,8 @@ The scripts were run with Python 3.12.14. The two primes for each size are separ
 | [crystal.py](crystal.py) · [log](full.log) | 30,642 bitableau and prime inputs for three-letter alphabets, shapes of at most three rows through n=5. Checks weights, distinct labeled outputs, all 62,286 pair and shape cases including zero fibers, bottom operators, and 490,272 commutation squares including missing arrows. |
 | [direct.py](direct.py) · [log](direct.log) | Enumerates piles directly on 29 tiny instances, checks dual witnesses when the label set is small, and verifies 256 ordered pairs under board addition. |
 | [correspondence.py](correspondence.py) · [log](triple.log) | 4,379 board and prime inputs across the entire three-stage map. Alphabet sizes (2,2,2) through n=5 with two primes, and (3,2,2) for n=2,3,4 with one prime. Tests both injectivity and equality with the full target set. |
+| [test_compress.py](test_compress.py) · [log](compressed.log) | Checks the compressed rule against characters on 505 triples through size five including the empty case, plus 610 triples in sizes six to ten. Checks the two factorial examples at sizes 8, 20 and 100. |
+| [alternant.py](alternant.py) · [log](alternant.log) | Compares the original mark nullity with three Vandermonde extractions on alphabets (2,2,3). All 678 triples of sizes 7 to 9 at both primes 11 and 13 agree. This tests counts only. |
 | [demo.py](demo.py) · [log](demo.log) | Constructs and checks grouping witnesses for the five accepted boards in the staircase example, including each label count. |
 
 These are finite regression tests. The written proof carries the general quantifiers. The independent character computation checks the counts, while the scripts share the board generator and some helper functions. Neither the tests nor this audit constitute independent peer review.

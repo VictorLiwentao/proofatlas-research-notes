@@ -2,6 +2,8 @@
 
 December 11, 2026 · Review of the written arguments and replay of the supplied checks
 
+**December 13 update.** This review records the earlier drafts. See the [comparison with Henriksson’s December 8 proposals](../problems/421/) and the [revised Lean proof and benchmark comparison](../problems/380/). The December 11 running-time proposal is outside the current Witsenhausen theorem.
+
 **Conclusion.** Both drafts address the general parameters of their respective questions. I found no decisive counterexample or fatal gap in the core arguments on this pass. I would describe #421 as a proposed general solution to the stated nonrecursive counting problem and #380 as a proposed exact limit representation with quantitative approximation guarantees. Neither result has independent confirmation here.
 
 The [December 5 ProofAtlas file](https://www.proofatlas.ai/data/open-problems/top500-v36-status-4.json) lists #421 as open with solved subcases and #380 as open. This edition predates both drafts. It contains no assessment of either submission.

@@ -24,9 +24,9 @@ The argument predicts the same limiting pattern frequencies for every reliable c
 
 ## Scope
 
-The [listed question](verification.md#target) asks for the exact function. This entry takes an absolutely convergent series with explicit coefficients and a proved error bound as an answer. Classical results already imply computability through finite optimizations. The distinction here is the specific recursion, its connection to the stationary source and the constraints it imposes on all good codes. The tables grow exponentially. The draft supplies neither an elementary closed form nor a practical improvement to numerical estimates.
+The [listed question](verification.md#target) asks for the exact function. The theorem represents that function by a uniformly and absolutely convergent series with an explicit error bound. Classical results already imply computability through finite optimizations. The distinction here is the specific recursion, its connection to the stationary source and the constraints it imposes on all good codes. The tables grow exponentially. The draft supplies neither an elementary closed form nor a practical improvement to numerical estimates.
 
-The manuscript is a proposed solution under that interpretation. The finite tests do not certify the infinite arguments. There is no Lean verification or claim of priority or external acceptance.
+Whether this representation resolves the traditional evaluation question depends on what form of answer is required. The finite tests do not certify the infinite arguments. There is no Lean verification or claim of priority or external acceptance.
 
 ## Reproduce
 
