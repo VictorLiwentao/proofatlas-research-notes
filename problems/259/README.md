@@ -2,7 +2,7 @@
 
 **Wentao Li and ChatGPT (OpenAI)** · Research draft · December 12, 2026
 
-[Paper](nirenberg.pdf) · [Lean project](https://github.com/VictorLiwentao/nirenberg-sphere) · [Main theorem in Lean](https://github.com/VictorLiwentao/nirenberg-sphere/blob/main/ProofAtlas/Nirenberg/Original.lean#L33) · [LaTeX](paper.tex) · [Verification and source comparison](verification.md) · [Exact checks](verify.py) · [Output](checks.log)
+[Paper](nirenberg.pdf) · [Lean project](https://github.com/VictorLiwentao/nirenberg-problem) · [Main theorem in Lean](https://github.com/VictorLiwentao/nirenberg-problem/blob/main/ProofAtlas/Nirenberg/Original.lean#L33) · [LaTeX](paper.tex) · [Verification and source comparison](verification.md) · [Exact checks](verify.py) · [Output](checks.log)
 
 The Nirenberg problem asks which smooth functions on the unit sphere are Gauss curvatures after multiplying the round metric by a smooth positive function. The coordinates of the sphere are fixed.
 
@@ -21,7 +21,7 @@ Theorem 1.2 explains a difficulty in using truncated data. Even a strictly negat
 | 7–9 | Sharp interpolation cost and the Sobolev threshold |
 | 9–10 | Exact small-matrix and positive Rayleigh checks |
 
-The [paper-to-Lean guide](https://github.com/VictorLiwentao/nirenberg-sphere/blob/main/docs/259.md) connects the spectral criterion and the geometric conclusion to the formal proof. The spectral sequence is very large. No finite decision procedure for arbitrary smooth input is claimed.
+The [paper-to-Lean guide](https://github.com/VictorLiwentao/nirenberg-problem/blob/main/docs/259.md) connects the spectral criterion and the geometric conclusion to the formal proof. The spectral sequence is very large. No finite decision procedure for arbitrary smooth input is claimed.
 
 The draft and check script were developed by ChatGPT in response to Wentao Li’s research request. The byline follows the convention used in the project. External assessment and any determination of priority are separate from the derivation here.
 

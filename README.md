@@ -70,7 +70,7 @@ The full counterexample is [#495, the Ballier–Stein domino conjecture](problem
 
 | Problem | Status | Progress |
 |---|---|---|
-| [259 · The Nirenberg problem on the two-sphere](problems/259/) | Candidate proof | [Paper](problems/259/nirenberg.pdf) · [Lean project](https://github.com/VictorLiwentao/nirenberg-sphere) · A spectral limit tests prescribed curvature. The test is infinite. |
+| [259 · The Nirenberg problem on the two-sphere](problems/259/) | Candidate proof | [Paper](problems/259/nirenberg.pdf) · [Lean project](https://github.com/VictorLiwentao/nirenberg-problem) · A spectral limit tests prescribed curvature. The test is infinite. |
 | [487 · Remeslennikov's Profinite Rigidity Conjecture for Free Groups](problems/487/) | Partial progress | A finite metabelian quotient rules out the three-power relation family as candidates for absolute profinite rigidity counterexamples. |
 | [495 · Ballier-Stein conjecture on decidable domino problems](problems/495/) | Full counterexample | A two-generator group has a decidable domino problem and finite subgroups of unbounded order. The linked repository contains the paper and Lean formalization. |
 
@@ -87,7 +87,7 @@ The full counterexample is [#495, the Ballier–Stein domino conjecture](problem
 | Problem | Status | Progress |
 |---|---|---|
 | [323 · Finiteness of central configurations for the n-body problem, n >= 4](problems/323/) | Partial progress | Projective lines and collision orders give restrictions on possible families of central configurations. |
-| [378 · The optimal Lieb–Oxford constant](problems/378/) | Candidate proof | [Paper](problems/378/lieb-oxford.pdf) · [Lean project](https://github.com/VictorLiwentao/lieb-oxford-constant) · An explicit series pairs universal estimates with an optimality construction. |
+| [378 · The optimal Lieb–Oxford constant](problems/378/) | Candidate proof | [Paper](problems/378/lieb-oxford.pdf) · [Lean project](https://github.com/VictorLiwentao/lieb-oxford) · An explicit series pairs universal estimates with an optimality construction. |
 
 ### Number theory & arithmetic geometry
 
