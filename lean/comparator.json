@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ProofAtlas.Checkpoints.localization",
+    "ProofAtlas.Checkpoints.momentEstimate",
+    "ProofAtlas.Checkpoints.curvature",
+    "ProofAtlas.Checkpoints.radialMinimum",
+    "ProofAtlas.Checkpoints.transfer"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
