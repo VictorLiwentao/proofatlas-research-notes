@@ -12,44 +12,49 @@ noncomputable section
 namespace ProofAtlas.FPP.Lattice
 namespace Explore
 
-theorem pair_law (ν ρ : ProbabilityMeasure ℝ≥0) :
-    HasLaw (fun p : Environment × Environment ↦ fun e ↦ (p.1 e, p.2 e))
-      (draws (ν.toMeasure.prod ρ.toMeasure)) ((field ν).prod (field ρ)) := by
-  let P : Bool → Measure ℝ≥0 := fun i ↦ if i then ν.toMeasure else ρ.toMeasure
+theorem draws_pair_law {A : Type*} [MeasurableSpace A] (ν ρ : ProbabilityMeasure A) :
+    HasLaw (fun p : (Bond → A) × (Bond → A) ↦ fun e ↦ (p.1 e, p.2 e))
+      (draws (ν.toMeasure.prod ρ.toMeasure)) ((draws ν.toMeasure).prod (draws ρ.toMeasure)) := by
+  let P : Bool → Measure A := fun i ↦ if i then ν.toMeasure else ρ.toMeasure
   have hp : ∀ i, IsProbabilityMeasure (P i) := by
     intro i
     cases i <;> simp only [P, Bool.false_eq_true, ↓reduceIte] <;> infer_instance
   let M := Measure.infinitePi fun e : Bool × Bond ↦ P e.1
   let N := Measure.infinitePi fun e : Bond × Bool ↦ P e.2
-  let X : (Bool × Bond → ℝ≥0) → Environment × Environment :=
+  let X : (Bool × Bond → A) → (Bond → A) × (Bond → A) :=
     fun u ↦ (fun e ↦ u (true, e), fun e ↦ u (false,e))
-  let Y : (Bool × Bond → ℝ≥0) → (Bond → ℝ≥0 × ℝ≥0) :=
+  let Y : (Bool × Bond → A) → (Bond → A × A) :=
     fun u e ↦ (u (true,e), u (false,e))
-  have hx : M.map X = (field ν).prod (field ρ) := by
-    change M.map ((fun f : Bool → Environment ↦ (f true, f false)) ∘
-      (MeasurableEquiv.curry Bool Bond ℝ≥0)) = _
+  have hx : M.map X = (draws ν.toMeasure).prod (draws ρ.toMeasure) := by
+    change M.map ((fun f : Bool → (Bond → A) ↦ (f true, f false)) ∘
+      (MeasurableEquiv.curry Bool Bond A)) = _
     rw [← Measure.map_map (by fun_prop) (by fun_prop)]
     unfold M
     rw [Measure.infinitePi_map_curry (fun i (_ : Bond) ↦ P i),
       Measure.infinitePi_map_eval_prod (by decide : true ≠ false)]
     rfl
   have hy : M.map Y = draws (ν.toMeasure.prod ρ.toMeasure) := by
-    let T : (Bool × Bond → ℝ≥0) → (Bond × Bool → ℝ≥0) := fun u p ↦ u (p.2,p.1)
+    let T : (Bool × Bond → A) → (Bond × Bool → A) := fun u p ↦ u (p.2,p.1)
     have ht : M.map T = N := Measure.map_infinitePi_infinitePi_of_inj
       (P := fun p : Bool × Bond ↦ P p.1) (Equiv.prodComm Bond Bool).injective
-    let v := fun f : Bond → Bool → ℝ≥0 ↦ fun e ↦ (f e true, f e false)
-    change M.map (v ∘ (MeasurableEquiv.curry Bond Bool ℝ≥0) ∘ T) = _
+    let v := fun f : Bond → Bool → A ↦ fun e ↦ (f e true, f e false)
+    change M.map (v ∘ (MeasurableEquiv.curry Bond Bool A) ∘ T) = _
     rw [← Measure.map_map (by unfold v; fun_prop) (by unfold T; fun_prop),
       ← Measure.map_map (by fun_prop) (by unfold T; fun_prop), ht]
     unfold N v
     rw [Measure.infinitePi_map_curry (fun (_ : Bond) i ↦ P i),
-      Measure.infinitePi_map_pi _ (f := fun _ (u : Bool → ℝ≥0) ↦ (u true, u false))
+      Measure.infinitePi_map_pi _ (f := fun _ (u : Bool → A) ↦ (u true, u false))
         (by intros; fun_prop)]
     simp_rw [Measure.infinitePi_map_eval_prod (by decide : true ≠ false)]
     rfl
   refine ⟨by fun_prop, ?_⟩
   rw [← hx, Measure.map_map (by fun_prop) (by unfold X; fun_prop)]
   exact hy
+
+theorem pair_law (ν ρ : ProbabilityMeasure ℝ≥0) :
+    HasLaw (fun p : Environment × Environment ↦ fun e ↦ (p.1 e, p.2 e))
+      (draws (ν.toMeasure.prod ρ.toMeasure)) ((field ν).prod (field ρ)) :=
+  draws_pair_law ν ρ
 
 def overlay (ν ρ : ProbabilityMeasure ℝ≥0) : ProbabilityMeasure ℝ≥0 :=
   ⟨(ν.toMeasure.prod ρ.toMeasure).map (fun a ↦ min a.1 a.2),

@@ -185,13 +185,13 @@ theorem window_error (ν : normalizedLaws) (hx : 0 < radius x) (k : ℕ) :
 
 /-- An executable choice of common minimum radius, independent of the law. -/
 def windowStart (ε : ℚ) (hε : 0 < ε) : ℕ :=
-  ⌊2 * 1458 * (↑(firstLevel (ε/2) (by positivity) + 1 : ℕ) : ℚ) / ε⌋₊ + 1
+  ⌊2 * 1458 * (↑(firstLevel (ε/2) (half_pos hε) + 1 : ℕ) : ℚ) / ε⌋₊ + 1
 
 theorem windowStart_spec (ε : ℚ) (hε : 0 < ε) (ν : normalizedLaws)
     (hx : windowStart ε hε ≤ radius x) :
-    let n := firstLevel (ε/2) (by positivity) + 1
+    let n := firstLevel (ε/2) (half_pos hε) + 1
     (finiteMean (radius x + n + 2) x ν - timeConstant ν x) / radius x < (ε : ℝ) := by
-  let k := firstLevel (ε/2) (by positivity)
+  let k := firstLevel (ε/2) (half_pos hε)
   have hx' : 0 < radius x := (Nat.succ_pos _).trans_le hx
   have hk : (errorRat k : ℝ) < (ε : ℝ) / 2 := by
     exact_mod_cast firstLevel_spec (ε/2) (by positivity)

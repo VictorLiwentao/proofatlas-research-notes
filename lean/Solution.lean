@@ -63,4 +63,20 @@ alias profileRate := Nirenberg.Spectral.Series.profile_rate
 alias phaseThreshold := FPP.Lattice.positive_iff_subcritical
 alias uniqueLimitShape := FPP.Lattice.exists_unique_limitShape
 
+alias exactIntegrals := Nirenberg.Harmonic.Exact.gaunt_eq
+alias algebraicConstants := Nirenberg.Harmonic.Exact.gaunt_algebraic
+alias affineMatrix := Nirenberg.Arithmetic.matrix_affine
+alias finiteObstructions := Nirenberg.finite_obstructions
+alias principalMinors := Nirenberg.prescribable_iff_minors
+alias allCutoffs := Nirenberg.Interpolation.exact_match
+alias prescribedConstant := Nirenberg.Interpolation.prescribed_constant
+alias interpolationCost := Nirenberg.Interpolation.interpolation_cost
+alias sharpTopology := Nirenberg.Interpolation.sharp_topology
+
+alias polarDistance := FPP.Lattice.polar_distance_bound
+alias finiteBox := FPP.Lattice.windowStart_spec
+alias modulus := FPP.Lattice.computed_modulus
+alias finiteLawContinuity := FPP.Lattice.labelled_lipschitz
+alias upperDimension := FPP.Lattice.dimH_radialData_le
+
 end ProofAtlas.Checkpoints

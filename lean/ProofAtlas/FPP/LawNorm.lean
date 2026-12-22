@@ -77,4 +77,67 @@ theorem exists_unique_limitShape (ν : AdmissibleLaw) :
   refine ⟨limitShape ν, ⟨limitShape_compact ν, ae_limitShape ν⟩, ?_⟩
   exact fun _ h ↦ ((normalized_limit.shape_iff ν h.1).mp h.2).symm
 
+theorem travel_integrable_admissible (ν : AdmissibleLaw) (z : Vertex) :
+    Integrable (travel z) (field ν.val) :=
+  ⟨(travel_measurable _).aestronglyMeasurable,
+    hasFiniteIntegral_iff_ofNNReal.mpr (lt_top_iff_ne_top.mpr
+      (rawMean_finite ν.property.1 (ν.property.2.trans_le bondThreshold_le_one) z))⟩
+
+theorem travel_integral_admissible (ν : AdmissibleLaw) (z : Vertex) :
+    (∫ w, travel z w ∂field ν.val) = (rawMean ν.val z).toReal := by
+  rw [integral_eq_lintegral_of_nonneg_ae (Eventually.of_forall (travel_nonneg z))
+    (travel_measurable z).aestronglyMeasurable]
+  simp [travel, rawMean]
+
+theorem lawTime_le_integral (ν : AdmissibleLaw) (z : Vertex) :
+    lawTime ν (point z) ≤ ∫ w, travel z w ∂field ν.val := by
+  let c := momentScale ν.val
+  have hp : 0 < c := momentScale_pos ν.property.1 (ν.property.2.trans_le bondThreshold_le_one)
+  have he : ν.val = scale (unitLaw ν).val c :=
+    (scale_normalize ν.property.1 (ν.property.2.trans_le bondThreshold_le_one)).symm
+  rw [travel_integral_admissible, he, rawMean_scale _ hp, ENNReal.toReal_mul,
+    ENNReal.coe_toReal, lawTime, planeTime_point]
+  exact mul_le_mul_of_nonneg_left (timeConstant_le_meanTime _ _) (NNReal.coe_nonneg _)
+
+theorem lawTime_eq_inf (ν : AdmissibleLaw) (z : Vertex) :
+    lawTime ν (point z) =
+      sInf ((fun n : ℕ ↦ (∫ w, travel (n • z) w ∂field ν.val) / n) '' Ici 1) := by
+  have hb : BddBelow ((fun n : ℕ ↦ (∫ w, travel (n • z) w ∂field ν.val) / n) '' Ici 1) := by
+    refine ⟨0, ?_⟩
+    rintro _ ⟨n,_,rfl⟩
+    simp only [travel_integral_admissible]
+    positivity
+  apply le_antisymm
+  · apply le_csInf ((nonempty_Ici).image _)
+    rintro _ ⟨n, hn, rfl⟩
+    have hp := Nat.cast_pos (α := ℝ) |>.mpr (show 0 < n from hn)
+    rw [le_div_iff₀ hp, mul_comm, ← abs_of_pos hp, ← lawTime_smul, ← point_nsmul]
+    exact lawTime_le_integral ν _
+  · apply ge_of_tendsto (tendsto_lawTime ν z)
+    filter_upwards [eventually_ge_atTop 1] with n hn
+    rw [← travel_integral_admissible]
+    exact csInf_le hb (mem_image_of_mem _ hn)
+
+theorem tendsto_lawTime_L1 (ν : AdmissibleLaw) (z : Vertex) :
+    Tendsto (fun n : ℕ ↦ ∫ w, |travel (n • z) w / (n : ℝ) - lawTime ν (point z)| ∂field ν.val)
+      atTop (𝓝 0) := by
+  let c := momentScale ν.val
+  have hp : 0 < c := momentScale_pos ν.property.1 (ν.property.2.trans_le bondThreshold_le_one)
+  have h : Measurable (fun x : ℝ≥0 ↦ c*x) := by fun_prop
+  have he : ν.val = scale (unitLaw ν).val c :=
+    (scale_normalize ν.property.1 (ν.property.2.trans_le bondThreshold_le_one)).symm
+  have hl := field_law h (scale_law (unitLaw ν).val c).hasLaw
+  rw [← he] at hl
+  have ht := (tendsto_travel_L1 (unitLaw ν) z).const_mul (c : ℝ)
+  rw [mul_zero] at ht
+  apply ht.congr
+  intro n
+  have hm : Measurable (fun w ↦ |travel (n • z) w / (n : ℝ) - lawTime ν (point z)|) :=
+    by fun_prop
+  rw [← hl.integral_comp hm.aestronglyMeasurable, ← integral_const_mul]
+  apply integral_congr_ae
+  filter_upwards with w
+  simp only [Function.comp_def, travel, passageTime_scale hp, NNReal.coe_mul,
+    lawTime, planeTime_point, mul_div_assoc, c, ← mul_sub, abs_mul, abs_of_nonneg (NNReal.coe_nonneg _)]
+
 end ProofAtlas.FPP.Lattice

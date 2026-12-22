@@ -35,8 +35,9 @@ sources:
 status:
   scope: >-
     All three original questions, including Theorem 1.1 of each draft,
-    Theorem 1.2 and Corollary 7.1 of the Lieb–Oxford draft. The guides
-    track the separate interpolation results in the other two drafts.
+    Theorem 1.2 and Corollary 7.1 of the Lieb–Oxford draft, Theorems
+    1.2 and 5.1 and Corollary 6.2 of the Nirenberg draft. For the
+    first-passage dimension theorem the upper bound is proved.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -126,4 +127,44 @@ alignment:
     - source: "Problem 326, almost sure existence and uniqueness"
       lean: ProofAtlas.FPP.Lattice.exists_unique_limitShape
       module: ProofAtlas.FPP.LawNorm
+      status: proved
+    - source: "Problem 259, Theorem 1.2"
+      lean: ProofAtlas.Nirenberg.Interpolation.interpolation_cost
+      module: ProofAtlas.Nirenberg.Exact
+      status: proved
+    - source: "Problem 259, Theorem 5.1"
+      lean: ProofAtlas.Nirenberg.finite_obstructions
+      module: ProofAtlas.Nirenberg.Obstructions
+      status: proved
+    - source: "Problem 259, Corollary 6.2"
+      lean: ProofAtlas.Nirenberg.Interpolation.sharp_topology
+      module: ProofAtlas.Nirenberg.SharpTopology
+      status: proved
+    - source: "Problem 259, fixed algebraic triple coefficients"
+      lean: ProofAtlas.Nirenberg.Harmonic.Exact.gaunt_eq
+      module: ProofAtlas.Nirenberg.RationalModes
+      status: proved
+    - source: "Problem 259, finite principal minor tests"
+      lean: ProofAtlas.Nirenberg.prescribable_iff_minors
+      module: ProofAtlas.Nirenberg.Arithmetic
+      status: proved
+    - source: "Problem 326, distance to the polar family, equation (4.3)"
+      lean: ProofAtlas.FPP.Lattice.polar_distance_bound
+      module: ProofAtlas.FPP.PolarDistance
+      status: proved
+    - source: "Problem 326, Corollary 4.2"
+      lean: ProofAtlas.FPP.Lattice.windowStart_spec
+      module: ProofAtlas.FPP.FiniteBox
+      status: proved
+    - source: "Problem 326, Corollary 4.3"
+      lean: ProofAtlas.FPP.Lattice.computed_modulus
+      module: ProofAtlas.FPP.Modulus
+      status: proved
+    - source: "Problem 326, Lemma 6.1"
+      lean: ProofAtlas.FPP.Lattice.labelled_lipschitz
+      module: ProofAtlas.FPP.LabelLip
+      status: proved
+    - source: "Problem 326, upper bound in Theorem 1.2"
+      lean: ProofAtlas.FPP.Lattice.dimH_radialData_le
+      module: ProofAtlas.FPP.Dimension
       status: proved

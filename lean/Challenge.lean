@@ -1,3 +1,9 @@
+import ProofAtlas.Nirenberg.Arithmetic
+import ProofAtlas.Nirenberg.SharpTopology
+import ProofAtlas.FPP.FiniteBox
+import ProofAtlas.FPP.Modulus
+import ProofAtlas.FPP.PolarDistance
+import ProofAtlas.FPP.Dimension
 import ProofAtlas.FPP.LawNorm
 import ProofAtlas.Nirenberg.Original
 import ProofAtlas.Nirenberg.ProfileRate
@@ -407,5 +413,101 @@ open FPP FPP.Lattice in
 theorem uniqueLimitShape (ν : AdmissibleLaw) :
     ∃! K : Set Plane, IsCompact K ∧ ∀ᵐ w ∂field ν.val, ShapeInclusions K w :=
   exists_unique_limitShape ν
+
+open Nirenberg.Harmonic in
+theorem exactIntegrals (i p q : Mode) :
+    gaunt i p q = (Exact.triple i p q:ℝ) /
+      (Real.sqrt (Exact.square i) * Real.sqrt (Exact.square p) * Real.sqrt (Exact.square q)) :=
+  Exact.gaunt_eq i p q
+
+open Nirenberg.Harmonic in
+theorem algebraicConstants (i p q : Mode) : IsAlgebraic ℚ (gaunt i p q) :=
+  Exact.gaunt_algebraic i p q
+
+open Nirenberg Nirenberg.Harmonic Nirenberg.Spectral.Series in
+theorem affineMatrix (n : ℕ) (K : Sphere → ℝ) (x y : Arithmetic.Row n) :
+    (table gaunt (coefficient K) n).testMatrix n x y =
+      Arithmetic.fixed n x y + ∑ i, Arithmetic.linear n i x y * coefficient K (incl i) :=
+  Arithmetic.matrix_affine n K x y
+
+open Nirenberg Nirenberg.Surface Nirenberg.Spectral Nirenberg.Spectral.Series in
+theorem finiteObstructions {K : Sphere → ℝ} {b B : ℝ} (hK : Smooth K) (hb : 0 < b)
+    (hB : max 1 (Real.sqrt (pairing K K)) ≤ B) :
+    b ≤ beta K ↔
+      ∀ t : ℚ, 0 < t → (t:ℝ) < b → ∀ n : ℕ, 64 * testC b B t ^ 2 ≤ n →
+        (t:ℝ) - 10^21 * testC b B t ^ 8 * Coherent.harmonic n / n ≤ spectralScore K n :=
+  finite_obstructions hK hb hB
+
+open Nirenberg Nirenberg.Surface Nirenberg.Spectral in
+theorem principalMinors {K : Sphere → ℝ} {B : ℝ} (hK : Smooth K)
+    (hB : max 1 (Real.sqrt (pairing K K)) ≤ B) :
+    Prescribable K ↔
+      ∃ j : ℕ, let b := 1 / ((j:ℝ)+1)
+        ∀ t : ℚ, 0 < t → (t:ℝ) < b → ∀ n : ℕ, 64 * testC b B t ^ 2 ≤ n →
+          let r := (t:ℝ) - 10^21 * testC b B t ^ 8 * Coherent.harmonic n / n
+          0 < r → ¬ PositiveMinors (shiftedTest K n r) :=
+  prescribable_iff_minors hK hB
+
+open Nirenberg Nirenberg.Interpolation in
+theorem allCutoffs {K : Sphere → ℝ} {b : ℝ} (hK : Smooth K) (hb : 0 < b) (L : ℕ) :
+    ∃ F v, Match K b L F v :=
+  exact_match hK hb L
+
+open Nirenberg Nirenberg.Interpolation in
+theorem prescribedConstant {K : Sphere → ℝ} {b c : ℝ} (hK : Smooth K) (hb : 0 < b)
+    (hbc : b < c) (hc : ∀ s, K s < c^2) :
+    ∃ B R : ℝ, 0 < B ∧ 0 < R ∧ ∀ᶠ L in atTop, ∃ F v, Match K b L F v ∧
+      roundNorm F ≤ B * L ∧ ∀ s, |v s - c| ≤ R / (L:ℝ) :=
+  prescribed_constant hK hb hbc hc
+
+open Nirenberg Nirenberg.Interpolation in
+theorem interpolationCost {K : Sphere → ℝ} {b : ℝ} (hK : Smooth K) (hb : 0 < b) :
+    (∀ L : ℕ, (costs K b L).Nonempty) ∧
+    (b ≤ beta K → Tendsto (cost K b) atTop (𝓝 (roundNorm K))) ∧
+    (beta K < b → ∃ A B : ℝ, 0 < A ∧ 0 < B ∧ ∀ᶠ L in atTop,
+      A * L ≤ cost K b L ∧ cost K b L ≤ B * L) :=
+  interpolation_cost hK hb
+
+open Nirenberg Nirenberg.Interpolation in
+theorem sharpTopology {b : ℝ} (hb : 0 < b) :
+    (∀ K, ∀ hK : Smooth K, negative zero_le_one hK ∈ closure (atFloor zero_le_one b) ↔
+      ∃ v, Solves K v ∧ ∀ q, b ≤ v q) ∧
+    (∀ s, ∀ hs : 1 < s, closure (atFloor (zero_le_one.trans hs.le) b) = Set.univ) :=
+  sharp_topology hb
+
+open FPP FPP.Lattice in
+theorem polarDistance {c : ℝ≥0} (K : Set Plane) (hc : 0 < c) (k : ℕ) :
+    |budgetDistance K c - polygonDistance K c k| ≤ (c : ℝ) * errorRat k :=
+  polar_distance_bound K hc k
+
+open FPP FPP.Lattice in
+theorem finiteBox {x : Vertex} (ε : ℚ) (hε : 0 < ε) (ν : normalizedLaws)
+    (hx : windowStart ε hε ≤ radius x) :
+    let n := firstLevel (ε/2) (half_pos hε) + 1
+    (finiteMean (radius x + n + 2) x ν - timeConstant ν x) / radius x < (ε : ℝ) :=
+  windowStart_spec ε hε ν hx
+
+open FPP FPP.Lattice ProbabilityTheory in
+theorem modulus {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    {ν ρ : normalizedLaws} {X Y : Ω → ℝ≥0} {t : ℝ≥0}
+    (hX : Measurable X) (hY : Measurable Y)
+    (hlX : HasLaw X ν.val P) (hlY : HasLaw Y ρ.val P)
+    (hpr : P {ξ | (t : ℝ) < |(X ξ : ℝ) - Y ξ|} ≤ t)
+    (ε : ℚ) (hε : 0 < ε) (ht : (t : ℝ) ≤ (couplingTolerance ε hε : ℝ)) (x : Direction) :
+    |planeTime ν x.val - planeTime ρ x.val| < (ε : ℝ) :=
+  computed_modulus hX hY hlX hlY hpr ε hε ht x
+
+open FPP FPP.Lattice in
+theorem finiteLawContinuity {M b : ℝ} {a ρ : ℝ≥0}
+    (hM : 0 < M) (hb : 0 < b) (ha : 0 < a) (hρ : ρ < bondThreshold) :
+    ∃ C : ℝ, 0 < C ∧ ∀ {k : ℕ} (ν ν' : AdmissibleLaw) (u v : LabelData k),
+      LabelPatch M b a ρ ν u → LabelPatch M b a ρ ν' v → ∀ x : Plane,
+        |lawTime ν x - lawTime ν' x| ≤ C * dist u v * ‖x‖ :=
+  labelled_lipschitz hM hb ha hρ
+
+open FPP.Lattice MeasureTheory.Measure in
+theorem upperDimension {d : ℕ} (k : ℕ) (S : Fin d → ℝ) :
+    dimH (radialData k S) ≤ min (d:ℝ≥0∞) ((2*k-1:ℕ):ℝ≥0∞) :=
+  dimH_radialData_le k S
 
 end ProofAtlas.Checkpoints

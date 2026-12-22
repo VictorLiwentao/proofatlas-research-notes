@@ -2,13 +2,13 @@
 
 This directory tracks the [three manuscripts and their archived checks](https://github.com/VictorLiwentao/proofatlas-research-notes/tree/80a4dcf191c5ddde409642495ace6a82e4e6af53/problems).
 The three original questions are formalized here. The guides distinguish
-the main theorems from further claims in the drafts. Some of the additional
-interpolation results still require proofs.
+the main theorems from further claims in the drafts. The interpolation and infinite-support
+claims in §§6–8 of #326 still require further work.
 
 | Draft | Paper-to-Lean map | Verified scope in this revision |
 |---|---|---|
-| #259 | [Geometry and analysis](docs/259.md) · [Finite Hermite matrices](docs/spectral.md) | [The original question](ProofAtlas/Nirenberg/Original.lean) and [Theorem 1.1](ProofAtlas/Nirenberg/Main.lean), including the spectral limit and attainment. |
-| #326 | [Radial tests](docs/326.md) · [Passage times](docs/detours.md) · [Almost sure convergence](docs/almostsure.md) | [The original question and Theorem 1.1](ProofAtlas/FPP/Occurrence.lean), including optimal moment and attainment. The additional interpolation results remain open. |
+| #259 | [Geometry and analysis](docs/259.md) · [Finite Hermite matrices](docs/spectral.md) | [The original question](ProofAtlas/Nirenberg/Original.lean) and [Theorem 1.1](ProofAtlas/Nirenberg/Main.lean), including the spectral limit and attainment. [Theorem 1.2 and Corollary 6.2](docs/sharp-topology.md) and [Theorem 5.1](docs/effective-259.md). |
+| #326 | [Radial tests](docs/326.md) · [Passage times](docs/detours.md) · [Almost sure convergence](docs/almostsure.md) | [The original question and Theorem 1.1](ProofAtlas/FPP/Occurrence.lean), including optimal moment and attainment. The [upper dimension bound](docs/finite-dimension.md) is also proved. |
 | #378 | [Main proof](docs/378.md) · [Localization](docs/localization.md) · [Particle transfer](docs/transfer.md) · [Grid encoding](docs/encoding.md) | [The sharp constant and Theorem 1.1](ProofAtlas/LiebOxford/Sharp.lean), [Theorem 1.2](ProofAtlas/LiebOxford/ParticleReduction.lean) and [Corollary 7.1](ProofAtlas/LiebOxford/FixedUniform.lean). |
 
 ## Which smooth functions are Gauss curvatures?
@@ -25,6 +25,13 @@ Subtract n times the squared H⁻¹ norm of those coefficients and take
 the positive part. These scores converge. A metric of curvature K exists
 exactly when the limit is positive. In that case the limit is the
 greatest possible minimum of $e^{-u}$ and a metric attains it.
+
+[Exact arithmetic](docs/effective-259.md) gives a rational algorithm for
+the spherical integrals before normalization and a proof of algebraicity
+for the fixed coefficients. The separate [interpolation theorem](ProofAtlas/Nirenberg/Exact.lean)
+shows that every finite cutoff can be matched at every positive floor.
+For a floor above the optimum, the least L² norm of a match grows linearly
+with the cutoff.
 
 ## Which planar first-passage shapes occur?
 

@@ -116,3 +116,23 @@ For details of the full compactness argument see [the main mapping](259.md). The
 2. [Orders.lean](../ProofAtlas/Nirenberg/Orders.lean) uses the derivative recursion to prove `Sobolev.algebra` at every integer order k ≥ 2 and `smooth_orders` for smooth inputs. [Exponential.lean](../ProofAtlas/Nirenberg/Exponential.lean) bounds the polynomial (1 + 2Pₙv/n)ⁿ in Hᵏ whenever v has the corresponding coefficient bounds. `expPoly_limit` proves convergence to exp(2v) given uniform convergence of the projections. [Bootstrap.lean](../ProofAtlas/Nirenberg/Bootstrap.lean) passes the bounds to K exp(2v) by dominated convergence. Each nonconstant coefficient of the equation then gains two derivatives. `Harmonic.bootstrap` gives finite Sobolev sums bounded at all orders.
 3. [SmoothLimit.lean](../ProofAtlas/Nirenberg/SmoothLimit.lean) proves `Sobolev.smooth_of_all_orders` by differentiating the uniform limits of rotation derivatives. [Strong.lean](../ProofAtlas/Nirenberg/Strong.lean) supplies convergence in H¹. [Closure.lean](../ProofAtlas/Nirenberg/Closure.lean) proves `metric_compactness` and `beta_attained`.
 4. [SpectralLower.lean](../ProofAtlas/Nirenberg/SpectralLower.lean) proves `Series.eventual_lower`. [Main.lean](../ProofAtlas/Nirenberg/Main.lean) identifies the matrix in `Series.spectralScore_eq`, derives `frequent_floor` by compactness and proves `eventual_upper`. The conjunction `spectral_characterization` includes convergence to β(K), the equivalence between prescription and strict positivity of β(K), and attainment when positive.
+
+### Low frequencies of the perturbations in §6
+
+The proof of the interpolation estimate uses polynomial masks and a finite harmonic calculation. These results are in `ProofAtlas.Nirenberg.Interpolation`. For an axial coordinate u, set b = 1−u² and W = Tₙ(u), where Tₙ is the Chebyshev polynomial of the first kind. The choice of mask b¹⁶ replaces the smooth cutoff at the poles. The estimate needed in the fixed point argument has a fixed inverse power of n. The argument here does not claim arbitrary inverse powers for this fixed polynomial mask.
+
+| Paper step | Formal proof |
+| --- | --- |
+| (6.1), restriction to a single axis | [Chebyshev.lean](../ProofAtlas/Nirenberg/Chebyshev.lean) proves `Axis.wave_mem`, `Axis.wave_bound`, `Axis.wave_grad` and `Axis.wave_lap`. In particular ΔW = −n²W − uTₙ′(u). |
+| Transfer of derivatives to the test polynomial | [WaveCalculus.lean](../ProofAtlas/Nirenberg/WaveCalculus.lean) proves `grad_parts`, `Axis.mask_grad` and `Axis.mask_lap`. [WaveTransfer.lean](../ProofAtlas/Nirenberg/WaveTransfer.lean) gives `Axis.transfer_identity`. Pairing bʳ⁺¹W against (Δ+n²)φ is the same as pairing bʳW against a first-order operator on φ of degree at most deg φ + 2. |
+| Low-mode decay | [WaveNorm.lean](../ProofAtlas/Nirenberg/WaveNorm.lean) proves `sup_band`, `mul_band`, `lap_band` and `Axis.cross_band`. In [WaveResolvent.lean](../ProofAtlas/Nirenberg/WaveResolvent.lean), `resolvent` explicitly inverts Δ+n² on the low-degree subspace. Iterating the transfer gives `Axis.wave_low`. If deg φ ≤ m, r ≤ 16 and n ≥ 2(m+2r+1), the absolute pairing of bʳW with φ is at most (5000/n)ʳ times its L² norm. |
+| Low modes of a squared wave | [WaveCurvature.lean](../ProofAtlas/Nirenberg/WaveCurvature.lean) proves `curvature_mul_val`, `Axis.curvature_mask_val` and `Axis.ripple_eq`. For any amplitude A the exact identity Q(AW) = W² Q(A) − n²A² − A²uT₂ₙ′(u)/4 isolates the doubled frequency. With A = b¹⁶a, Q(A) = b³²(Q(a)−32a²). Thus the term containing the polynomial derivative also has enough mask powers for the transfer. |
+| Combining the frequencies | [WaveMixed.lean](../ProofAtlas/Nirenberg/WaveMixed.lean) transfers the derivatives in the mixed term to the lower-frequency input and the test. [WaveIncrement.lean](../ProofAtlas/Nirenberg/WaveIncrement.lean) proves `Axis.abs_ripple` and `increment`. These apply first to a constant, then to a constant plus the first wave. |
+
+In `increment`, take v and a of degrees at most m and d, respectively, and let P denote projection through degree L. For n ≥ 2(m+2d+L+160), the L² norm of
+
+$$
+P\left(Q(v+AW/n)-Q(v)+A^2-\frac{Q(A)}{2n^2}\right)
+$$
+
+is at most $100\cdot 5000^{16}(\|v\|_2+\|a\|_2)\|a\|_2/n^3$, where these norms are L² norms. The correction Q(A)/2 agrees with the numerator in the paper by the product rule. This bound uses polynomial amplitudes a. The full interpolation argument separately estimates the truncated amplitudes and constructs the correction.
