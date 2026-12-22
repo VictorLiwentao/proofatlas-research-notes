@@ -2,7 +2,7 @@
 
 [Lean source](../ProofAtlas/Nirenberg/Spectral.lean) · [Paper](../../problems/259/paper.tex)
 
-Names in the first table are in `ProofAtlas.Nirenberg.Spectral`. The spectral limit and geometric equivalence remain open in this development.
+Names in the first table are in `ProofAtlas.Nirenberg.Spectral`. Theorem 1.1 is `Spectral.Series.spectral_characterization` in [Main.lean](../ProofAtlas/Nirenberg/Main.lean). See the final sections below for the steps relating the finite calculations to the geometric problem.
 
 | Paper | Lean declarations | What is proved |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ This argument avoids a Gaussian integral for the point selection step. It does n
 * `Coherent.coeff_tail`, `Coherent.power_bound` and `Coherent.moment_error` bound each recurrence error through order eight by the squared vector norm. The bounds on the second, fourth, sixth and eighth normalized moments obtained successively are 2, 7, 36 and 253. `Coherent.state_eighth` gives the last bound for the actual quadrature.
 * `Coherent.product_coordinate` computes a coordinate marginal of the product vector. `Coherent.cutoff_budget` proves that the sum of the truncation indices fits in n³. `Coherent.restricted_product` shows that restricting to the admissible total degree preserves the norm and all quadrature weights.
 
-The resulting estimate addresses the growing-dimensional translation step for the limit argument. It does not establish the specific Gaussian density approximation of Lemma 4.2 or the constants and starting index of Proposition 4.3.
+The finite argument bypasses the Gaussian density approximation of Lemma 4.2. That auxiliary approximation is not a dependency of the proof. The final rate theorem recovers the constants and starting index of Proposition 4.3.
 
 ### Mixed noise moment and the lower bound
 
@@ -47,7 +47,7 @@ $$
 253(1+D)(C+5)^3(C+2h(n))/n .
 $$
 
-This applies unconditionally to the finite tables in the stated range of dimensions, n and translations. To recover the lower limit in the paper one still needs a uniform bound on D for translates of projected realizing profiles. In particular, that step requires the product estimate of Lemma 4.1 and control of the projection error. Computing D at a single level cannot justify the limit.
+This applies unconditionally to the finite tables in the stated range of dimensions, n and translations. The uniform bound on D for translates of projected realizing profiles comes from multiplication estimates and control of the projection error.
 
 ### Separating multiplication estimates from the residual
 
@@ -59,7 +59,7 @@ The polarizations `Data.vProduct` and `Data.rProduct` symmetrize the two quadrat
 * the same pairing from H² × H¹ to H¹,
 * the curvature pairing from H² × H¹ to H⁻¹.
 
-The scalar input coordinate is included. Write E for `Data.centerError`, the squared H⁻¹ error at the translated center. `Data.curvature_product` bounds the squared variation between any two inputs. `Data.residualScale_le` then gives D ≤ 216P + 2n²E whenever the squared strong norm of the center is at most C. Finally, `Data.lower_via_products` substitutes this bound in the inequality for ρₙ for all n ≥ max(4096,2C). The theorem makes no estimate of the operator norms for actual spherical harmonics. Uniform control of P and n²E is the remaining analytic step on this side of the limit.
+The scalar input coordinate is included. Write E for `Data.centerError`, the squared H⁻¹ error at the translated center. `Data.curvature_product` bounds the squared variation between any two inputs. `Data.residualScale_le` then gives D ≤ 216P + 2n²E whenever the squared strong norm of the center is at most C. Finally, `Data.lower_via_products` substitutes this bound in the inequality for ρₙ for all n ≥ max(4096,2C). The sphere estimates below give uniform control of P and n²E.
 
 ### Projection and the lower limit
 
@@ -79,7 +79,7 @@ The arrays in this argument are supplied as numerical data. For the sphere `Harm
 
 [Upper.lean](../ProofAtlas/Nirenberg/Upper.lean) reverses the transformation from a finite node to a finitely supported harmonic profile. Under the degree support rule, `Series.score_identity` shows that the subtracted sum is n times the **full** squared H⁻¹ error against the projection of the target. At a positive level `Series.select` finds such a profile with a pointwise score at least the spectral score. The estimate uses the uncompressed polynomial and the actual shifted eigenvalue.
 
-For a positive threshold exceeded infinitely often, `Series.select_subseq` extracts a strictly increasing sequence of levels and profiles with scalar rewards above the threshold. Its last implication records exactly where the geometric energy inequality is needed. If the fourth power of each selected reward is bounded by three times the squared dual curvature norm, the curvatures converge to the unprojected target in H⁻¹. [Coercivity.lean](../ProofAtlas/Nirenberg/Coercivity.lean) relates that bound to the two test identities and cubic estimate. For the geometric specialization see the next section. Compactness up to a smooth metric remains open.
+For a positive threshold exceeded infinitely often, `Series.select_subseq` extracts a strictly increasing sequence of levels and profiles with scalar rewards above the threshold. Its last implication records exactly where the geometric energy inequality is needed. If the fourth power of each selected reward is bounded by three times the squared dual curvature norm, the curvatures converge to the unprojected target in H⁻¹. [Coercivity.lean](../ProofAtlas/Nirenberg/Coercivity.lean) relates that bound to the two test identities and cubic estimate. For the geometric specialization and compactness up to a smooth metric see the following sections.
 
 ### Geometric interpretation of the spectral tables
 
@@ -101,3 +101,18 @@ The following steps supply the uniform bound on P used in the lower limit. The n
 * [Derivatives.lean](../ProofAtlas/Nirenberg/Derivatives.lean) establishes the exact recursion `normSq_succ`. The squared Hᵏ⁺¹ norm is the sum of the squared Hᵏ norms of the polynomial and its three infinitesimal rotations. [Multiplication.lean](../ProofAtlas/Nirenberg/Multiplication.lean) uses Leibniz's rule and this recursion. `strong_weak` bounds H² × H¹ → H¹ by 3328 and `strong_strong` bounds H² × H² → H² by 43264.
 * [Polar.lean](../ProofAtlas/Nirenberg/Polar.lean) proves `polar_bound` for the bilinear curvature expression fg + fΔg + gΔf − Δ(fg)/2. Testing against p transfers the weak derivative term to fp. The resulting bound from H² × H¹ to H⁻¹ is 53248. The maximizing dual test can be taken in the finite harmonic space.
 * [TablePairings.lean](../ProofAtlas/Nirenberg/TablePairings.lean) identifies both finite products in `Spectral.Series.vPair_real` and `rPair_real`. [GauntBound.lean](../ProofAtlas/Nirenberg/GauntBound.lean) proves `products_gaunt_le` for every positive n, including the scalar coordinate. `products_gaunt` supplies the exact eventual bound required by `profile_lower`.
+
+### The explicit lower rate of Proposition 4.3
+
+[ProfileRate.lean](../ProofAtlas/Nirenberg/ProfileRate.lean) proves `Spectral.Series.profile_rate`. Assume a smooth w with curvature K for the profile a²+w², C ≥ 1 and squared H² norm of w at most C²−a². For every n ≥ 64C² the positive part of the shifted top eigenvalue is at least a² − 10²¹ C⁸ h(n)/n. The construction works independently of a bound on the L² norm of K.
+
+For n < 4096 the asserted right side is nonpositive. For larger n, `Coherent.harmonic_eight` gives h(n) ≥ 8 by grouping dyadic ranges. Set D = C² and use P = 53248(2+2×43264)(2+2×3328). The sharper profile estimate `Data.profile_min` retains D⁴ in the numerator. The projection contribution to the squared center error is at most 32PD⁴/n² by `center_rate`. Thus `Data.scale_rate` bounds the residual scale by 280P. In `loss_bound` the inequalities D+5 ≤ 6D and D+2h ≤ 17Dh/8 suffice to obtain the stated constant. The formalization proves the necessary multiplication estimates with different intermediate constants from the paper.
+
+### Compactness and Theorem 1.1
+
+For details of the full compactness argument see [the main mapping](259.md). The following are the stages using the Sobolev estimates in this note.
+
+1. [WeakEquation.lean](../ProofAtlas/Nirenberg/WeakEquation.lean) gives `Family.h2_limit`. [ContinuousLimit.lean](../ProofAtlas/Nirenberg/ContinuousLimit.lean) gives a continuous limit of the logarithmic factors in `Family.continuous_limit`, with the elliptic equation in each harmonic mode.
+2. [Orders.lean](../ProofAtlas/Nirenberg/Orders.lean) uses the derivative recursion to prove `Sobolev.algebra` at every integer order k ≥ 2 and `smooth_orders` for smooth inputs. [Exponential.lean](../ProofAtlas/Nirenberg/Exponential.lean) bounds the polynomial (1 + 2Pₙv/n)ⁿ in Hᵏ whenever v has the corresponding coefficient bounds. `expPoly_limit` proves convergence to exp(2v) given uniform convergence of the projections. [Bootstrap.lean](../ProofAtlas/Nirenberg/Bootstrap.lean) passes the bounds to K exp(2v) by dominated convergence. Each nonconstant coefficient of the equation then gains two derivatives. `Harmonic.bootstrap` gives finite Sobolev sums bounded at all orders.
+3. [SmoothLimit.lean](../ProofAtlas/Nirenberg/SmoothLimit.lean) proves `Sobolev.smooth_of_all_orders` by differentiating the uniform limits of rotation derivatives. [Strong.lean](../ProofAtlas/Nirenberg/Strong.lean) supplies convergence in H¹. [Closure.lean](../ProofAtlas/Nirenberg/Closure.lean) proves `metric_compactness` and `beta_attained`.
+4. [SpectralLower.lean](../ProofAtlas/Nirenberg/SpectralLower.lean) proves `Series.eventual_lower`. [Main.lean](../ProofAtlas/Nirenberg/Main.lean) identifies the matrix in `Series.spectralScore_eq`, derives `frequent_floor` by compactness and proves `eventual_upper`. The conjunction `spectral_characterization` includes convergence to β(K), the equivalence between prescription and strict positivity of β(K), and attainment when positive.

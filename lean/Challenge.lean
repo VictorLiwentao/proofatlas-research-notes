@@ -1,3 +1,6 @@
+import ProofAtlas.FPP.LawNorm
+import ProofAtlas.Nirenberg.Original
+import ProofAtlas.Nirenberg.ProfileRate
 import ProofAtlas.FPP.Computed
 import ProofAtlas.FPP.Occurrence
 import ProofAtlas.LiebOxford.FixedUniform
@@ -343,5 +346,66 @@ open Nirenberg Nirenberg.Spectral.Series in
 theorem spectralLower {K : Sphere → ℝ} (hK : Smooth K) :
     beta K ≤ liminf (spectralScore K) atTop :=
   beta_le_liminf hK
+
+open scoped ContDiff
+
+open Nirenberg in
+theorem smoothness (f : Sphere → ℝ) :
+    Smooth f ↔ ∀ c : Bool, ContDiff ℝ ∞ (f ∘ chart c) :=
+  smooth_iff_contDiff f
+
+open Nirenberg Nirenberg.Harmonic Nirenberg.Spectral Nirenberg.Spectral.Series in
+theorem nirenbergProblem {K : Sphere → ℝ} (hK : ∀ c : Bool, ContDiff ℝ ∞ (K ∘ chart c)) :
+    (∃ u : Sphere → ℝ, (∀ c : Bool, ContDiff ℝ ∞ (u ∘ chart c)) ∧
+      ∀ c : Bool, ∀ p : Plane, gauss (fun q =>
+        Real.exp (2 * u (chart c q)) * 4 / (1 + q.1^2 + q.2^2)^2) p = K (chart c p)) ↔
+    ∃ b : ℝ, 0 < b ∧ Tendsto (fun n : ℕ =>
+      max 0 (largest ((table gaunt (coefficient K) n).testMatrix_hermitian n) -
+        (n : ℝ) * ∑ i ∈ modes (4*n), coefficient K i ^ 2 / (1 + eigen i))) atTop (𝓝 b) :=
+  nirenberg hK
+
+open Nirenberg Nirenberg.Spectral.Series in
+theorem bestMetric {K : Sphere → ℝ} (hK : ∀ c : Bool, ContDiff ℝ ∞ (K ∘ chart c)) :
+    Tendsto (spectralScore K) atTop (𝓝 (beta K)) ∧
+    (0 < beta K → IsGreatest
+      {m | ∃ u : Sphere → ℝ, Realizes K u ∧ m = sInf (Set.range fun s => Real.exp (-u s))}
+      (beta K)) :=
+  optimal_floor hK
+
+open Nirenberg Nirenberg.Spectral.Series in
+theorem spectralLimit {K : Sphere → ℝ} (hK : Smooth K) :
+    Tendsto (spectralScore K) atTop (𝓝 (beta K)) ∧
+    (Prescribable K ↔ 0 < beta K) ∧
+    (0 < beta K → ∃ v, Solves K v ∧ minimum v = beta K) :=
+  spectral_characterization hK
+
+open Nirenberg Nirenberg.Harmonic in
+theorem metricCompactness {K : Sphere → ℝ} {F w : ℕ → Sphere → ℝ} {b : ℝ}
+    (hK : Smooth K) (hw : ∀ n, Solves (F n) (w n))
+    (hb : 0 < b) (hf : ∀ n s, b ≤ w n s)
+    (ht : Tendsto (fun n => dualSq (coefficient (F n) - coefficient K)) atTop (𝓝 0)) :
+    ∃ v, Solves K v ∧ (∀ s, b ≤ v s) ∧
+      (∀ t : ℝ, 0 < t → (∀ᶠ n in atTop, ∀ s, t ≤ w n s) → ∀ s, t ≤ v s) ∧
+      ∃ φ : ℕ → ℕ, StrictMono φ ∧
+        Tendsto (fun n => h1Sq (coefficient (logFactor (w (φ n))) - coefficient (logFactor v)))
+          atTop (𝓝 0) :=
+  metric_compactness hK hw hb hf ht
+
+open Nirenberg Nirenberg.Harmonic Nirenberg.Spectral Nirenberg.Spectral.Series in
+theorem profileRate {n : ℕ} {a C : ℝ} {w K : Sphere → ℝ}
+    (hw : Smooth w) (he : ∀ c p, Nirenberg.R a w c p = K (chart c p))
+    (hC : 1 ≤ C) (hb : H2Bound (coefficient w) (C^2-a^2)) (hn : 64*C^2 ≤ n) :
+    a^2 - 10^21 * C^8 * Coherent.harmonic n / n ≤ score gaunt (coefficient K) n :=
+  profile_rate hw he hC hb hn
+
+open FPP FPP.Lattice in
+theorem phaseThreshold (ν : normalizedLaws) :
+    0 < timeConstant ν east ↔ ν.val {0} < bondThreshold :=
+  positive_iff_subcritical ν
+
+open FPP FPP.Lattice in
+theorem uniqueLimitShape (ν : AdmissibleLaw) :
+    ∃! K : Set Plane, IsCompact K ∧ ∀ᵐ w ∂field ν.val, ShapeInclusions K w :=
+  exists_unique_limitShape ν
 
 end ProofAtlas.Checkpoints

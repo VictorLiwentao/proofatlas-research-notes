@@ -5,7 +5,7 @@ project:
   name: Lean verification of three ProofAtlas research drafts
   description: >-
     The sharp Lieb–Oxford constant as a series with a finite error bound,
-    a radial criterion for planar first-passage shapes and work toward
+    a radial criterion for planar first-passage shapes and
     a spectral criterion for prescribed Gauss curvature.
   authors: [Wentao Li]
   responsible_maintainers: [Wentao Li]
@@ -34,10 +34,9 @@ sources:
 
 status:
   scope: >-
-    The original sharp-constant question and Theorems 1.1 and 1.2 of
-    the Lieb–Oxford draft, its Corollary 7.1 and Theorem 1.1 of the
-    first-passage draft. See the accompanying maps for the curvature
-    argument and for the separate interpolation claims.
+    All three original questions, including Theorem 1.1 of each draft,
+    Theorem 1.2 and Corollary 7.1 of the Lieb–Oxford draft. The guides
+    track the separate interpolation results in the other two drafts.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -54,7 +53,10 @@ fidelity:
   divergences: >-
     In the localization proof, ball layers give a nonnegative representation of
     the Coulomb kernel. Measurable transfers reduce the count directly on laws.
-    The Nirenberg sample criterion is separate from the proposed spectral formula.
+    The curvature proof uses a finite extension of the Hermite matrices
+    before compression and derives smoothness by spherical harmonics.
+    The passage-time proof derives the positivity threshold and almost sure
+    shape theorem for the given laws within Lean.
 
 review:
   status: self-assessed
@@ -104,4 +106,24 @@ alignment:
     - source: "Problem 259, lower bound in Theorem 1.1"
       lean: ProofAtlas.Nirenberg.Spectral.Series.beta_le_liminf
       module: ProofAtlas.Nirenberg.SpectralLower
+      status: proved
+    - source: "Problem 259, geometric statement of Theorem 1.1"
+      lean: ProofAtlas.Nirenberg.nirenberg
+      module: ProofAtlas.Nirenberg.Original
+      status: proved
+    - source: "Problem 259, optimal reciprocal dilation and attainment"
+      lean: ProofAtlas.Nirenberg.optimal_floor
+      module: ProofAtlas.Nirenberg.Original
+      status: proved
+    - source: "Problem 259, spectral characterization and convergence"
+      lean: ProofAtlas.Nirenberg.Spectral.Series.spectral_characterization
+      module: ProofAtlas.Nirenberg.Main
+      status: proved
+    - source: "Problem 326, positivity threshold in section 2"
+      lean: ProofAtlas.FPP.Lattice.positive_iff_subcritical
+      module: ProofAtlas.FPP.Sharpness
+      status: proved
+    - source: "Problem 326, almost sure existence and uniqueness"
+      lean: ProofAtlas.FPP.Lattice.exists_unique_limitShape
+      module: ProofAtlas.FPP.LawNorm
       status: proved

@@ -115,7 +115,7 @@ end Law
 def ValidConstant (C : ℝ) : Prop :=
   ∀ N : ℕ, 0 < N → ∀ L : Law N, -C * (densityMoment L.ρ).toReal ≤ L.indirectEnergy
 
-/-- Statement of the proposed effective solution, retained as an open proof target. -/
+/-- Statement of the effective solution, proved in Effective.lean. -/
 def EffectiveFormula : Prop :=
   ∃ C : ℝ, IsLeast {c | ValidConstant c} C ∧
     (∀ n : ℕ, 1 ≤ n → (b n : ℝ) ≤ C ∧ C ≤ (b n : ℝ) + 12 / 2^n ∧

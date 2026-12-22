@@ -29,3 +29,19 @@ For a tolerance ε, choose an integer M > 11459/ε. Tile the annulus with radii 
 For the original law, divide each edge by its positive four-sample moment scale. The product field has exactly the normalized law, and passage times scale identically for every environment. A countable family of tolerances suffices for a simultaneous full-probability event. The finite exceptions at any given precision can be absorbed into a single additive constant. This gives (2.2) for every fixed C > 0, with a real scale parameter.
 
 The wet set is the union of the closed half-unit squares about lattice sites reached by time t. Every real point lies in such a square around some lattice site. The Lipschitz bound transfers the additive estimate to the full square. A positive lower bound for the time constant on the unit sphere then gives both inclusions. Conversely, along each real ray, every point with time constant strictly below one is eventually wet at the corresponding scale. Eventual wetness implies time constant at most one. Taking the inclusion tolerance to zero and using closedness yields equality with the proposed body. When that body is compact, the identically zero seminorm is impossible, so the lower bound follows from square symmetry. This proves the equivalence for each compact candidate without assuming positivity for arbitrary subcritical laws.
+
+## Positivity from a finite set
+
+[Exponential](../ProofAtlas/FPP/Exponential.lean) and [PositiveFlux](../ProofAtlas/FPP/PositiveFlux.lean) connect the unweighted finite-size criterion to strict positivity of the time constant in §2. The input to these two modules is a finite vertex set S containing zero for which the expected number of oriented outgoing edges whose tail is connected to zero inside S is less than one. Call this expectation f.
+
+| Step | Lean declarations in `ProofAtlas.FPP.Lattice.Explore` |
+|---|---|
+| Last departure and continuation avoiding the explored cluster | `last_exit`, `link_shift`, `beyond_local`, `beyond_le` |
+| Independence of the continuation and the exact exploration event | `via_le` |
+| Multiplicative bound on zero-cost escapes | `escape_subset_via`, `escape_step`, `escape_decay` |
+| Rare zero-cost paths and small positive edges | `longLinks_small`, `tiny_tendsto` |
+| Positive passage-time slope | `axis_threshold`, `axis_subset`, `positive_of_small_flux` |
+
+Expose the component C of the origin inside S. The event that the component equals C depends only on edges inside S touching C. On an open walk to a distant endpoint, take the last departure from C. Its next vertex must lie outside S by maximality of the explored component. The remaining walk avoids C and only sees unexposed edges. For a given exit, sum over the disjoint events specifying C and bound the continuation by stationarity. Dropping the constraint that the exit edge itself is open gives an upper bound. Summing over exits proves that escape past radius kL costs at most fᵏ, where L is one plus the maximum radius in S.
+
+Take H = 4, use the form q(x) = δ x₁ and bound its norm by a = δ. The threshold in Lemma 3.1 is independent of δ > 0. For ℓ = kL, a zero-cost crossing in (3.2) requires escape past ℓ from one of ℓ² possible starts. Its probability is at most ℓ² fᵏ. First choose k so this is below half the threshold. Then hold the entire enlarged window fixed. The probability that some edge in that window has cost in (0, 1/(m+1)] tends to zero by continuity from above and finiteness of the window. Choose m to pay less than half the threshold and set δ = 1/(8ℓ(m+1)). On the complement of that exception every qualifying crossing costs at most 8δℓ and consists entirely of zero-cost edges. Lemma 3.1 now gives the lower bound δ in the horizontal direction. This argument tolerates arbitrary atoms and does not use a shortest-path selection.

@@ -53,4 +53,14 @@ alias logCompactness := Nirenberg.Family.log_rellich
 alias profileLimit := Nirenberg.Harmonic.profile_coeff_tendsto
 alias spectralLower := Nirenberg.Spectral.Series.beta_le_liminf
 
+alias smoothness := Nirenberg.smooth_iff_contDiff
+alias nirenbergProblem := Nirenberg.nirenberg
+alias bestMetric := Nirenberg.optimal_floor
+alias spectralLimit := Nirenberg.Spectral.Series.spectral_characterization
+alias metricCompactness := Nirenberg.metric_compactness
+alias profileRate := Nirenberg.Spectral.Series.profile_rate
+
+alias phaseThreshold := FPP.Lattice.positive_iff_subcritical
+alias uniqueLimitShape := FPP.Lattice.exists_unique_limitShape
+
 end ProofAtlas.Checkpoints

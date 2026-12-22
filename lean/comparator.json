@@ -44,7 +44,15 @@
     "ProofAtlas.Checkpoints.fixedNumber",
     "ProofAtlas.Checkpoints.logCompactness",
     "ProofAtlas.Checkpoints.profileLimit",
-    "ProofAtlas.Checkpoints.spectralLower"
+    "ProofAtlas.Checkpoints.spectralLower",
+    "ProofAtlas.Checkpoints.smoothness",
+    "ProofAtlas.Checkpoints.nirenbergProblem",
+    "ProofAtlas.Checkpoints.bestMetric",
+    "ProofAtlas.Checkpoints.spectralLimit",
+    "ProofAtlas.Checkpoints.metricCompactness",
+    "ProofAtlas.Checkpoints.profileRate",
+    "ProofAtlas.Checkpoints.phaseThreshold",
+    "ProofAtlas.Checkpoints.uniqueLimitShape"
   ],
   "definition_names": [
     "ProofAtlas.LiebOxford.level",
@@ -69,7 +77,24 @@
     "ProofAtlas.FPP.Lattice.testRat",
     "ProofAtlas.FPP.Lattice.errorRat",
     "ProofAtlas.FPP.Lattice.firstLevel",
-    "ProofAtlas.LiebOxford.bFixed"
+    "ProofAtlas.LiebOxford.bFixed",
+    "ProofAtlas.Nirenberg.chart",
+    "ProofAtlas.Nirenberg.density",
+    "ProofAtlas.Nirenberg.christoffel",
+    "ProofAtlas.Nirenberg.riemann122",
+    "ProofAtlas.Nirenberg.gauss",
+    "ProofAtlas.Nirenberg.Harmonic.Yhat",
+    "ProofAtlas.Nirenberg.Harmonic.coefficient",
+    "ProofAtlas.Nirenberg.Harmonic.gaunt",
+    "ProofAtlas.Nirenberg.Spectral.jacobi",
+    "ProofAtlas.Nirenberg.Spectral.act",
+    "ProofAtlas.Nirenberg.Spectral.Data.V",
+    "ProofAtlas.Nirenberg.Spectral.Data.R",
+    "ProofAtlas.Nirenberg.Spectral.Data.unshifted",
+    "ProofAtlas.Nirenberg.Spectral.Data.testMatrix",
+    "ProofAtlas.Nirenberg.Spectral.largest",
+    "ProofAtlas.Nirenberg.Spectral.Series.table",
+    "ProofAtlas.Nirenberg.Spectral.Series.spectralScore"
   ],
   "permitted_axioms": [
     "propext",

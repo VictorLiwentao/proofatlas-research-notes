@@ -1,14 +1,30 @@
 # Lean proofs for three ProofAtlas research drafts
 
 This directory tracks the [three manuscripts and their archived checks](https://github.com/VictorLiwentao/proofatlas-research-notes/tree/80a4dcf191c5ddde409642495ace6a82e4e6af53/problems).
-The main results for #326 and #378 have Lean proofs. The spectral
-characterization in #259 is in progress in this revision.
+The three original questions are formalized here. The guides distinguish
+the main theorems from further claims in the drafts. Some of the additional
+interpolation results still require proofs.
 
 | Draft | Paper-to-Lean map | Verified scope in this revision |
 |---|---|---|
-| #259 | [Geometry and analysis](docs/259.md) · [Finite Hermite matrices](docs/spectral.md) | The spectral lower bound, metric selection, a priori estimates and compactness of the logarithms. The upper bound and attainment remain open here. |
+| #259 | [Geometry and analysis](docs/259.md) · [Finite Hermite matrices](docs/spectral.md) | [The original question](ProofAtlas/Nirenberg/Original.lean) and [Theorem 1.1](ProofAtlas/Nirenberg/Main.lean), including the spectral limit and attainment. |
 | #326 | [Radial tests](docs/326.md) · [Passage times](docs/detours.md) · [Almost sure convergence](docs/almostsure.md) | [The original question and Theorem 1.1](ProofAtlas/FPP/Occurrence.lean), including optimal moment and attainment. The additional interpolation results remain open. |
 | #378 | [Main proof](docs/378.md) · [Localization](docs/localization.md) · [Particle transfer](docs/transfer.md) · [Grid encoding](docs/encoding.md) | [The sharp constant and Theorem 1.1](ProofAtlas/LiebOxford/Sharp.lean), [Theorem 1.2](ProofAtlas/LiebOxford/ParticleReduction.lean) and [Corollary 7.1](ProofAtlas/LiebOxford/FixedUniform.lean). |
+
+## Which smooth functions are Gauss curvatures?
+
+[The Nirenberg theorem](ProofAtlas/Nirenberg/Original.lean) applies to every
+smooth real function K on the unit two-sphere. In both stereographic
+charts the unknown metric is the induced round metric multiplied by
+$e^{2u}$ for a single smooth real function u. Its Gaussian curvature is
+computed from the Christoffel symbols.
+
+At level n take the largest eigenvalue of the [real symmetric matrix](docs/spectral.md)
+constructed from the harmonic coefficients of K through degree 4n.
+Subtract n times the squared H⁻¹ norm of those coefficients and take
+the positive part. These scores converge. A metric of curvature K exists
+exactly when the limit is positive. In that case the limit is the
+greatest possible minimum of $e^{-u}$ and a metric attains it.
 
 ## Which planar first-passage shapes occur?
 
@@ -17,7 +33,9 @@ for every compact convex subset of the plane. It uses almost sure inner
 and outer inclusions for all sufficiently large real times. The law is
 Borel, i.i.d. on nearest-neighbour edges, with mass at zero below the bond
 threshold and a finite second moment of the minimum of four independent
-samples.
+samples. The proof includes the [positivity threshold](ProofAtlas/FPP/Sharpness.lean)
+and [existence and uniqueness of the compact shape](ProofAtlas/FPP/LawNorm.lean)
+for each admissible law.
 
 The origin must lie in the interior. The other condition is boundedness
 of the [radial tests](ProofAtlas/FPP/Generator.lean). The level alone
