@@ -28,9 +28,31 @@
     "ProofAtlas.Checkpoints.snapping",
     "ProofAtlas.Checkpoints.boundedEncoding",
     "ProofAtlas.Checkpoints.ballStep",
-    "ProofAtlas.Checkpoints.selectMetrics"
+    "ProofAtlas.Checkpoints.selectMetrics",
+    "ProofAtlas.Checkpoints.liebOxford",
+    "ProofAtlas.Checkpoints.effectiveSeries",
+    "ProofAtlas.Checkpoints.particleReduction",
+    "ProofAtlas.Checkpoints.curvatureControl",
+    "ProofAtlas.Checkpoints.addition",
+    "ProofAtlas.Checkpoints.subcritical",
+    "ProofAtlas.Checkpoints.uniformGap"
   ],
-  "definition_names": [],
+  "definition_names": [
+    "ProofAtlas.LiebOxford.level",
+    "ProofAtlas.LiebOxford.ceilCubeRoot",
+    "ProofAtlas.LiebOxford.moment",
+    "ProofAtlas.LiebOxford.Grid.radius",
+    "ProofAtlas.LiebOxford.Grid.A",
+    "ProofAtlas.LiebOxford.Grid.B",
+    "ProofAtlas.LiebOxford.Grid.count",
+    "ProofAtlas.LiebOxford.Grid.G",
+    "ProofAtlas.LiebOxford.Grid.Hhat",
+    "ProofAtlas.LiebOxford.Grid.score",
+    "ProofAtlas.LiebOxford.Grid.exponent",
+    "ProofAtlas.LiebOxford.Grid.quotient",
+    "ProofAtlas.LiebOxford.b",
+    "ProofAtlas.LiebOxford.Grid.firstWord"
+  ],
   "permitted_axioms": [
     "propext",
     "Classical.choice",

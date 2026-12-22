@@ -31,3 +31,23 @@ The smoothed factor is the probability of lying in a layer after a uniform
 ball displacement. Factoring the two displacements and applying the second
 moment inequality avoids interchanging any signed integrals. The final
 conversion to real numbers uses finiteness of each of the two energies.
+
+## Stopping and passage to the full measure
+
+The argument in [Stopping.lean](../ProofAtlas/LiebOxford/Stopping.lean)
+uses the enclosing radius r/2 for every child. This choice works because
+a child ball has radius at most r/2 and the budget estimate controls even
+this larger radius. It lets the child budget have a fixed integrand.
+
+* `Local.join` integrates the children's bounds. The moment and the
+  budget integrals are finite. The energy is integrable by Lemma 3.1.
+* `Local.stop` uses induction on the common number of remaining splits.
+  A child with zero mass is covered by the same terminal estimate.
+* `valid_of_bounded` in [Limit.lean](../ProofAtlas/LiebOxford/Limit.lean)
+  passes to increasing balls by taking limits of the two energy terms
+  and of the density moment separately.
+* `local_to_global` proves the loss of 5M⁻¹ᐟ³ for arbitrary positive M
+  given the terminal estimate for measurable bounded pieces of mass at
+  most M. [Effective.lean](../ProofAtlas/LiebOxford/Effective.lean) proves
+  these estimates with no further hypotheses, first for M = 1 and then
+  for M = t³ at the specified grid level.

@@ -1,6 +1,6 @@
 module
 
-public import ProofAtlas.Nirenberg.Bessel
+public import ProofAtlas.Nirenberg.Parseval
 public import ProofAtlas.Nirenberg.Upper
 
 /-!
@@ -20,37 +20,8 @@ polynomial. This is the case used on the selected metrics. -/
 theorem polynomial_estimates {K u : Sphere → ℝ} {n : ℕ} {b : ℝ} (hK : K ∈ space n)
     (h : Realizes K u) (hb : 0 ≤ b) (hf : ∀ s, b ≤ reciprocal u s) :
     b ^ 4 ≤ 3 * dualSq (coefficient K) ∧
-    b ^ 8 * energy (areaRatio u) ≤ 9 * dualSq (coefficient K) := by
-  let p := areaRatio u
-  have hp : Smooth p := smooth_areaRatio h.1
-  have h1 := pairing_energy hK hp
-  have hp3 : Smooth (p*p*p) := (hp.mul hp).mul hp
-  have h2 := pairing_energy hK hp3
-  have hm : pairing K p = 1 := mean_test (smooth_mem hK) h
-  have he : pairing K (p*p*p) = energy p := energy_test (smooth_mem hK) h
-  have hc : b^8 * energy (p*p*p) ≤ 9 * energy p := cubic_areaRatio h.1 hb hf
-  rw [hm, one_pow] at h1
-  rw [he] at h2
-  have hD := (bessel_dual (smooth_mem hK)).sharp.nonneg
-  have hpos : 0 < energy p := lt_of_le_of_ne (energy_nonneg _) (by
-    intro h
-    rw [← h, mul_zero] at h1
-    linarith)
-  have hE : b^8 * energy p ≤ 9 * dualSq (coefficient K) := by
-    apply le_of_mul_le_mul_right _ hpos
-    calc
-      _ = b^8 * energy p ^ 2 := by ring
-      _ ≤ b^8 * (dualSq (coefficient K) * energy (p*p*p)) :=
-        mul_le_mul_of_nonneg_left h2 (by positivity)
-      _ = dualSq (coefficient K) * (b^8 * energy (p*p*p)) := by ring
-      _ ≤ dualSq (coefficient K) * (9 * energy p) := mul_le_mul_of_nonneg_left hc hD
-      _ = _ := by ring
-  refine ⟨?_, hE⟩
-  apply (sq_le_sq₀ (by positivity : 0 ≤ b^4)
-    (mul_nonneg (by norm_num : (0:ℝ) ≤ 3) hD)).mp
-  have hb' := mul_le_mul_of_nonneg_left h1 (show 0 ≤ b^8 by positivity)
-  have hd := mul_le_mul_of_nonneg_left hE hD
-  nlinarith
+    b ^ 8 * energy (areaRatio u) ≤ 9 * dualSq (coefficient K) :=
+  apriori (smooth_mem hK) h hb hf
 
 theorem polynomial_floor {K v : Sphere → ℝ} {n : ℕ} {b : ℝ} (hK : K ∈ space n)
     (h : Solves K v) (hb : 0 ≤ b) (hf : ∀ s, b ≤ v s) :

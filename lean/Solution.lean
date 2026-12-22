@@ -35,4 +35,12 @@ alias ballStep := LiebOxford.Local.ball_localization
 
 alias selectMetrics := Nirenberg.Spectral.Series.select_metrics
 
+alias liebOxford := LiebOxford.sharp_lieb_oxford
+alias effectiveSeries := LiebOxford.theorem_1_1
+alias particleReduction := LiebOxford.theorem_1_2
+alias curvatureControl := Nirenberg.Harmonic.apriori
+alias addition := Nirenberg.Harmonic.addition_diagonal
+alias subcritical := FPP.Lattice.subcritical_of_positive
+alias uniformGap := FPP.Lattice.uniform_gap
+
 end ProofAtlas.Checkpoints

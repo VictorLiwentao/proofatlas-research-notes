@@ -28,6 +28,13 @@ import Lean.Util.CollectAxioms
 #print axioms ProofAtlas.Checkpoints.boundedEncoding
 #print axioms ProofAtlas.Checkpoints.ballStep
 #print axioms ProofAtlas.Checkpoints.selectMetrics
+#print axioms ProofAtlas.Checkpoints.liebOxford
+#print axioms ProofAtlas.Checkpoints.effectiveSeries
+#print axioms ProofAtlas.Checkpoints.particleReduction
+#print axioms ProofAtlas.Checkpoints.curvatureControl
+#print axioms ProofAtlas.Checkpoints.addition
+#print axioms ProofAtlas.Checkpoints.subcritical
+#print axioms ProofAtlas.Checkpoints.uniformGap
 
 -- Check all declarations by defining module, including private auxiliaries.
 open Lean in

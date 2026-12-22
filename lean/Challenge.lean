@@ -1,3 +1,8 @@
+import ProofAtlas.LiebOxford.ParticleReduction
+import ProofAtlas.Nirenberg.Addition
+import ProofAtlas.Nirenberg.Parseval
+import ProofAtlas.FPP.Subcritical
+import ProofAtlas.FPP.Uniform
 import ProofAtlas.Nirenberg.MetricSelection
 import ProofAtlas.Nirenberg.Orthonormal
 import ProofAtlas.FPP.Certificate
@@ -213,5 +218,64 @@ theorem selectMetrics {K : Sphere → ℝ} (hK : Smooth K) {b : ℝ} (hb : 0 ≤
         b < spectralScore K (φ j) ∧ spectralScore K (φ j) ≤ minimum (v j)) ∧
       Tendsto (fun j => dualSq (coefficient (F j) - coefficient K)) atTop (𝓝 0) :=
   select_metrics hK hb h
+
+open LiebOxford in
+theorem liebOxford :
+    IsLeast {c : ℝ | ∀ n : ℕ, 0 < n →
+      ∀ P : Measure (Fin n → EuclideanSpace ℝ (Fin 3)), IsProbabilityMeasure P →
+      (∀ σ : Equiv.Perm (Fin n), P.map (fun z => z ∘ σ) = P) →
+      let μ := ∑ i : Fin n, P.map (fun z => z i)
+      let ρ := μ.rnDeriv volume
+      let W := ∫⁻ z, ∑ i, ∑ j, if i < j then (edist (z i) (z j))⁻¹ else 0 ∂P
+      let D := (∫⁻ x, ∫⁻ y, ρ x * ρ y * (edist x y)⁻¹) / 2
+      let I := ∫⁻ x, ρ x ^ (4/3 : ℝ)
+      μ ≪ volume → W ≠ ∞ → D ≠ ∞ → I ≠ ∞ →
+        -c * I.toReal ≤ W.toReal - D.toReal}
+      ((b 1 : ℝ) + ∑' n : ℕ, ((b (n+2) : ℝ) - b (n+1))) :=
+  sharp_lieb_oxford
+
+open LiebOxford in
+theorem effectiveSeries :
+    IsLeast {c | ValidConstant c} sharp ∧
+    (∀ n : ℕ, 1 ≤ n → ∃ Λ : ℝ,
+      IsLeast {c | ValidAt (3 * 2^(3*n)) c} Λ ∧
+      (b n : ℝ) < Λ ∧ Λ ≤ sharp ∧ sharp ≤ (b n : ℝ) + 12 / 2^n ∧
+      (level n).K = 3 * 2^(3*n) ∧
+      (level n).witnessLaw.indirectEnergy <
+        -(b n : ℝ) * (densityMoment (level n).witnessLaw.ρ).toReal) ∧
+    Summable (fun n : ℕ => |(b (n+2) : ℝ) - b (n+1)|) ∧
+    sharp = (b 1 : ℝ) + (∑' n : ℕ, ((b (n+2) : ℝ) - b (n+1))) ∧
+    (∀ p : ℕ, 0 < sharp - (b (p+4) : ℝ) ∧ sharp - (b (p+4) : ℝ) < 1 / (2:ℝ)^p) ∧
+    (∀ c : ℝ, c < sharp → ∃ n : ℕ, 1 ≤ n ∧ (level n).witnessLaw.indirectEnergy <
+      -c * (densityMoment (level n).witnessLaw.ρ).toReal) :=
+  theorem_1_1
+
+open LiebOxford in
+theorem particleReduction (M : ℕ) (hM : 1 ≤ M) :
+    ∃ Λ : ℝ, IsLeast {c | ValidAt (3*M) c} Λ ∧
+      0 ≤ sharp - Λ ∧ sharp - Λ ≤ 5 * (M:ℝ) ^ (-(1/3:ℝ)) :=
+  theorem_1_2 M hM
+
+open Nirenberg Nirenberg.Surface Nirenberg.Harmonic in
+theorem curvatureControl {u K : Sphere → ℝ} {b : ℝ} (hK : Smooth K)
+    (h : Realizes K u) (hb : 0 ≤ b) (hf : ∀ s, b ≤ Nirenberg.reciprocal u s) :
+    b ^ 4 ≤ 3 * dualSq (coefficient K) ∧
+    b ^ 8 * energy (areaRatio u) ≤ 9 * dualSq (coefficient K) :=
+  apriori hK h hb hf
+
+open Nirenberg Nirenberg.Harmonic in
+theorem addition (n : ℕ) (s : Sphere) :
+    ∑ j : Fin (2*n+1), (Yhat ⟨n,j⟩ s)^2 = 2 * (n:ℝ) + 1 :=
+  addition_diagonal n s
+
+open FPP FPP.Lattice in
+theorem subcritical (ν : normalizedLaws) (h : 0 < timeConstant ν east) :
+    ν.val {0} < bondThreshold :=
+  subcritical_of_positive ν h
+
+open FPP FPP.Lattice in
+theorem uniformGap {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ n in atTop, ∀ (ν : normalizedLaws) (x : Direction), upper ν x n - lower ν x n < ε :=
+  uniform_gap hε
 
 end ProofAtlas.Checkpoints

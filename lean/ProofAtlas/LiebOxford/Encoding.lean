@@ -42,13 +42,13 @@ private theorem pack_sum (s : Finset (Fin n)) (hs : s.card ≤ g.K) (v : Fin n �
     change f (e a) (Function.extend e _ _ (e a)) = _
     rw [e.injective.extend_apply]
 
-private theorem pack_count (s : Finset (Fin n)) (hs : s.card ≤ g.K) (v : Fin n → Option g.Cell)
+theorem pack_count (s : Finset (Fin n)) (hs : s.card ≤ g.K) (v : Fin n → Option g.Cell)
     (i : g.Cell) :
     g.rowCount (g.pack s hs v) i = ∑ j ∈ s, if v j = some i then (1 : ℝ) else 0 := by
   rw [rowCount, g.pack_sum s hs v (fun _ a => if a = some i then 1 else 0) (by simp)]
   exact s.sum_attach (fun j => if v j = some i then 1 else 0)
 
-private theorem pack_pairs (s : Finset (Fin n)) (hs : s.card ≤ g.K) (v : Fin n → Option g.Cell) :
+theorem pack_pairs (s : Finset (Fin n)) (hs : s.card ≤ g.K) (v : Fin n → Option g.Cell) :
     g.rowPairs (g.pack s hs v) =
       ∑ i ∈ s, ∑ j ∈ s, if i < j then (g.pair (v i) (v j) : ℝ) else 0 := by
   let w := g.pack s hs v
@@ -301,10 +301,29 @@ theorem meanCount_nonneg (p : g.Row → ℝ) (hp : ∀ r, 0 ≤ p r) (i : g.Cell
     0 ≤ g.meanCount p i :=
   sum_nonneg fun r _ => mul_nonneg (hp r) (g.rowCount_nonneg r i)
 
+/-- For small fixed particle number the original restriction already fits.
+Only the other case needs a transfer. -/
+private theorem reduce_for_encoding (L : Law n) {A : Set Point} (hA : MeasurableSet A)
+    (M : ℕ) (hM : 0 < M) (hK : min (3 * M) n ≤ g.K)
+    (hmass : (volume.withDensity L.ρ) A ≤ M) :
+    ∃ ν : Measure (Config Point n), IsProbabilityMeasure ν ∧
+      (∀ᵐ c ∂ν, c.1.card ≤ g.K) ∧
+      (∀ B, MeasurableSet B →
+        (∫⁻ c, test (B.indicator 1) c ∂ν) = (volume.withDensity L.ρ) (A ∩ B)) ∧
+      (∫⁻ c, pairEnergyAt c ∂ν) ≤ ∫⁻ c, pairEnergyAt c ∂restrictLaw L A := by
+  by_cases hn : n ≤ g.K
+  · have hP : IsProbabilityMeasure (restrictLaw L A) :=
+      (Measure.isProbabilityMeasure_map_iff (measurable_restrictConfig hA).aemeasurable).mpr L.prob
+    refine ⟨restrictLaw L A, hP, ?_, fun _ hB => restrictLaw_intensity L hA hB, le_rfl⟩
+    exact Filter.Eventually.of_forall fun c => (card_le_univ c.1).trans (by simpa using hn)
+  have h : 3 * M ≤ g.K := (min_le_iff.mp hK).resolve_right hn
+  obtain ⟨ν, hν, hc, hi, he⟩ := support_reduction_on L hA M hM hmass
+  exact ⟨ν, hν, hc.mono (fun _ h' => h'.1.trans h), hi, he⟩
+
 /-- Encode the restriction of the original law to a measurable piece of a
 box. Support reduction can be performed separately in each box. -/
-theorem encode_restriction (L : Law n) {A : Set Point} (hA : MeasurableSet A)
-    (M : ℕ) (hM : 0 < M) (hK : 3 * M ≤ g.K)
+theorem encode_restriction_of_cap (L : Law n) {A : Set Point} (hA : MeasurableSet A)
+    (M : ℕ) (hM : 0 < M) (hK : min (3 * M) n ≤ g.K)
     (hmass : (volume.withDensity L.ρ) (A ∩ g.box z) ≤ M) :
     ∃ p : g.Row → ℝ, (∀ r, 0 ≤ p r) ∧ (∑ r, p r) = 1 ∧
       (∀ i, ENNReal.ofReal (g.meanCount p i) = (volume.withDensity L.ρ) (A ∩ g.cube z i)) ∧
@@ -312,9 +331,8 @@ theorem encode_restriction (L : Law n) {A : Set Point} (hA : MeasurableSet A)
       ENNReal.ofReal (∑ r, p r * g.rowPairs r) ≤
         (∫⁻ c, pairEnergyAt c ∂restrictLaw L (A ∩ g.box z)) +
           (g.K * g.halfLoss) * (volume.withDensity L.ρ) (A ∩ g.box z) := by
-  obtain ⟨ν, hν, hc, hi, he⟩ :=
-    support_reduction_on L (hA.inter (g.measurableSet_box z)) M hM hmass
-  have hcard : ∀ᵐ c ∂ν, c.1.card ≤ g.K := hc.mono fun _ h => h.1.trans hK
+  obtain ⟨ν, hν, hcard, hi, he⟩ :=
+    g.reduce_for_encoding L (hA.inter (g.measurableSet_box z)) M hM hK hmass
   let p := g.rowLaw z ν
   have hp := g.rowLaw_nonneg z ν
   have hm (i) : ENNReal.ofReal (g.meanCount p i) = (volume.withDensity L.ρ) (A ∩ g.cube z i) := by
@@ -332,5 +350,16 @@ theorem encode_restriction (L : Law n) {A : Set Point} (hA : MeasurableSet A)
     refine (g.rowLaw_cost z ν hcard).trans ?_
     rw [hmean]
     exact add_le_add he le_rfl
+
+theorem encode_restriction (L : Law n) {A : Set Point} (hA : MeasurableSet A)
+    (M : ℕ) (hM : 0 < M) (hK : 3 * M ≤ g.K)
+    (hmass : (volume.withDensity L.ρ) (A ∩ g.box z) ≤ M) :
+    ∃ p : g.Row → ℝ, (∀ r, 0 ≤ p r) ∧ (∑ r, p r) = 1 ∧
+      (∀ i, ENNReal.ofReal (g.meanCount p i) = (volume.withDensity L.ρ) (A ∩ g.cube z i)) ∧
+      ENNReal.ofReal (∑ i, g.meanCount p i) = (volume.withDensity L.ρ) (A ∩ g.box z) ∧
+      ENNReal.ofReal (∑ r, p r * g.rowPairs r) ≤
+        (∫⁻ c, pairEnergyAt c ∂restrictLaw L (A ∩ g.box z)) +
+          (g.K * g.halfLoss) * (volume.withDensity L.ρ) (A ∩ g.box z) :=
+  g.encode_restriction_of_cap z L hA M hM (min_le_of_left_le hK) hmass
 
 end ProofAtlas.LiebOxford.Grid

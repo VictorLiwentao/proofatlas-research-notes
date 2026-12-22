@@ -1,6 +1,6 @@
-# #326 · Four samples and finite-box passage times
+# #326 · Four samples, passage times and the phase criterion
 
-[Passage times](../ProofAtlas/FPP/Detours.lean) · [Extension](../ProofAtlas/FPP/TimeConstant.lean) · [Upper test](../ProofAtlas/FPP/Upper.lean) · [Cost stability](../ProofAtlas/FPP/CostStability.lean) · [Coupling](../ProofAtlas/FPP/Coupling.lean) · [Rounding](../ProofAtlas/FPP/Rounding.lean) · [Version 2 manuscript](../../problems/326/fpp-shapes.tex) · [Proof audit](../../problems/326/verification.md)
+[Passage times](../ProofAtlas/FPP/Detours.lean) · [Extension](../ProofAtlas/FPP/TimeConstant.lean) · [Upper test](../ProofAtlas/FPP/Upper.lean) · [Cost stability](../ProofAtlas/FPP/CostStability.lean) · [Coupling](../ProofAtlas/FPP/Coupling.lean) · [Rounding](../ProofAtlas/FPP/Rounding.lean) · [Scaling](../ProofAtlas/FPP/Scaling.lean) · [Ray blocks](../ProofAtlas/FPP/RayBlocks.lean) · [Directional limit](../ProofAtlas/FPP/RayLimit.lean) · [Symmetry](../ProofAtlas/FPP/Symmetry.lean) · [Percolation](../ProofAtlas/FPP/Percolation.lean) · [Subcriticality](../ProofAtlas/FPP/Subcritical.lean) · [Version 2 manuscript](../../problems/326/fpp-shapes.tex) · [Proof audit](../../problems/326/verification.md)
 
 All declarations below are in `ProofAtlas.FPP`. The law space is
 `ProbabilityMeasure ℝ≥0` with its weak topology. Only the minimum of four
@@ -28,6 +28,11 @@ allows an atom at zero of any size, as required for compactness.
 | (2.7) | `Lattice.failedEdges_measure`, `Lattice.exceptional_cost`, `Lattice.coupled_mean_bound`, `Lattice.coupled_bracket` | An arbitrary one-edge coupling as in (2.5) gives both inequalities, with the correction from (2.6) |
 | Lemma 2.1 | `Lattice.Rounding.quantize_le`, `quantize_bound`, `row_normalized`, `row_atom`, `row_zero`, `chosen_isRow` | The actual coupling has downward order, preserves the normalized class, and has masses in multiples of 1/n⁸ on the required capped mesh |
 | (2.7), all n ≥ 1 | `Lattice.Rounding.rows_finite`, `Lattice.Rounding.exists_covering_row` | The family of such rows is finite. Every normalized law has one row giving both bounds in every direction |
+| §1–2, scaling | `Lattice.scale_normalize`, `normalize_zero_mass`, `scale_momentScale_le`, `passageTime_scale`, `tendsto_rawMean_div` | Normalization preserves the zero atom, scales all passage times and recovers the limit of the expected ray costs for the original finite four-sample moment class with zero mass strictly below one |
+| (2.1), L¹ | `Lattice.boxCost_indep`, `block_lln`, `travel_le_blocks`, `rate_le_gap`, `rate_eq_zero`, `tendsto_travel_L1`, `tendsto_travel_probability` | At every normalized law, even at criticality, the scaled ray time converges in L¹ and in probability to the deterministic time constant |
+| §1–2, norm dichotomy | `Lattice.planeTime_swap`, `planeTime_reflect`, `planeTime_lower`, `planeTime_dichotomy` | The seminorm respects coordinate reflections and swaps and is either zero everywhere or bounded below by a positive multiple of the sup norm |
+| §2, critical probability | `Lattice.Link`, `infiniteCluster`, `theta`, `bondThreshold`, `percolation_probability` | The probability of an infinite cluster through the origin in the zero-cost field equals the Bernoulli connection probability evaluated at the zero mass. The threshold is the infimum of parameters with positive probability |
+| §2, phase criterion in one direction | `Lattice.eventually_no_infiniteCluster`, `sprinkle_tendsto`, `subcritical_of_positive`, `planeTime_eq_zero_of_supercritical` | A positive time constant forces the atom at zero strictly below the threshold. Critical and supercritical laws have identically zero time constant |
 
 ## Proof details and audit
 
@@ -46,10 +51,15 @@ allows an atom at zero of any size, as required for compactness.
 
 * **Rounding.** An alternative to rounding the CDF is to round each positive cell probability down to a multiple of 1/n⁸ and move the remaining probability to the atom at zero. Given a cell of mass p with rounded mass q, keep it if an independent uniform draw is at most q/p. A null cell contributes nothing. Each of the n⁵ positive cells loses at most 1/n⁸. The cap event has probability at most 1/n², so the total error is at most 2/n². This produces a row in exactly the prescribed family. The count at zero is obtained by subtracting all positive counts from n⁸. Independence of four draws yields the moment constraint directly by order. The same coupling works throughout the box and in every direction.
 
+* **Normalization.** If the minimum of four samples has zero second moment, its strict tail vanishes at every positive threshold. The fourth-power formula then forces the original law to be concentrated at zero. Thus every admissible law has positive scale. Dilation by its reciprocal is valid without an edge mean. Scaling multiplies the costs of all finite walks, their infimum and its extended expectation by the same factor.
+
+* **Ray convergence.** For a fixed finite graph, translate it along a lattice ray, then separate the translates according to their index modulo twice the box radius plus one. Each residue class has pairwise independent, identically distributed, integrable costs and satisfies the strong law in L¹. For the full passage time the expectations of the positive parts of the excess over the limiting linear cost are subadditive. Their asymptotic rate is bounded above by the difference between a fixed graph expectation and the time constant. Let the graph grow, then apply this bound on increasingly long multiples of the ray and divide by their lengths. The rate vanishes by Fekete convergence of the expectations. The identity |t| = 2 max(t,0) − t yields the L¹ conclusion. This supplies the probability estimate used in the proof of Lemma 3.2 without invoking an external shape theorem.
+
+* **Phase.** Reflecting a vector and adding the reflected vector gives twice a coordinate projection. The triangle inequality and square symmetry therefore give a lower bound by the time constant in the first coordinate direction times the sup norm. When this constant is positive, apply Lemma 3.2 to small positive multiples of both signed coordinate projections. For every law in a single weak neighborhood, Lemma 3.1 bounds almost surely all four projections on the zero-connected component. An unbounded component is impossible. Independently putting probability 1/(n+1) at zero converges weakly to the original law and eventually stays in that neighborhood. The perturbed law has a strictly larger atom at zero. Coupling Bernoulli percolation simultaneously at all parameters by uniform edge variables gives strict subcriticality of the original law. The proof makes no assumption about whether percolation occurs at the threshold.
+
 ## Boundary of the result
 
-Fekete's lemma controls expectations. The almost-sure and L¹ assertions
-in (2.1), the phase criterion, the shape theorem, the full rational
-table generator, the uniform gap and the full radial criterion are
-outside these results. See the [overall map](326.md) for the remaining
-parts of the argument.
+The almost-sure assertion in (2.1), positivity for every subcritical
+law, the shape theorem, and a full rational test generator are outside
+these results. See the [overall map](326.md) for the other parts of
+the argument.

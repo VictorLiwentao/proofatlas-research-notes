@@ -214,8 +214,8 @@ def localF {n : ℕ} (L : Law n) (S : Set Point) : ℝ :=
 theorem rowH_nonneg (p : g.Row → ℝ) (hp : ∀ i, 0 ≤ p i) : 0 ≤ g.rowH p :=
   div_nonneg (sum_nonneg fun i _ => Real.rpow_nonneg (g.meanCount_nonneg p hp i) _) g.h_pos.le
 
-theorem encode_F {n : ℕ} (L : Law n) (hD : MeasurableSet D)
-    (M : ℕ) (hM : 0 < M) (hK : 3 * M ≤ g.K)
+theorem encode_F_of_cap {n : ℕ} (L : Law n) (hD : MeasurableSet D)
+    (M : ℕ) (hM : 0 < M) (hK : min (3 * M) n ≤ g.K)
     (hmass : (volume.withDensity L.ρ) (D ∩ g.box z) ≤ M)
     (hfin : g.localLoss L.ρ (D ∩ g.box z) ≠ ∞) :
     ∃ p : g.Row → ℝ, (∀ r, 0 ≤ p r) ∧ (∑ r, p r) = 1 ∧
@@ -223,7 +223,7 @@ theorem encode_F {n : ℕ} (L : Law n) (hD : MeasurableSet D)
       ENNReal.ofReal (g.rowH p) ≤ (∫⁻ x in D ∩ g.box z, L.ρ x ^ (4/3 : ℝ)) ∧
       localF L (D ∩ g.box z) ≤ g.rowG p + (g.localLoss L.ρ (D ∩ g.box z)).toReal +
         (g.K * g.halfLoss.toReal) * (∑ i, g.meanCount p i) := by
-  obtain ⟨p, hp, hsum, hcnt, hm, hW⟩ := g.encode_restriction z L hD M hM hK hmass
+  obtain ⟨p, hp, hsum, hcnt, hm, hW⟩ := g.encode_restriction_of_cap z L hD M hM hK hmass
   refine ⟨p, hp, hsum, hm, g.rowH_le z L.measurable hD p hp hcnt, ?_⟩
   have hdir := g.direct_row_le z L.measurable hD p hp hcnt
   let S := D ∩ g.box z
@@ -248,5 +248,16 @@ theorem encode_F {n : ℕ} (L : Law n) (hD : MeasurableSet D)
   unfold rowDirect at hd
   unfold S at hw
   linarith
+
+theorem encode_F {n : ℕ} (L : Law n) (hD : MeasurableSet D)
+    (M : ℕ) (hM : 0 < M) (hK : 3 * M ≤ g.K)
+    (hmass : (volume.withDensity L.ρ) (D ∩ g.box z) ≤ M)
+    (hfin : g.localLoss L.ρ (D ∩ g.box z) ≠ ∞) :
+    ∃ p : g.Row → ℝ, (∀ r, 0 ≤ p r) ∧ (∑ r, p r) = 1 ∧
+      ENNReal.ofReal (∑ i, g.meanCount p i) = (volume.withDensity L.ρ) (D ∩ g.box z) ∧
+      ENNReal.ofReal (g.rowH p) ≤ (∫⁻ x in D ∩ g.box z, L.ρ x ^ (4/3 : ℝ)) ∧
+      localF L (D ∩ g.box z) ≤ g.rowG p + (g.localLoss L.ρ (D ∩ g.box z)).toReal +
+        (g.K * g.halfLoss.toReal) * (∑ i, g.meanCount p i) :=
+  g.encode_F_of_cap z L hD M hM (min_le_of_left_le hK) hmass hfin
 
 end ProofAtlas.LiebOxford.Grid

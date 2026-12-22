@@ -2,7 +2,7 @@
 
 [Lean source](../ProofAtlas/Nirenberg/Spectral.lean) · [Paper](../../problems/259/paper.tex)
 
-All names below are in `ProofAtlas.Nirenberg.Spectral`. The results concern the finite matrix calculation. The spectral limit and geometric equivalence remain open in this development.
+Names in the first table are in `ProofAtlas.Nirenberg.Spectral`. The spectral limit and geometric equivalence remain open in this development.
 
 | Paper | Lean declarations | What is proved |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ All names below are in `ProofAtlas.Nirenberg.Spectral`. The results concern the 
 
 Write U for the tensor product of the orthogonal eigenvector matrices of the one-coordinate Jacobi matrix. A coordinate shift is conjugate by U to the diagonal matrix of the corresponding coordinate of the product grid. Conjugation preserves products and linear combinations, so this diagonalizes the entire polynomial before compression. For a vector x in the compressed space let P be the inclusion into the box. Its weights at the nodes are the squares of the entries of UᵀPx. They sum to xᵀx. Subtraction of the scalar shift therefore completes the square at each node. The ordinary finite-dimensional Rayleigh principle gives the stated maximum.
 
-This argument avoids a Gaussian integral for the point selection step. It does not identify a Gaussian expectation for arbitrary input polynomials. The formal `Data` fields are the target coefficients, eigenvalues, distinguished constant mode and two triple-integral tables, with arbitrary finite index types. Specializing them to actual harmonics, proving their product rules and controlling projection tails still require analytic work. In particular, a vector supplying the necessary lower bound as n increases must be constructed and its score estimated. The finite result does not give compactness for the metrics or the upper bound in the limit.
+This argument avoids a Gaussian integral for the point selection step. It does not identify a Gaussian expectation for arbitrary input polynomials. The formal `Data` fields are the target coefficients, eigenvalues, distinguished constant mode and two triple-integral tables, with arbitrary finite index types. The next sections construct test vectors for increasing n, estimate their scores and specialize the tables to real harmonics. The finite result does not give compactness for the metrics or the upper bound in the limit.
 
 ## A finite alternative for translations in §4
 
@@ -73,10 +73,21 @@ The scalar input coordinate is included. Write E for `Data.centerError`, the squ
 | Center error | `truncation_error` compares the outputs at n and m ≥ n using the product constant at m. If these constants are eventually bounded, `curvature_converges` gives a limit K coordinatewise and `center_rate` gives E = O(n⁻²). |
 | Passage to the limit | `harmonic_div` proves h(n)/n → 0 by Cesàro convergence. `lowerValue_le` and `profile_lower` show that for each profile (a,f) with f in H², the shifted top eigenvalue for its coefficient limit eventually exceeds every b < a² under the degree support and bounded product hypotheses. |
 
-The arrays in this argument are supplied as numerical data. For the sphere one still needs the spherical harmonic construction, the degree support and product bounds for its actual triple integrals, and identification of the coefficient limit with the geometric curvature. The result does not supply those inputs.
+The arrays in this argument are supplied as numerical data. For the sphere `Harmonic.gaunt_supported` proves the degree support hypothesis. The limit proof still needs uniform bounds for multiplication and identification of the coefficient limit with the geometric curvature.
 
 ### Upper selection
 
 [Upper.lean](../ProofAtlas/Nirenberg/Upper.lean) reverses the transformation from a finite node to a finitely supported harmonic profile. Under the degree support rule, `Series.score_identity` shows that the subtracted sum is n times the **full** squared H⁻¹ error against the projection of the target. At a positive level `Series.select` finds such a profile with a pointwise score at least the spectral score. The estimate uses the uncompressed polynomial and the actual shifted eigenvalue.
 
-For a positive threshold exceeded infinitely often, `Series.select_subseq` extracts a strictly increasing sequence of levels and profiles with scalar rewards above the threshold. Its last implication records exactly where the geometric energy inequality is needed. If the fourth power of each selected reward is bounded by three times the squared dual curvature norm, the curvatures converge to the unprojected target in H⁻¹. [Coercivity.lean](../ProofAtlas/Nirenberg/Coercivity.lean) relates that bound to the two test identities and cubic estimate. The test identities and the geometric compactness argument have yet to be verified for the selected metrics.
+For a positive threshold exceeded infinitely often, `Series.select_subseq` extracts a strictly increasing sequence of levels and profiles with scalar rewards above the threshold. Its last implication records exactly where the geometric energy inequality is needed. If the fourth power of each selected reward is bounded by three times the squared dual curvature norm, the curvatures converge to the unprojected target in H⁻¹. [Coercivity.lean](../ProofAtlas/Nirenberg/Coercivity.lean) relates that bound to the two test identities and cubic estimate. For the geometric specialization see the next section. Compactness up to a smooth metric remains open.
+
+### Geometric interpretation of the spectral tables
+
+These names are in `ProofAtlas.Nirenberg.Surface` and `ProofAtlas.Nirenberg.Harmonic`.
+
+| Paper | Sources and checked results |
+| --- | --- |
+| Normalized area and integration by parts | [Decay.lean](../ProofAtlas/Nirenberg/Decay.lean) proves `gradient_decay` by comparing the two stereographic charts. [Green.lean](../ProofAtlas/Nirenberg/Green.lean) proves `total_pos` and divides the area integral by this finite mass. The boundary integrals of the flux on growing squares tend to zero by `derivative_integral_limit`. This gives `green`, `green_swap` and `eigenfunction_orthogonality`. |
+| §1.1 real orthonormal harmonics | [Normalization.lean](../ProofAtlas/Nirenberg/Normalization.lean) defines `Yhat`, with `Yhat_zero` the constant 1 and `lap_Yhat` the Laplace equation. [Azimuth.lean](../ProofAtlas/Nirenberg/Azimuth.lean) proves skew symmetry of vertical rotation by `pairing_az`, computes its action by `az_tower` and separates different angular orders within a degree. [Orthonormal.lean](../ProofAtlas/Nirenberg/Orthonormal.lean) proves nonvanishing from the recurrence and establishes `Ynorm_pos` and `pairing_Yhat`. |
+| (1.4)–(1.5) | [Reconstruction.lean](../ProofAtlas/Nirenberg/Reconstruction.lean) proves `synth_coefficient`, `coefficient_R` and `synth_R` for the Gaunt table of these harmonics. |
+| Lemma 2.1, Proposition 3.2 | [Bessel.lean](../ProofAtlas/Nirenberg/Bessel.lean) proves `bessel`, `bessel_l2` and `pairing_energy` by finite orthogonal subtraction. The dual estimate pairs a polynomial with an arbitrary smooth test function. [MetricSelection.lean](../ProofAtlas/Nirenberg/MetricSelection.lean) applies it to the two geometric test identities in `polynomial_estimates` and extracts actual spherical metrics in `select_metrics`. |

@@ -1,33 +1,33 @@
 # Lean proofs for three ProofAtlas research drafts
 
-**In progress. None of the three main theorems is proved here.** The files in
-this directory track intermediate results for the manuscripts at
-[80a4dcf](https://github.com/VictorLiwentao/proofatlas-research-notes/tree/80a4dcf191c5ddde409642495ace6a82e4e6af53/problems).
-The following guides distinguish the proved steps from the remaining work.
+This directory tracks the [three manuscripts and their archived checks](https://github.com/VictorLiwentao/proofatlas-research-notes/tree/80a4dcf191c5ddde409642495ace6a82e4e6af53/problems).
+The exact sharp-constant question in #378 has a Lean proof. The other two
+main arguments are in progress in this revision.
 
-| Draft | Proofs and audits | Main remaining steps |
+| Draft | Paper-to-Lean map | Verified scope in this revision |
 |---|---|---|
-| #259 | [Geometry and reciprocal substitution](docs/259.md) · [Finite Hermite matrices and trial vectors](docs/spectral.md) | Prove compactness and regularity for the selected metrics, finish the trial estimates, and derive the spectral limit and attainment |
-| #326 | [Radial tests and proof audit](docs/326.md) · [Four-sample estimates and passage times](docs/detours.md) | Establish the remaining phase and shape results, then verify the complete radial test for all compact convex bodies |
-| #378 | [Energy and array bounds](docs/378.md) · [Localization](docs/localization.md) · [Particle transfer](docs/transfer.md) · [Grid encoding](docs/encoding.md) | Combine localization with the stopping rule, normalize the bounded pieces and derive the universal upper bound |
+| #259 | [Geometry and analysis](docs/259.md) · [Finite Hermite matrices](docs/spectral.md) | A sampled derivative criterion, the actual sphere modes, a priori estimates and metric selection. The spectral limit and attainment remain open here. |
+| #326 | [Radial tests](docs/326.md) · [Passage times](docs/detours.md) | Directional convergence in mean, the lower certificate lemmas, the uniform gap and strict subcriticality for positive time constants. The characterization of actual growth sets is still in progress. |
+| #378 | [Main proof](docs/378.md) · [Localization](docs/localization.md) · [Particle transfer](docs/transfer.md) · [Grid encoding](docs/encoding.md) | [The sharp constant and Theorem 1.1](ProofAtlas/LiebOxford/Sharp.lean) and [particle reduction, Theorem 1.2](ProofAtlas/LiebOxford/ParticleReduction.lean). |
 
-The [comparator targets](Challenge.lean) include the curvature equation,
-its reciprocal reparametrization, the shifted Rayleigh formula, weak
-compactness of the four-sample class, the finite-box second moment, the
-radial minimization, the finite array witness, and the reduction from a mean
-particle bound to an almost-sure cap. The last result uses measurable
-transfers directly on the probability law and avoids a compactness argument
-for a minimizing configuration. Other targets cover the Coulomb kernel decomposition, finite row rounding,
-and an upper passage-time estimate along varying laws and directions.
-For #259 the sampled derivative criterion characterizes prescribability
-using a family of finite systems with real sample sites. The proposed
-spectral formula still requires a separate proof.
+## The Lieb–Oxford constant
 
-The comparison also covers orthonormality of the spherical modes and
-selection of metrics with converging curvatures, convergence in mean for
-passage times along lattice rays, and both lower certificate lemmas.
-For #378 the targets include the explicit fixed-particle witness, ball
-localization, and encoding a normalized bounded piece by actual words.
+[The original statement](ProofAtlas/LiebOxford/Sharp.lean) quantifies over
+all positive particle numbers and all symmetric probability measures.
+The density is derived from the sum of the one-coordinate marginals. The
+two Coulomb terms retain the infinite value at coincidences. The theorem
+identifies the **least** universal constant as
+
+$$
+b_1+\sum_{n=1}^{\infty}(b_{n+1}-b_n).
+$$
+
+[The rational terms](ProofAtlas/LiebOxford/Formula.lean) are finite
+expressions. A [prescribed symmetric law](ProofAtlas/LiebOxford/Prescription.lean)
+violates the bound at each $b_n$. Every admissible law satisfies the
+bound at $b_n+12/2^n$. The series converges absolutely and truncation at
+$b_{p+4}$ has error strictly below $2^{-p}$. The array counts are immense.
+The proof supplies an error guarantee without a practical numerical evaluation.
 
 ## Reproduce
 

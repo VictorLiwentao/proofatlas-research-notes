@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: Lean verification of three ProofAtlas research drafts
+  description: >-
+    The sharp Lieb–Oxford constant as a series with a finite error bound,
+    and work toward a spectral criterion for prescribed Gauss curvature
+    and a radial criterion for first-passage shapes.
+  authors: [Wentao Li]
+  responsible_maintainers: [Wentao Li]
+
+classification:
+  arxiv: [math.AP, math.MP, math.PR]
+  msc2020: [53C21, 81V70, 60K35]
+
+sources:
+  - title: A spectral criterion for prescribed Gauss curvature on the two-sphere
+    authors: [Wentao Li, "ChatGPT (OpenAI)"]
+    type: preprint
+    relationship: formalizes
+    location: https://github.com/VictorLiwentao/proofatlas-research-notes/blob/80a4dcf191c5ddde409642495ace6a82e4e6af53/problems/259/nirenberg.pdf
+  - title: Radial tests and interpolation for planar first-passage shapes
+    authors: [Wentao Li, "ChatGPT (OpenAI)"]
+    type: preprint
+    relationship: formalizes
+    location: https://github.com/VictorLiwentao/proofatlas-research-notes/blob/80a4dcf191c5ddde409642495ace6a82e4e6af53/problems/326/fpp-shapes.pdf
+  - title: An effective series for the sharp Lieb–Oxford constant
+    authors: [Wentao Li, "ChatGPT (OpenAI)"]
+    type: preprint
+    relationship: formalizes
+    location: https://github.com/VictorLiwentao/proofatlas-research-notes/blob/80a4dcf191c5ddde409642495ace6a82e4e6af53/problems/378/lieb-oxford.pdf
+
+status:
+  scope: >-
+    The original sharp-constant question and Theorems 1.1 and 1.2 of
+    the Lieb–Oxford draft. Intermediate steps in the curvature and
+    first-passage drafts are identified in the accompanying maps.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4.35.0, Mathlib, Lake Comparator, Lean kernel replay
+      prompting_notes: The user requested parallel independent audits and formal proofs of the original questions.
+  notes: The manuscripts credit Wentao Li and ChatGPT. The Lean work used parallel coding agents.
+
+fidelity:
+  divergences: >-
+    In the localization proof, ball layers give a nonnegative representation of
+    the Coulomb kernel. Measurable transfers reduce the count directly on laws.
+    The Nirenberg sample criterion is separate from the proposed spectral formula.
+
+review:
+  status: self-assessed
+  notes: >-
+    The comparison fixes the theorem statements and numerical definitions listed
+    in comparator.json. All modules are audited for axioms and replayed through
+    Solution. The two entry points share the supporting definitions.
+
+alignment:
+  statements:
+    - source: "Problem 378, exact least constant for symmetric probability measures"
+      lean: ProofAtlas.LiebOxford.sharp_lieb_oxford
+      module: ProofAtlas.LiebOxford.Sharp
+      status: proved
+    - source: "Problem 378, Theorem 1.1"
+      lean: ProofAtlas.LiebOxford.theorem_1_1
+      module: ProofAtlas.LiebOxford.Sharp
+      status: proved
+    - source: "Problem 378, Theorem 1.2"
+      lean: ProofAtlas.LiebOxford.theorem_1_2
+      module: ProofAtlas.LiebOxford.ParticleReduction
+      status: proved
+    - source: "Problem 259, Lemma 2.1"
+      lean: ProofAtlas.Nirenberg.Harmonic.apriori
+      module: ProofAtlas.Nirenberg.Parseval
+      status: proved
+    - source: "Problem 326, Theorem 4.1"
+      lean: ProofAtlas.FPP.Lattice.uniform_gap
+      module: ProofAtlas.FPP.Uniform
+      status: proved

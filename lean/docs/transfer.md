@@ -1,8 +1,8 @@
-# Lieb–Oxford, Lemma 4.1
+# Lieb–Oxford, particle reduction and padding
 
 [Source manuscript, §4](../../problems/378/lieb-oxford.tex) · [Lean proof](../ProofAtlas/LiebOxford/Transfer.lean)
 
-All names below lie in `ProofAtlas.LiebOxford.Transfer`.
+The first table uses the namespace `ProofAtlas.LiebOxford.Transfer`.
 
 | Paper step | Lean declaration | Scope |
 |---|---|---|
@@ -33,4 +33,23 @@ Summing over ordered pairs and including the diagonal yields a bound of 3a for t
 
 For a law with count at most m + 1, m ≥ 3M, let H be the event of count m + 1 and L that of count below M. The count dominates M times the sum of the indicators of H and the complement of L. Integrating and using the mean bound yields P(H) ≤ P(L). Pair the entire donor restriction with the normalized receiver restriction by a product measure, treating zero receiver mass separately. Subtract the matched receiver submeasure from the restriction outside H. Keep the unmatched part and add the two marginals after transfer. Each active count is now at most m almost surely. The expected counting measure is unchanged, and the expected pair sum has not increased. Induction gives the cap 3M.
 
-The specialization to an admissible law retains all active points in the prescribed set almost surely. For every measurable B the expected count in B is exactly the original intensity of A ∩ B. The bound is on the actual number of active labels. In particular, no tail estimate, regularity of the marginal, or existence of an optimal law is needed. The subsequent padding construction of Lemma 4.2 remains a separate step.
+The specialization to an admissible law retains all active points in the prescribed set almost surely. For every measurable B the expected count in B is exactly the original intensity of A ∩ B. The bound is on the actual number of active labels. In particular, no tail estimate, regularity of the marginal, or existence of an optimal law is needed.
+
+## From a count cap to a fixed law
+
+The following declarations lie in `ProofAtlas.LiebOxford`.
+
+| Paper step | Lean declaration | Scope |
+|---|---|---|
+| Lemma 4.2, label placement | [Transfer.measurable_restore, Transfer.activeKernel_sum](../ProofAtlas/LiebOxford/Fill.lean) | Measurable increasing enumeration of active labels into K slots. Unordered pair costs between active positions are unchanged. |
+| Conditional estimates | [Transfer.restore_test, Transfer.restore_pairCost](../ProofAtlas/LiebOxford/Fill.lean) | Compute the expected counting measure and bound the cost of pairs involving added points, for every capped configuration. |
+| General padding | [Transfer.filled_intensity, Transfer.filled_pair, Transfer.exists_padding](../ProofAtlas/LiebOxford/FillLaw.lean) | Construct an admissible, symmetric K-particle law for each auxiliary radius T. Its F decreases by at most 2K²/T and its moment increases by at most K²/T. |
+| Existence of the optimum | [ValidAt, least_validAt_of_law](../ProofAtlas/LiebOxford/Fixed.lean), [law_nonempty, least_validAt](../ProofAtlas/LiebOxford/FixedPadding.lean) | The set of valid constants at each positive particle number has a least element. |
+| Lemma 4.2, limit | [ValidAt.capped, ValidAt.restriction](../ProofAtlas/LiebOxford/FixedPadding.lean) | Let T tend to infinity for arbitrary correlated laws with a count cap. |
+| Theorem 1.2, local input | [ValidAt.local_bound](../ProofAtlas/LiebOxford/FixedPadding.lean) | The fixed 3M-particle inequality applies to every bounded measurable piece of mass at most M. |
+| Removal of the support restriction | [tendsto_localDirect, tendsto_localPairs, tendsto_localF, valid_of_bounded](../ProofAtlas/LiebOxford/Limit.lean) | Pass to the limit along expanding balls in the direct, pair, and moment terms. |
+| Corollary 7.1, fixed counts | [ValidAt.mono_number](../ProofAtlas/LiebOxford/FixedPadding.lean) | A constant valid at K is valid at every positive N ≤ K, even for unbounded support. |
+
+For Lemma 4.2, sample K independent points in a distant ball. Overwrite the first positions with all active points, in increasing label order, then permute uniformly. The random number of added particles may depend on the positions of the original particles. Conditional on the original configuration, each pair involving an added point costs at most 2/T in expectation by the uniform-ball potential bound. This estimate also applies against a point mass. The argument uses the full K² as an upper bound on the number of pairs. The added intensity is the uniform density multiplied by the expected number of empty slots. The two densities have disjoint support, making their moments additive. The direct term increases by monotonicity.
+
+The proof takes the limit with error bounded by (2 + |C|)K²/T for a candidate constant C. This avoids assuming its sign. Padding the empty configuration also provides an explicit admissible law at each positive particle number. To remove a spatial restriction, the direct integrals converge over increasing Cartesian products of balls. For the pair integral, the contribution from configurations lying entirely inside the ball bounds the restricted cost from below. Every configuration eventually lies inside, so those lower bounds converge to the full cost. No moment of particle positions is required.

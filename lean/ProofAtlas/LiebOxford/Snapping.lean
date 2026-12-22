@@ -21,8 +21,8 @@ open scoped ENNReal
 variable {N : ℕ} {C : Type*} [Fintype C] {D : Set Point}
 
 /-- Sum the estimates on the restrictions of the original law to each box. -/
-theorem Grid.encode_family (g : Grid) (L : Law N) (hD : MeasurableSet D)
-    (M : ℕ) (hM : 0 < M) (hK : 3 * M ≤ g.K) (hmass : (volume.withDensity L.ρ) D ≤ M)
+theorem Grid.encode_family_of_cap (g : Grid) (L : Law N) (hD : MeasurableSet D)
+    (M : ℕ) (hM : 0 < M) (hK : min (3 * M) N ≤ g.K) (hmass : (volume.withDensity L.ρ) D ≤ M)
     (hI : (∫⁻ x in D, L.ρ x ^ (4/3 : ℝ)) ≤ 1)
     (z : C → Point) (hdis : Pairwise (Function.onFun Disjoint fun c => g.box (z c))) :
     ∃ p : C → g.Row → ℝ, (∀ c r, 0 ≤ p c r) ∧ (∀ c, (∑ r, p c r) = 1) ∧
@@ -37,7 +37,7 @@ theorem Grid.encode_family (g : Grid) (L : Law N) (hD : MeasurableSet D)
   have ht := g.total_loss_on L.measurable hD S hm hd hs hI
   have hfin := ENNReal.sum_ne_top.mp (ne_top_of_le_ne_top
     (ENNReal.div_ne_top ENNReal.ofReal_ne_top (by norm_num : (2 : ℝ≥0∞) ≠ 0)) ht)
-  choose p hp hprob hi hH hF using fun c => g.encode_F (z c) L hD M hM hK
+  choose p hp hprob hi hH hF using fun c => g.encode_F_of_cap (z c) L hD M hM hK
     ((measure_mono (hs c)).trans hmass) (hfin c (mem_univ _))
   have hsum : (∑ c, ∑ i, g.meanCount (p c) i) ≤ M := by
     apply (ENNReal.ofReal_le_ofReal_iff (Nat.cast_nonneg _)).mp
@@ -63,7 +63,17 @@ theorem Grid.encode_family (g : Grid) (L : Law N) (hD : MeasurableSet D)
     exact hle.trans (add_le_add (add_le_add le_rfl hl)
       (mul_le_mul_of_nonneg_left hsum (by positivity)))
 
-private theorem level_sqrt_bound (n : ℕ) :
+theorem Grid.encode_family (g : Grid) (L : Law N) (hD : MeasurableSet D)
+    (M : ℕ) (hM : 0 < M) (hK : 3 * M ≤ g.K) (hmass : (volume.withDensity L.ρ) D ≤ M)
+    (hI : (∫⁻ x in D, L.ρ x ^ (4/3 : ℝ)) ≤ 1)
+    (z : C → Point) (hdis : Pairwise (Function.onFun Disjoint fun c => g.box (z c))) :
+    ∃ p : C → g.Row → ℝ, (∀ c r, 0 ≤ p c r) ∧ (∀ c, (∑ r, p c r) = 1) ∧
+      (∑ c, ∑ i, g.meanCount (p c) i) ≤ M ∧ (∑ c, g.rowH (p c)) ≤ 1 ∧
+      (∑ c, localF L (D ∩ g.box (z c))) ≤ (∑ c, g.rowG (p c)) +
+        Real.sqrt (4 * Real.pi * g.offset) / 2 + g.K * g.halfLoss.toReal * M :=
+  g.encode_family_of_cap L hD M hM (min_le_of_left_le hK) hmass hI z hdis
+
+theorem level_sqrt_bound (n : ℕ) :
     Real.sqrt (4 * Real.pi * (level n).offset) / 2 ≤ 3 / ((level n).t : ℝ) := by
   let g := level n
   let t := (g.t : ℝ)
@@ -86,7 +96,7 @@ private theorem level_sqrt_bound (n : ℕ) :
   field_simp
   norm_num
 
-private theorem level_pair_bound (n : ℕ) :
+theorem level_pair_bound (n : ℕ) :
     (level n).K * (level n).halfLoss.toReal * ((level n).t : ℝ)^3 ≤
       1 / ((level n).t : ℝ) := by
   let g := level n
