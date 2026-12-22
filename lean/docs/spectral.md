@@ -48,3 +48,35 @@ $$
 $$
 
 This applies unconditionally to the finite tables in the stated range of dimensions, n and translations. To recover the lower limit in the paper one still needs a uniform bound on D for translates of projected realizing profiles. In particular, that step requires the product estimate of Lemma 4.1 and control of the projection error. Computing D at a single level cannot justify the limit.
+
+### Separating multiplication estimates from the residual
+
+[Products.lean](../ProofAtlas/Nirenberg/Products.lean) proves an explicit estimate of D. `Product.Pairing.bound` takes the supremum of the squared output norm over the product of two weighted unit balls. `Product.compact_ellipsoid` and `Product.Pairing.estimate` establish boundedness and rescale the estimate to arbitrary inputs. All weights used by the application are positive at positive n and for nonnegative Laplace eigenvalues.
+
+The polarizations `Data.vProduct` and `Data.rProduct` symmetrize the two quadratic formulas, so `Data.v_difference` and `Data.r_difference` hold even for nonsymmetric input tables. Write P for `Data.productConstant`, the product of the squared norms for the three maps
+
+* the reciprocal profile pairing from H² × H² to H²,
+* the same pairing from H² × H¹ to H¹,
+* the curvature pairing from H² × H¹ to H⁻¹.
+
+The scalar input coordinate is included. Write E for `Data.centerError`, the squared H⁻¹ error at the translated center. `Data.curvature_product` bounds the squared variation between any two inputs. `Data.residualScale_le` then gives D ≤ 216P + 2n²E whenever the squared strong norm of the center is at most C. Finally, `Data.lower_via_products` substitutes this bound in the inequality for ρₙ for all n ≥ max(4096,2C). The theorem makes no estimate of the operator norms for actual spherical harmonics. Uniform control of P and n²E is the remaining analytic step on this side of the limit.
+
+### Projection and the lower limit
+
+[Projection.lean](../ProofAtlas/Nirenberg/Projection.lean) and [LowerLimit.lean](../ProofAtlas/Nirenberg/LowerLimit.lean) relate these weighted norms to the coefficient spaces of [Compactness.lean](../ProofAtlas/Nirenberg/Compactness.lean). The following results use the `Spectral.Series` namespace, except for `Harmonic.H2Bound`.
+
+| Step | Checked statements |
+| --- | --- |
+| Translation to the finite matrix variables | `translation_a`, `translation_c`, `translation_strong`, `translation_weak_diff` compute the scalar, all coefficients and both norm expressions. |
+| Consistency of truncation | `table_V` and `table_R` match the two polynomial stages. `R_padding` proves that extending by zero does not change any curvature coefficient when Gᵢₚᵩ vanishes for degrees ℓᵢ > ℓₚ + ℓᵩ. |
+| H² projection tail | `Harmonic.H2Bound.tail` gives a squared H¹ error at most C/n² for squared H² norm at most C. |
+| Center error | `truncation_error` compares the outputs at n and m ≥ n using the product constant at m. If these constants are eventually bounded, `curvature_converges` gives a limit K coordinatewise and `center_rate` gives E = O(n⁻²). |
+| Passage to the limit | `harmonic_div` proves h(n)/n → 0 by Cesàro convergence. `lowerValue_le` and `profile_lower` show that for each profile (a,f) with f in H², the shifted top eigenvalue for its coefficient limit eventually exceeds every b < a² under the degree support and bounded product hypotheses. |
+
+The arrays in this argument are supplied as numerical data. For the sphere one still needs the spherical harmonic construction, the degree support and product bounds for its actual triple integrals, and identification of the coefficient limit with the geometric curvature. The result does not supply those inputs.
+
+### Upper selection
+
+[Upper.lean](../ProofAtlas/Nirenberg/Upper.lean) reverses the transformation from a finite node to a finitely supported harmonic profile. Under the degree support rule, `Series.score_identity` shows that the subtracted sum is n times the **full** squared H⁻¹ error against the projection of the target. At a positive level `Series.select` finds such a profile with a pointwise score at least the spectral score. The estimate uses the uncompressed polynomial and the actual shifted eigenvalue.
+
+For a positive threshold exceeded infinitely often, `Series.select_subseq` extracts a strictly increasing sequence of levels and profiles with scalar rewards above the threshold. Its last implication records exactly where the geometric energy inequality is needed. If the fourth power of each selected reward is bounded by three times the squared dual curvature norm, the curvatures converge to the unprojected target in H⁻¹. [Coercivity.lean](../ProofAtlas/Nirenberg/Coercivity.lean) relates that bound to the two test identities and cubic estimate. The test identities and the geometric compactness argument have yet to be verified for the selected metrics.

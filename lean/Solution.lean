@@ -16,4 +16,11 @@ alias particleCap := LiebOxford.Transfer.support_reduction
 alias weakCompactness := FPP.normalizedLaws_compact
 alias passageMoment := FPP.Lattice.finiteTime_secondMoment
 
+alias sampleCriterion := Nirenberg.Samples.prescribable_iff_feasible
+alias compactness := Nirenberg.Harmonic.rellich
+alias upperTable := FPP.Lattice.upper_eventually_lt
+alias kernelSplit := LiebOxford.split_coulomb
+alias kernelLayers := LiebOxford.coulomb_factor
+alias rounding := LiebOxford.round_level_family
+
 end ProofAtlas.Checkpoints

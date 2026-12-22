@@ -9,7 +9,7 @@ The following guides distinguish the proved steps from the remaining work.
 |---|---|---|
 | #259 | [Geometry and reciprocal substitution](docs/259.md) · [Finite Hermite matrices and trial vectors](docs/spectral.md) | Identify the actual harmonic tables, prove the analytic estimates and compactness for smooth metrics, then prove the spectral limit and attainment |
 | #326 | [Radial tests and proof audit](docs/326.md) · [Four-sample estimates and passage times](docs/detours.md) | Establish the phase and shape results for i.i.d. weights and verify the uniform approximation by the listed rational tests |
-| #378 | [Energy and array bounds](docs/378.md) · [Particle transfer](docs/transfer.md) | Establish localization, realization and encoding for all admissible laws, then prove sharpness of the series |
+| #378 | [Energy and array bounds](docs/378.md) · [Localization](docs/localization.md) · [Particle transfer](docs/transfer.md) | Establish localization, realization and encoding for all admissible laws, then prove sharpness of the series |
 
 The [comparator targets](Challenge.lean) include the curvature equation,
 its reciprocal reparametrization, the shifted Rayleigh formula, weak
@@ -17,7 +17,11 @@ compactness of the four-sample class, the finite-box second moment, the
 radial minimization, the finite array witness, and the reduction from a mean
 particle bound to an almost-sure cap. The last result uses measurable
 transfers directly on the probability law and avoids a compactness argument
-for a minimizing configuration. These targets are intermediate theorems.
+for a minimizing configuration. Other targets cover the Coulomb kernel decomposition, finite row rounding,
+and an upper passage-time estimate along varying laws and directions.
+For #259 the sampled derivative criterion characterizes prescribability
+using a family of finite systems with real sample sites. The proposed
+spectral formula still requires a separate proof.
 
 ## Reproduce
 

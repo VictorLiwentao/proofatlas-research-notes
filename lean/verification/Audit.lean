@@ -12,6 +12,12 @@ import Lean.Util.CollectAxioms
 #print axioms ProofAtlas.Checkpoints.particleCap
 #print axioms ProofAtlas.Checkpoints.weakCompactness
 #print axioms ProofAtlas.Checkpoints.passageMoment
+#print axioms ProofAtlas.Checkpoints.sampleCriterion
+#print axioms ProofAtlas.Checkpoints.compactness
+#print axioms ProofAtlas.Checkpoints.upperTable
+#print axioms ProofAtlas.Checkpoints.kernelSplit
+#print axioms ProofAtlas.Checkpoints.kernelLayers
+#print axioms ProofAtlas.Checkpoints.rounding
 
 -- Check all declarations by defining module, including private auxiliaries.
 open Lean in

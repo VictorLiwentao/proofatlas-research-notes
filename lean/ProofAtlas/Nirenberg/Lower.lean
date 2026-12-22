@@ -116,4 +116,3 @@ theorem translated_lower (hn : 4096 ≤ n) (hμ : ∑ i, (μ i)^2 ≤ (n:ℝ)^3/
       mul_le_mul_of_nonneg_right (d.pointwise_lower μ hn' hC k) (mass_nonneg ..)
 
 end ProofAtlas.Nirenberg.Spectral.Data
-

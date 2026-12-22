@@ -12,7 +12,13 @@
     "ProofAtlas.Checkpoints.arrayWitness",
     "ProofAtlas.Checkpoints.particleCap",
     "ProofAtlas.Checkpoints.weakCompactness",
-    "ProofAtlas.Checkpoints.passageMoment"
+    "ProofAtlas.Checkpoints.passageMoment",
+    "ProofAtlas.Checkpoints.sampleCriterion",
+    "ProofAtlas.Checkpoints.compactness",
+    "ProofAtlas.Checkpoints.upperTable",
+    "ProofAtlas.Checkpoints.kernelSplit",
+    "ProofAtlas.Checkpoints.kernelLayers",
+    "ProofAtlas.Checkpoints.rounding"
   ],
   "definition_names": [],
   "permitted_axioms": [

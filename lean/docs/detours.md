@@ -1,6 +1,6 @@
 # #326 · Four samples and finite-box passage times
 
-[Lean source](../ProofAtlas/FPP/Detours.lean) · [Version 2 manuscript](../../problems/326/fpp-shapes.tex) · [Proof audit](../../problems/326/verification.md)
+[Passage times](../ProofAtlas/FPP/Detours.lean) · [Extension](../ProofAtlas/FPP/TimeConstant.lean) · [Upper test](../ProofAtlas/FPP/Upper.lean) · [Cost stability](../ProofAtlas/FPP/CostStability.lean) · [Coupling](../ProofAtlas/FPP/Coupling.lean) · [Version 2 manuscript](../../problems/326/fpp-shapes.tex) · [Proof audit](../../problems/326/verification.md)
 
 All declarations below are in `ProofAtlas.FPP`. The law space is
 `ProbabilityMeasure ℝ≥0` with its weak topology. Only the minimum of four
@@ -20,6 +20,12 @@ allows an atom at zero of any size, as required for compactness.
 | (2.1), right side | `Lattice.passageTime`, `Lattice.shift_measurePreserving`, `Lattice.expected_add_le`, `Lattice.tendsto_meanTime_div`, `Lattice.timeConstant_eq_inf` | The limit of expected passage times divided by distance along a ray equals the infimum of these ratios |
 | (2.4), lattice directions | `Lattice.timeConstant_lipschitz`, `Lattice.timeConstant_neg`, `Lattice.timeConstant_nsmul`, `Lattice.timeConstant_add_le` | Lipschitz estimate, symmetry, homogeneity and triangle inequality on integer vectors |
 | Theorem 4.1, upper estimate | `Lattice.tendsto_boxTime`, `Lattice.tendsto_finiteMean`, `Lattice.timeConstant_upperSemicontinuous` | Passage times and expectations on increasing boxes converge to their infinite-volume counterparts. The expected time constant in a lattice direction is upper semicontinuous in the law |
+| (2.4), all real vectors | `Lattice.planeTime_location`, `Lattice.timeSeminorm`, `Lattice.timeSeminorm_point`, `Lattice.timeSeminorm_lipschitz` | The unique continuous extension agreeing with the rescaled samples is a seminorm on ℝ² with Lipschitz constant 1458 |
+| §2 and Theorem 4.1 | `Lattice.planeTime_joint_upperSemicontinuous`, `Lattice.planeTime_le_rawUpper`, `Lattice.rawUpper_continuous` | Joint upper semicontinuity in the law and direction. Fixed finite-graph upper bounds are continuous |
+| (2.6) | `Lattice.graphs_finite`, `Lattice.upper`, `Lattice.upper_attained`, `Lattice.planeTime_le_upper` | The upper entry, including the default and correction, is a finite minimum and bounds the time constant of its own law |
+| Theorem 4.1, first inequality of (4.2) | `Lattice.exists_graphBound_lt`, `Lattice.upper_eventually_lt`, `Lattice.upper_tendsto` | The upper limit along varying laws, observation points and levels is bounded by the limiting law’s seminorm at the limiting direction. At a fixed law and direction the entries converge |
+| §2, correction term | `Lattice.boxEdges_ncard`, `Lattice.Trip.cut`, `Lattice.Trip.adjust_finset`, `Lattice.boxTime_error` | Exact count 4b(2b+1) and the deterministic graph perturbation bound, even for walks traversing one bond repeatedly |
+| (2.7) | `Lattice.failedEdges_measure`, `Lattice.exceptional_cost`, `Lattice.coupled_mean_bound`, `Lattice.coupled_bracket` | An arbitrary one-edge coupling as in (2.5) gives both inequalities, with the correction from (2.6) |
 
 ## Proof details and audit
 
@@ -29,6 +35,12 @@ allows an atom at zero of any size, as required for compactness.
 * **Fixed graph.** A given walk has continuous cost, giving the upper semicontinuity of the infimum. For the lower bound choose a scalar strictly below one. On a neighborhood of the initial weights, each new edge weight is at least this scalar times its old value. Only the finitely many positive weights need restrictions. Taking infima preserves this inequality. This avoids a choice of shortest paths at ties. Truncating the continuous cost at n loses at most (1458 ‖z‖∞)² / n in expectation, uniformly over D. Hence finite-box expectations are continuous under weak convergence.
 
 * **Infinite volume.** The infimum of all costs over all finite boxes accounts for every finite walk. Passage time is upper semicontinuous in the weights by testing a single walk at a strict threshold. The product law is invariant under translation because reindexing the unrestricted set of symmetric coordinates preserves independence and the common marginal. Concatenation implies subadditivity of expectations. Fekete's lemma identifies the limit and infimum of the normalized expectations. Monotone convergence from above is legitimate for increasing boxes because the detours give the initial integrable bound. Approximating first by a long ray and then by a large fixed box proves upper semicontinuity in the law.
+
+* **All directions.** Scaling each of two integer points by the other denominator proves a Lipschitz bound independent of denominators. The infimum over all rational samples plus 1458 times the distance gives a Lipschitz extension. Rounding both coordinates of a real point down on successively finer common grids proves density. Applying continuity to the triangle inequality and integer homogeneity on these grids yields the real seminorm. Joint upper semicontinuity follows by approximation with one rational sample at a time.
+
+* **Upper entries.** For a strict upper threshold first approximate the direction on a grid of the square boundary. Each numerator has exactly the grid denominator as its sup norm. A long multiple of this vector gives the desired expectation by subadditivity. An enlarged finite box suffices for a strict inequality. Fix this single box and numerator while varying the edge law and direction. Continuity of the box mean and convergence of the correction term preserve the inequality eventually. This works even if the finite minimum is realized by different graphs at every level.
+
+* **Changes in the law.** To compare two edge fields when one bond changes, decompose any walk at that bond. Concatenating two affected segments requires only one crossing when the first and last uses have the same orientation. Opposite orientations let us join the retained pieces at the same vertex, dropping both crossings. Induction over changed bonds bounds the total extra cost by the sum of the edge perturbations even when shortest paths are tied. Outside the exceptional event this costs at most the edge count divided by n. The event itself has probability at most twice the edge count divided by n². Hölder's inequality bounds the additional expectation using the second moment of the original box time.
 
 ## Boundary of the result
 
