@@ -70,7 +70,7 @@ j+1 and j. The Lipschitz bound on the restricted domain follows from
 regularity of the observation map outside this domain is used.
 
 The upper bound applies to arbitrary sampling points, including repetitions.
-These proofs establish no general lower bound or interpolation theorem.
+The matching lower bound and box assertions use the constructions in §6.3 below.
 
 ## Section 8, compactness and exclusion
 
@@ -170,3 +170,60 @@ with the direction grid in the proof of Theorem 1.1.
 by the computed `errorRat` of the chosen positive level.
 `rationalEval_error_bracket` gives the same bound for any normalized law
 between the decoded profile and the decoded upper table in every direction.
+
+## Section 6.4, terminating search for a rational box
+
+The executable entry point is `Lattice.rationalBox k S ε` with proofs
+that k is positive, S has distinct rational samples in [0,1], the sample
+count d is at most 2k−1 and ε is a positive rational. It returns a function
+from `Fin d` to pairs of rationals in the original sample order.
+`rationalBox_spec` proves the nondegeneracy of all intervals and both
+realization properties for every vector in the resulting closed box.
+
+The search simultaneously refines the candidate inputs and the table
+accuracy. It uses a common mesh of denominator n for all signed parameters
+and evaluates the resulting laws at level 2n. Thus any positive integer n
+can be used once the candidates are on that mesh.
+
+| Module | Theorems and algorithm |
+| --- | --- |
+| BinCounts | `Bins.counts` and `Bins.atomic_map` assign exactly 2(2n)⁷ copies to each of n equiprobable entries. The proof splits (0,1] into consecutive half-open intervals and preserves the endpoint convention. |
+| RationalLayers | `Layers.Mesh.codeCounts`, `atom_eq`, `atomic_eq`, `counts_mem` and `data_scaled` identify the decoded table law exactly as the input law at half the passage times. The atom cap follows from checking the total height at the highest corner. |
+| FaceValues | `estimate_error` normalizes the direction using (1,(1−s)/(1+s)). The factor from the direction and time rescaling is 1+s, so the error is at most twice the computed error at level 2n. |
+| FaceValues | `pass` uses the upper bound on each low face and the lower bound on its opposite high face. The two vertices are enough by monotonicity. `pass_sound` applies `Layers.realize_vertices` to the closed middle thirds of the strict gaps. No contact threshold comparisons occur in the test. |
+| BoxStage | `BoxSearch.stage` searches all signed integer corners in [−n,n], rational completions in the finite coordinate list, and maps selecting the requested samples. `stage_sound` projects the two simultaneous realizations. `complete` constructs a rational sorted completion for the termination proof. |
+| BoxSearch | `BoxSearch.ordered_stage` uses `Layers.Mesh.plan_sequence` and the vanishing tolerances to prove that **every sufficiently large** stage succeeds. `BoxSearch.terminates` supplies the proof for the natural-number search. `rationalBox` takes the first successful stage and selects the lexicographically least endpoint list. |
+
+The search may examine enormous finite sets. The proof supplies termination
+with exact rational arithmetic and makes no efficiency claim. The analytic
+face estimates, joint smoothing argument and inward grid approximation are
+mapped in [finite-layers.md](finite-layers.md).
+
+## Radii themselves
+
+`RayRadius.lean` defines `rayRadius` as the supremum of the nonnegative
+multipliers of v(s) inside the limiting body. The direction has unit
+taxicab norm, so this definition uses the parametrization of Theorem 1.2.
+`rayRadius_isGreatest` and `rayRadius_eq` identify it as the attained
+positive reciprocal of the gauge. Coordinatewise inversion is
+differentiable on each image. Applying the Hausdorff-dimension inequality
+both ways gives `dimH_radiiData_eq` and `dimH_radiiData`.
+
+`RadiusBox.lean` proves `inverse_box`. The minimum endpoint vector of a
+closed gauge box is realized by an admissible law, so every minimum is
+positive and interval inversion exchanges the endpoints.
+`radii_box` gives the positive closed box for the two families.
+`rationalRadiiBox` and `rationalRadiiBox_spec` give the executable
+rational version and its proof.
+
+## High-density example
+
+`Diagonal.lean`, `Oriented.survives_pos`, specializes the bond estimate to
+the independent product field at p≥1−2⁻⁸. The two forward orientations
+give distinct unordered bonds, so the finite intersection bound follows
+by independence. For an endpoint reached at time n, averaging the endpoint
+with its coordinate swap yields a lower bound by n times the diagonal
+gauge. Uniform convergence of the passage times supplies the reverse
+inequality at arbitrarily large times. This gives
+`Oriented.diagonal_contact` and `Oriented.example_diagonal_contact` for
+P=1−2⁻⁹ in §9.1.

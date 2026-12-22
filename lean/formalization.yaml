@@ -37,8 +37,8 @@ status:
     All three original questions, including Theorem 1.1 of each draft,
     Theorem 1.2 and Corollary 7.1 of the Lieb–Oxford draft, Theorems
     1.2 and 5.1 and Corollary 6.2 of the Nirenberg draft. For the
-    first-passage draft, the sharp dimension and common open box claims of
-    Theorem 1.2, and all of Theorem 1.3.
+    first-passage draft, Theorems 1.2–1.4 and 4.1 and the corollaries in
+    sections 4, 6, 7 and 8, including both effective constructions.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -198,4 +198,48 @@ alignment:
     - source: "Problem 259, affine height example"
       lean: ProofAtlas.Nirenberg.Height.affine_height_score
       module: ProofAtlas.Nirenberg.KazdanWarner
+      status: proved
+    - source: "Problem 326, rational box in Theorem 1.2"
+      lean: ProofAtlas.FPP.Lattice.rationalBox_spec
+      module: ProofAtlas.FPP.BoxSearch
+      status: proved
+    - source: "Problem 326, reciprocal data and dimension"
+      lean: ProofAtlas.FPP.Lattice.dimH_radiiData
+      module: ProofAtlas.FPP.RayRadius
+      status: proved
+    - source: "Problem 326, box of radii with rational endpoints"
+      lean: ProofAtlas.FPP.Lattice.rationalRadiiBox_spec
+      module: ProofAtlas.FPP.RadiusBox
+      status: proved
+    - source: "Problem 326, smooth non-identification"
+      lean: ProofAtlas.FPP.Lattice.smooth_nonidentification
+      module: ProofAtlas.FPP.NonIdentifiability
+      status: proved
+    - source: "Problem 326, absence of polynomial identities"
+      lean: ProofAtlas.FPP.Lattice.smooth_rayRadius_polynomial
+      module: ProofAtlas.FPP.NonIdentifiability
+      status: proved
+    - source: "Problem 326, Theorem 1.4"
+      lean: ProofAtlas.FPP.Exclusion.computable_infinite_support
+      module: ProofAtlas.FPP.InfiniteSupport
+      status: proved
+    - source: "Problem 326, radial oscillation in section 7"
+      lean: ProofAtlas.FPP.Interpolation.prescribed_signs
+      module: ProofAtlas.FPP.Oscillation
+      status: proved
+    - source: "Problem 326, finite agreement in section 8"
+      lean: ProofAtlas.FPP.Interpolation.finite_agreement
+      module: ProofAtlas.FPP.PrefixSeparation
+      status: proved
+    - source: "Problem 326, example in section 9.1"
+      lean: ProofAtlas.FPP.Lattice.Examples.explicit_box
+      module: ProofAtlas.FPP.ExplicitBox
+      status: proved
+    - source: "Problem 326, first test level in section 9"
+      lean: ProofAtlas.FPP.Lattice.Examples.first_evaluation
+      module: ProofAtlas.FPP.FirstLevel
+      status: proved
+    - source: "Problem 259, rotational invariance of the finite spectrum"
+      lean: ProofAtlas.Nirenberg.Harmonic.Spatial.eigenvalues_rotate
+      module: ProofAtlas.Nirenberg.SpatialInvariance
       status: proved

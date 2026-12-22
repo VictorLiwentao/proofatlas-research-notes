@@ -76,6 +76,16 @@ import Lean.Util.CollectAxioms
 #print axioms ProofAtlas.Checkpoints.simultaneousRadii
 #print axioms ProofAtlas.Checkpoints.rectangleExcluded
 #print axioms ProofAtlas.Checkpoints.finiteSeparation
+#print axioms ProofAtlas.Checkpoints.rationalGaugeBox
+#print axioms ProofAtlas.Checkpoints.radiusDimension
+#print axioms ProofAtlas.Checkpoints.rationalRadiusBox
+#print axioms ProofAtlas.Checkpoints.smoothAgreement
+#print axioms ProofAtlas.Checkpoints.smoothPolynomials
+#print axioms ProofAtlas.Checkpoints.radialSigns
+#print axioms ProofAtlas.Checkpoints.finiteAgreement
+#print axioms ProofAtlas.Checkpoints.infiniteSupport
+#print axioms ProofAtlas.Checkpoints.threeGauges
+#print axioms ProofAtlas.Checkpoints.levelOne
 
 -- Check all declarations by defining module, including private auxiliaries.
 open Lean in

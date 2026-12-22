@@ -91,4 +91,15 @@ alias simultaneousRadii := FPP.Interpolation.infinite_interpolation
 alias rectangleExcluded := FPP.Lattice.Examples.rectangle_excluded
 alias finiteSeparation := FPP.Exclusion.gap_sound
 
+alias rationalGaugeBox := FPP.Lattice.rationalBox_spec
+alias radiusDimension := FPP.Lattice.dimH_radiiData
+alias rationalRadiusBox := FPP.Lattice.rationalRadiiBox_spec
+alias smoothAgreement := FPP.Lattice.smooth_nonidentification
+alias smoothPolynomials := FPP.Lattice.smooth_rayRadius_polynomial
+alias radialSigns := FPP.Interpolation.prescribed_signs
+alias finiteAgreement := FPP.Interpolation.finite_agreement
+alias infiniteSupport := FPP.Exclusion.computable_infinite_support
+alias threeGauges := FPP.Lattice.Examples.explicit_box
+alias levelOne := FPP.Lattice.Examples.first_evaluation
+
 end ProofAtlas.Checkpoints

@@ -52,3 +52,18 @@ the threshold of direction `j+1`. Strict increase ensures a positive
 response in direction `j`. Equality in the later contact condition is
 permitted because the threshold is attained. This route also handles a
 sequence starting on the axis or tending to the diagonal.
+
+## Two corollaries
+
+| Paper | Lean declarations | Argument checked |
+| --- | --- | --- |
+| §7, prescribed signs | [radialFactor_max, contact_line, prescribed_signs, infinite_reversals](../ProofAtlas/FPP/Oscillation.lean) | The reciprocal of the sample is the maximum radial factor. Given any sequence of three-way comparisons, choose interval endpoints independently for the two laws. Reflection and the one-norm bound give the common contact set on the entire line. The explicit sequence `1/(n+1)` has alternating strict comparisons tending to the diagonal. |
+| §8.1, finite prefix | [short_near, short_fit](../ProofAtlas/FPP/TruncatedFit.lean), [short_few, short_diagonal, match_prefix](../ProofAtlas/FPP/PrefixMatch.lean) | Delete all later jumps, prove the same error bounds between the prefix and full responses, and solve the finite inverse problem afresh. A cutoff among the first `m` flags yields at most `m+1` values. The diagonal still has time constant one. |
+| §8.1, infinite competitors | [boundedData_avoid_box, no_finite_competitor](../ProofAtlas/FPP/CompactAtoms.lean), [avoiding_cube](../ProofAtlas/FPP/AvoidingCube.lean) | Reserve disjoint blocks of lengths 2, 4, 6 and so on after the prefix. In each block a nondegenerate subbox misses every corresponding bounded finite observation. Its diagonal carries one free unit-interval coordinate. These simultaneous choices define a closed embedding of the Hilbert cube in the data product. |
+| Corollary 8.1 | [sector_radius_eq](../ProofAtlas/FPP/Sector.lean), [extend_list, Samples.separate, finite_agreement](../ProofAtlas/FPP/PrefixSeparation.lean) | For any finite set of directions, one finite law and every member of a closed Hilbert cube of shapes have identical listed radii. No shape in that cube admits a finite-law realization. Every law is supported inside the prescribed small window. Each member separately admits a finite match on every longer prefix of the constructed sequence. |
+
+The finite competitor count is one plus the number of distinct
+nondiagonal directions up to lattice symmetry. This includes the empty
+list and the case where only the diagonal is prescribed. Finite laws
+with zero mass at or above the bond threshold have vanishing time
+constant and cannot realize these compact bodies.

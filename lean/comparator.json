@@ -76,7 +76,17 @@
     "ProofAtlas.Checkpoints.sharpDimension",
     "ProofAtlas.Checkpoints.simultaneousRadii",
     "ProofAtlas.Checkpoints.rectangleExcluded",
-    "ProofAtlas.Checkpoints.finiteSeparation"
+    "ProofAtlas.Checkpoints.finiteSeparation",
+    "ProofAtlas.Checkpoints.rationalGaugeBox",
+    "ProofAtlas.Checkpoints.radiusDimension",
+    "ProofAtlas.Checkpoints.rationalRadiusBox",
+    "ProofAtlas.Checkpoints.smoothAgreement",
+    "ProofAtlas.Checkpoints.smoothPolynomials",
+    "ProofAtlas.Checkpoints.radialSigns",
+    "ProofAtlas.Checkpoints.finiteAgreement",
+    "ProofAtlas.Checkpoints.infiniteSupport",
+    "ProofAtlas.Checkpoints.threeGauges",
+    "ProofAtlas.Checkpoints.levelOne"
   ],
   "definition_names": [
     "ProofAtlas.LiebOxford.level",
@@ -141,7 +151,21 @@
     "ProofAtlas.FPP.Lattice.Oriented.right",
     "ProofAtlas.FPP.Lattice.Oriented.Mesh.Good",
     "ProofAtlas.FPP.Exclusion.GapTest",
-    "ProofAtlas.FPP.Lattice.Atoms.net"
+    "ProofAtlas.FPP.Lattice.Atoms.net",
+    "ProofAtlas.FPP.Lattice.rayRadius",
+    "ProofAtlas.FPP.Lattice.radiiData",
+    "ProofAtlas.FPP.Lattice.rationalBox",
+    "ProofAtlas.FPP.Lattice.BoxSearch.Realized",
+    "ProofAtlas.FPP.Lattice.rationalRadiiBox",
+    "ProofAtlas.FPP.Lattice.RealizedRadii",
+    "ProofAtlas.FPP.Lattice.Atoms.sampleDistance",
+    "ProofAtlas.FPP.Interpolation.NoFiniteLaw",
+    "ProofAtlas.FPP.Exclusion.stage",
+    "ProofAtlas.FPP.Exclusion.law",
+    "ProofAtlas.FPP.Exclusion.body",
+    "ProofAtlas.FPP.Exclusion.rationalHull",
+    "ProofAtlas.FPP.Exclusion.approximateLaw",
+    "ProofAtlas.FPP.Exclusion.approximateBody"
   ],
   "permitted_axioms": [
     "propext",

@@ -1,3 +1,4 @@
+import ProofAtlas.FPP.InfiniteSupport
 import ProofAtlas.LiebOxford.Formula
 import ProofAtlas.Nirenberg.RationalModes
 import ProofAtlas.FPP.Computed
@@ -75,3 +76,12 @@ def occupied : tiny.Cell := (⟨0,tiny.hside⟩,⟨0,tiny.hside⟩,⟨0,tiny.hsi
 #guard tiny.quotient == (2^33+2)/(20*(2^32+2))
 
 end LiebOxfordExamples
+
+/- At coarse tolerance 5 the constructive law search stops at stage zero.
+The empty interval list represents unit time with probability one. -/
+section
+open ProofAtlas.FPP.Exclusion
+#guard approximateLaw 5 (by decide) == []
+#guard decide (valid (approximateLaw 5 (by decide)) 1)
+#guard cut (approximateLaw 5 (by decide)) 1 == 1
+end

@@ -2,13 +2,12 @@
 
 This directory tracks the [three manuscripts and their archived checks](https://github.com/VictorLiwentao/proofatlas-research-notes/tree/80a4dcf191c5ddde409642495ace6a82e4e6af53/problems).
 The three original questions are formalized here. The guides distinguish
-the main theorems from further claims in the drafts. For #326, the search for rational box endpoints and the infinite-support
-example are still under verification.
+the main theorems from further claims in the drafts. They also map each numbered theorem and corollary of the three current drafts.
 
 | Draft | Paper-to-Lean map | Verified scope in this revision |
 |---|---|---|
 | #259 | [Geometry and analysis](docs/259.md) · [Finite Hermite matrices](docs/spectral.md) | [The original question](ProofAtlas/Nirenberg/Original.lean) and [Theorem 1.1](ProofAtlas/Nirenberg/Main.lean), including the spectral limit and attainment. [Theorem 1.2 and Corollary 6.2](docs/sharp-topology.md) and [Theorem 5.1](docs/effective-259.md). |
-| #326 | [Radial tests](docs/326.md) · [Passage times](docs/detours.md) · [Almost sure convergence](docs/almostsure.md) | [The original question and Theorem 1.1](ProofAtlas/FPP/Occurrence.lean), including optimal moment and attainment. The [sharp dimension formula](docs/finite-dimension.md), [common box](docs/finite-layers.md) and [Theorem 1.3](docs/interpolation.md) are also proved. |
+| #326 | [Radial tests](docs/326.md) · [Passage times](docs/detours.md) · [Almost sure convergence](docs/almostsure.md) | [The original question and Theorem 1.1](ProofAtlas/FPP/Occurrence.lean), including optimal moment and attainment. [Theorem 1.2](docs/finite-dimension.md), [Theorem 1.3](docs/interpolation.md) and [Theorem 1.4](docs/infinite-support.md). |
 | #378 | [Main proof](docs/378.md) · [Localization](docs/localization.md) · [Particle transfer](docs/transfer.md) · [Grid encoding](docs/encoding.md) | [The sharp constant and Theorem 1.1](ProofAtlas/LiebOxford/Sharp.lean), [Theorem 1.2](ProofAtlas/LiebOxford/ParticleReduction.lean) and [Corollary 7.1](ProofAtlas/LiebOxford/FixedUniform.lean). |
 
 ## Which smooth functions are Gauss curvatures?
@@ -47,9 +46,9 @@ for each admissible law.
 The origin must lie in the interior. The other condition is boundedness
 of the [radial tests](ProofAtlas/FPP/Generator.lean). The level alone
 determines each finite family of rational vectors. Each vector uses at
-most two radial measurements. When the tests are bounded their limit
-equals their supremum and is the least four-sample moment scale among
-realizing laws. An unbounded sequence tends to infinity. This countable
+most two radial measurements. For bodies with the origin in their interior, bounded tests converge
+to a limit that equals their supremum and is the least four-sample moment scale among
+realizing laws. In the unbounded case the tests tend to infinity. This countable
 test leaves the square question undecided.
 
 The [contact criterion](docs/cone.md) describes where the time constant
@@ -61,6 +60,16 @@ a common open box is realized by both these laws and laws with smooth
 densities. [Countably many directions](docs/interpolation.md) admit a
 continuous choice of laws for the prescribed intervals in Theorem 1.3.
 Their shapes contain a closed copy of the Hilbert cube.
+
+The [rational box algorithm](ProofAtlas/FPP/BoxSearch.lean) searches
+for strict signs at the extreme vertices and returns rational endpoints.
+The [infinite-support construction](docs/infinite-support.md) provides a
+single limit shape produced by a law on rational values in [1,2].
+Every finite law fails to realize that shape, even with unrestricted
+nonnegative real edge times. Two executable routines approximate the
+law in total variation and the body by rational polygons in Hausdorff
+distance. Their proofs guarantee termination for every positive rational
+tolerance. No useful bound on the search time is claimed.
 
 ## The Lieb–Oxford constant
 

@@ -1,3 +1,10 @@
+import ProofAtlas.FPP.RadiusBox
+import ProofAtlas.FPP.NonIdentifiability
+import ProofAtlas.FPP.PrefixSeparation
+import ProofAtlas.FPP.InfiniteSupport
+import ProofAtlas.FPP.ExplicitBox
+import ProofAtlas.FPP.FirstLevel
+import ProofAtlas.FPP.AtomDistance
 import ProofAtlas.FPP.SharpDimension
 import ProofAtlas.FPP.ContactCriterion
 import ProofAtlas.FPP.InfiniteInterpolation
@@ -585,5 +592,90 @@ theorem finiteSeparation {k n : ℕ} {P : Code} {δ : ℚ} {Y : Fin (2*k) → �
     (hk : 0 < k) (hp : valid P 1) (h : GapTest k P δ Y n) :
     Gap k P δ Y :=
   gap_sound hk hp h
+
+open FPP.Lattice Set in
+theorem rationalGaugeBox {d k : ℕ} {S : Fin d → ℚ} {ε : ℚ} (hk : 0 < k)
+    (hs : ∀ i, S i ∈ Icc (0:ℚ) 1) (hi : Function.Injective S)
+    (hd : d ≤ 2*k-1) (hε : 0 < ε) :
+    BoxSearch.Realized k S ε (rationalBox k S ε hk hs hi hd hε) :=
+  rationalBox_spec hk hs hi hd hε
+
+open FPP.Lattice Set MeasureTheory.Measure in
+theorem radiusDimension {d k : ℕ} {S : Fin d → ℝ} (hk : 0 < k)
+    (hs : ∀ i, S i ∈ Icc (0:ℝ) 1) (hi : Function.Injective S) :
+    dimH (radiiData k S) = min (d:ℝ≥0∞) ((2*k-1:ℕ):ℝ≥0∞) :=
+  dimH_radiiData hk hs hi
+
+open FPP.Lattice Set in
+theorem rationalRadiusBox {d k : ℕ} {S : Fin d → ℚ} {ε : ℚ} (hk : 0 < k)
+    (hs : ∀ i, S i ∈ Icc (0:ℚ) 1) (hi : Function.Injective S)
+    (hd : d ≤ 2*k-1) (hε : 0 < ε) :
+    let V := rationalRadiiBox k S ε hk hs hi hd hε
+    RealizedRadii k (fun i => S i) (ε:ℝ).toNNReal
+      (fun i => ((V i).1:ℝ)) (fun i => ((V i).2:ℝ)) :=
+  rationalRadiiBox_spec hk hs hi hd hε
+
+open FPP FPP.Lattice in
+theorem smoothAgreement {d : ℕ} {ε : ℝ≥0} (V : Fin d → Direction) (hε : 0 < ε) :
+    ∃ μ ν : AdmissibleLaw, SmoothDensity μ.val (1+ε) ∧ SmoothDensity ν.val (1+ε) ∧
+      limitShape μ ≠ limitShape ν ∧ ∀ i,
+        FPP.radius (limitShape μ) (V i) = FPP.radius (limitShape ν) (V i) :=
+  smooth_nonidentification V hε
+
+open FPP.Lattice Set in
+theorem smoothPolynomials {d : ℕ} {S : Fin d → ℝ} {ε : ℝ≥0}
+    (hs : ∀ i, S i ∈ Icc (0:ℝ) 1) (hi : Function.Injective S)
+    (hε : 0 < ε) {P : MvPolynomial (Fin d) ℝ}
+    (hp : ∀ ν : AdmissibleLaw, SmoothDensity ν.val (1+ε) →
+      MvPolynomial.eval (fun i => rayRadius ν (S i)) P = 0) :
+    P = 0 :=
+  smooth_rayRadius_polynomial hs hi hε hp
+
+open FPP.Lattice FPP.Interpolation in
+theorem radialSigns {s : ℕ → ℝ} {ε r : ℝ}
+    (hstart : s 0 ≤ 1) (ha : StrictAnti s) (ht : Tendsto s atTop (𝓝 r))
+    (hr : 0 ≤ r) (hε : 0 < ε) (σ : ℕ → Ordering) :
+    ∃ μ ν : AdmissibleLaw, Window μ ε ∧ Window ν ε ∧
+      (∀ t, lawTime μ (diamondPoint t) = 1 ↔ |t| ≤ r) ∧
+      (∀ t, lawTime ν (diamondPoint t) = 1 ↔ |t| ≤ r) ∧
+      ∀ n, Signed (σ n) (radialFactor μ (s n)) (radialFactor ν (s n)) :=
+  prescribed_signs hstart ha ht hr hε σ
+
+open FPP FPP.Lattice FPP.Interpolation Set in
+theorem finiteAgreement {ε : ℝ} {D : Set Direction} (hD : D.Finite) (hε : 0 < ε) :
+    ∃ μ : AdmissibleLaw, FewAtoms μ.val ((sector '' D \ {0}).ncard + 1) ∧ Window μ ε ∧
+      ∃ ν : (ℕ → unitInterval) → AdmissibleLaw, Continuous ν ∧
+        IsClosedEmbedding (fun y ↦ compactShape (ν y)) ∧
+        ∀ y, Window (ν y) ε ∧ NoFiniteLaw (limitShape (ν y)) ∧
+          ∀ v ∈ D, FPP.radius (limitShape μ) v = FPP.radius (limitShape (ν y)) v :=
+  finite_agreement hD hε
+
+open FPP.Lattice FPP.Interpolation FPP.Exclusion Set Metric in
+theorem infiniteSupport :
+    IsCompact body ∧ Convex ℝ body ∧ body = limitShape law ∧
+    (∀ᵐ t ∂law.val.toMeasure, t ∈ Icc (1:ℝ≥0) 2 ∧ ∃ q : ℚ, (q:ℝ) = t) ∧
+    (∀ᵐ w ∂field law.val, ShapeInclusions body w) ∧
+    (∀ (ν : ProbabilityMeasure ℝ≥0) (k : ℕ), FewAtoms ν k →
+      ∀ᵐ w ∂field ν, ¬ShapeInclusions body w) ∧
+    ∀ ε : ℚ, ∀ hε : 0 < ε,
+      valid (approximateLaw ε hε) 1 ∧
+      tvDist law.val.toMeasure (edgeLaw (X (approximateLaw ε hε))).val.toMeasure < (ε:ℝ) ∧
+      (rationalHull (approximateBody ε hε)).Nonempty ∧
+      hausdorffDist (rationalHull (approximateBody ε hε)) body < (ε:ℝ) :=
+  computable_infinite_support
+
+open FPP.Lattice FPP.Lattice.Examples Set in
+theorem threeGauges {a b c : ℝ}
+    (ha : a ∈ Icc ((2:ℝ)⁻¹^78) ((2:ℝ)⁻¹^76))
+    (hb : b ∈ Icc ((2:ℝ)⁻¹^106) ((2:ℝ)⁻¹^102))
+    (hc : c ∈ Icc ((2:ℝ)⁻¹^110) ((2:ℝ)⁻¹^109)) :
+    (∃ x ∈ Icc left right, FewAtoms (inputLaw x).val 2 ∧
+      (∀ᵐ t ∂(inputLaw x).val.toMeasure, t ∈ Icc 1 2) ∧ realizes (inputLaw x) a b c) ∧
+    (∃ x ∈ Icc left right, SmoothDensity (inputSmooth x).val 2 ∧ realizes (inputSmooth x) a b c) :=
+  explicit_box ha hb hc
+
+open FPP FPP.Lattice FPP.Lattice.Examples in
+theorem levelOne (K : Set Plane) : test K 0 = firstMax K / 1458 :=
+  first_evaluation K
 
 end ProofAtlas.Checkpoints
