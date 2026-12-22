@@ -1,14 +1,31 @@
 # Lean proofs for three ProofAtlas research drafts
 
 This directory tracks the [three manuscripts and their archived checks](https://github.com/VictorLiwentao/proofatlas-research-notes/tree/80a4dcf191c5ddde409642495ace6a82e4e6af53/problems).
-The exact sharp-constant question in #378 has a Lean proof. The other two
-main arguments are in progress in this revision.
+The main results for #326 and #378 have Lean proofs. The spectral
+characterization in #259 is in progress in this revision.
 
 | Draft | Paper-to-Lean map | Verified scope in this revision |
 |---|---|---|
-| #259 | [Geometry and analysis](docs/259.md) · [Finite Hermite matrices](docs/spectral.md) | A sampled derivative criterion, the actual sphere modes, a priori estimates and metric selection. The spectral limit and attainment remain open here. |
-| #326 | [Radial tests](docs/326.md) · [Passage times](docs/detours.md) | Directional convergence in mean, the lower certificate lemmas, the uniform gap and strict subcriticality for positive time constants. The characterization of actual growth sets is still in progress. |
-| #378 | [Main proof](docs/378.md) · [Localization](docs/localization.md) · [Particle transfer](docs/transfer.md) · [Grid encoding](docs/encoding.md) | [The sharp constant and Theorem 1.1](ProofAtlas/LiebOxford/Sharp.lean) and [particle reduction, Theorem 1.2](ProofAtlas/LiebOxford/ParticleReduction.lean). |
+| #259 | [Geometry and analysis](docs/259.md) · [Finite Hermite matrices](docs/spectral.md) | The spectral lower bound, metric selection, a priori estimates and compactness of the logarithms. The upper bound and attainment remain open here. |
+| #326 | [Radial tests](docs/326.md) · [Passage times](docs/detours.md) · [Almost sure convergence](docs/almostsure.md) | [The original question and Theorem 1.1](ProofAtlas/FPP/Occurrence.lean), including optimal moment and attainment. The additional interpolation results remain open. |
+| #378 | [Main proof](docs/378.md) · [Localization](docs/localization.md) · [Particle transfer](docs/transfer.md) · [Grid encoding](docs/encoding.md) | [The sharp constant and Theorem 1.1](ProofAtlas/LiebOxford/Sharp.lean), [Theorem 1.2](ProofAtlas/LiebOxford/ParticleReduction.lean) and [Corollary 7.1](ProofAtlas/LiebOxford/FixedUniform.lean). |
+
+## Which planar first-passage shapes occur?
+
+[The occurrence theorem](ProofAtlas/FPP/Occurrence.lean) is an equivalence
+for every compact convex subset of the plane. It uses almost sure inner
+and outer inclusions for all sufficiently large real times. The law is
+Borel, i.i.d. on nearest-neighbour edges, with mass at zero below the bond
+threshold and a finite second moment of the minimum of four independent
+samples.
+
+The origin must lie in the interior. The other condition is boundedness
+of the [radial tests](ProofAtlas/FPP/Generator.lean). The level alone
+determines each finite family of rational vectors. Each vector uses at
+most two radial measurements. When the tests are bounded their limit
+equals their supremum and is the least four-sample moment scale among
+realizing laws. An unbounded sequence tends to infinity. This countable
+test leaves the square question undecided.
 
 ## The Lieb–Oxford constant
 
@@ -31,7 +48,7 @@ The proof supplies an error guarantee without a practical numerical evaluation.
 
 ## Reproduce
 
-Use Linux with elan and bubblewrap (user namespaces enabled). From this
+Use Linux with Git, Python 3, elan and bubblewrap (user namespaces enabled). From this
 directory run
 
 ```sh
@@ -40,7 +57,7 @@ lake exe cache get
 ```
 
 The toolchain and Mathlib are pinned to 4.35.0. The manifest fixes transitive
-revisions. The script builds both entry points, audits the axioms of all
+revisions. The script builds both entry points, checks the dependency revisions and module list, runs [executable examples](verification/Examples.lean), audits the axioms of all
 project declarations loaded by [Solution](Solution.lean), runs the sandboxed
 Lake comparator and replays Solution and its imports from a fresh kernel.
 Only `propext`, `Classical.choice` and `Quot.sound` are permitted.
@@ -48,7 +65,7 @@ Only `propext`, `Classical.choice` and `Quot.sound` are permitted.
 separate namespace on hosts without `/run/user`. It keeps Lake's sandbox
 enabled.
 
-[Challenge](Challenge.lean) fixes the types of the intermediate results in
+[Challenge](Challenge.lean) fixes the types of the results in
 [comparator.json](comparator.json). [Solution](Solution.lean) uses aliases
 that inherit their actual types from the proofs. Challenge itself imports
 the supporting modules to prove the written statements without placeholders.

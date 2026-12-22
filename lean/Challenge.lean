@@ -1,3 +1,8 @@
+import ProofAtlas.FPP.Computed
+import ProofAtlas.FPP.Occurrence
+import ProofAtlas.LiebOxford.FixedUniform
+import ProofAtlas.Nirenberg.SpectralLower
+import ProofAtlas.Nirenberg.Noncollapse
 import ProofAtlas.LiebOxford.ParticleReduction
 import ProofAtlas.Nirenberg.Addition
 import ProofAtlas.Nirenberg.Parseval
@@ -277,5 +282,66 @@ open FPP FPP.Lattice in
 theorem uniformGap {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ n in atTop, ∀ (ν : normalizedLaws) (x : Direction), upper ν x n - lower ν x n < ε :=
   uniform_gap hε
+
+open scoped Pointwise
+
+open FPP FPP.Lattice in
+theorem firstPassage {K : Set (ℝ × ℝ)} (hk : IsCompact K) (hc : Convex ℝ K) :
+    (∃ ν : ProbabilityMeasure ℝ≥0, ν {0} < bondThreshold ∧ momentSq ν ≠ ∞ ∧
+      ∀ᵐ w ∂field ν, ∀ ε : ℝ, 0 < ε → ε < 1 → ∀ᶠ t : ℝ in atTop,
+        ((1-ε)*t) • K ⊆ wetRegion w t ∧ wetRegion w t ⊆ ((1+ε)*t) • K) ↔
+      0 ∈ interior K ∧ BddAbove (Set.range (test K)) :=
+  occurrence_criterion hk hc
+
+open FPP FPP.Lattice in
+theorem optimalMoment {K : Set Plane} (hk : IsCompact K) (hc : Convex ℝ K)
+    (ho : 0 ∈ interior K) :
+    (BddAbove (Set.range (test K)) ∧
+      IsLeast (shapeMoments K) (sSup (Set.range (test K))) ∧
+      sSup (Set.range (test K)) = sInf (shapeMoments K) ∧
+      Tendsto (test K) atTop (𝓝 (sSup (Set.range (test K))))) ∨
+    (¬ BddAbove (Set.range (test K)) ∧ shapeMoments K = ∅ ∧
+      Tendsto (test K) atTop atTop) :=
+  optimal_moment hk hc ho
+
+open FPP FPP.Lattice in
+theorem sparseFamily {n : ℕ} {F : Finset (Grid n → ℚ)} (hF : F ∈ family n)
+    {z : Grid n → ℚ} (hz : z ∈ F) : (Finset.univ.filter fun v => z v ≠ 0).card ≤ 2 :=
+  family_sparse hF hz
+
+open FPP FPP.Lattice in
+theorem rationalTest (K : Set Plane) (k : ℕ) (g : Grid (k+1) → ℚ)
+    (hg : ∀ p, (g p : ℝ) = radial K (direction (Nat.succ_pos k) p)) :
+    (testRat k g : ℝ) = test K k :=
+  testRat_eq K k g hg
+
+open FPP FPP.Lattice in
+theorem convergence : NormalizedLimit := normalized_limit
+
+open LiebOxford in
+theorem fixedNumber (n N : ℕ) (hn : 1 ≤ n) (hN : 1 ≤ N) :
+    ∃ Λ : ℝ, IsLeast {c | ValidAt N c} Λ ∧
+      0 ≤ Λ - (bFixed n N : ℝ) ∧ Λ - (bFixed n N : ℝ) ≤ 12 / 2^n :=
+  uniform_fixed n N hn hN
+
+open Nirenberg Nirenberg.Harmonic in
+theorem logCompactness {K : Sphere → ℝ} {F u : ℕ → Sphere → ℝ} {b : ℝ}
+    (h : Family K F u b) :
+    ∃ f : Coeff, ∃ φ : ℕ → ℕ, ∃ E : ℝ, StrictMono φ ∧ H1Bound f E ∧
+      (∀ n, H1Bound (coefficient (u n)) E) ∧
+      Tendsto (fun n => coefficient (u (φ n))) atTop (𝓝 f) ∧
+      Tendsto (fun n => ∑' i, (coefficient (u (φ n)) i - f i)^2) atTop (𝓝 0) :=
+  h.log_rellich
+
+open Nirenberg Nirenberg.Harmonic in
+theorem profileLimit {w K : Sphere → ℝ} {a : ℝ} (hw : Smooth w)
+    (he : ∀ c p, R a w c p = K (chart c p)) :
+    Tendsto (Spectral.Series.R gaunt a (coefficient w)) atTop (𝓝 (coefficient K)) :=
+  profile_coeff_tendsto hw he
+
+open Nirenberg Nirenberg.Spectral.Series in
+theorem spectralLower {K : Sphere → ℝ} (hK : Smooth K) :
+    beta K ≤ liminf (spectralScore K) atTop :=
+  beta_le_liminf hK
 
 end ProofAtlas.Checkpoints

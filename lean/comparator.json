@@ -35,7 +35,16 @@
     "ProofAtlas.Checkpoints.curvatureControl",
     "ProofAtlas.Checkpoints.addition",
     "ProofAtlas.Checkpoints.subcritical",
-    "ProofAtlas.Checkpoints.uniformGap"
+    "ProofAtlas.Checkpoints.uniformGap",
+    "ProofAtlas.Checkpoints.firstPassage",
+    "ProofAtlas.Checkpoints.optimalMoment",
+    "ProofAtlas.Checkpoints.sparseFamily",
+    "ProofAtlas.Checkpoints.rationalTest",
+    "ProofAtlas.Checkpoints.convergence",
+    "ProofAtlas.Checkpoints.fixedNumber",
+    "ProofAtlas.Checkpoints.logCompactness",
+    "ProofAtlas.Checkpoints.profileLimit",
+    "ProofAtlas.Checkpoints.spectralLower"
   ],
   "definition_names": [
     "ProofAtlas.LiebOxford.level",
@@ -51,7 +60,16 @@
     "ProofAtlas.LiebOxford.Grid.exponent",
     "ProofAtlas.LiebOxford.Grid.quotient",
     "ProofAtlas.LiebOxford.b",
-    "ProofAtlas.LiebOxford.Grid.firstWord"
+    "ProofAtlas.LiebOxford.Grid.firstWord",
+    "ProofAtlas.FPP.Lattice.Rounding.enumerate",
+    "ProofAtlas.FPP.Lattice.Rounding.upperRat",
+    "ProofAtlas.FPP.Lattice.LowerSearch.entry",
+    "ProofAtlas.FPP.Lattice.vectors",
+    "ProofAtlas.FPP.Lattice.family",
+    "ProofAtlas.FPP.Lattice.testRat",
+    "ProofAtlas.FPP.Lattice.errorRat",
+    "ProofAtlas.FPP.Lattice.firstLevel",
+    "ProofAtlas.LiebOxford.bFixed"
   ],
   "permitted_axioms": [
     "propext",

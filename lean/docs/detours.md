@@ -1,6 +1,6 @@
 # #326 · Four samples, passage times and the phase criterion
 
-[Passage times](../ProofAtlas/FPP/Detours.lean) · [Extension](../ProofAtlas/FPP/TimeConstant.lean) · [Upper test](../ProofAtlas/FPP/Upper.lean) · [Cost stability](../ProofAtlas/FPP/CostStability.lean) · [Coupling](../ProofAtlas/FPP/Coupling.lean) · [Rounding](../ProofAtlas/FPP/Rounding.lean) · [Scaling](../ProofAtlas/FPP/Scaling.lean) · [Ray blocks](../ProofAtlas/FPP/RayBlocks.lean) · [Directional limit](../ProofAtlas/FPP/RayLimit.lean) · [Symmetry](../ProofAtlas/FPP/Symmetry.lean) · [Percolation](../ProofAtlas/FPP/Percolation.lean) · [Subcriticality](../ProofAtlas/FPP/Subcritical.lean) · [Version 2 manuscript](../../problems/326/fpp-shapes.tex) · [Proof audit](../../problems/326/verification.md)
+[Passage times](../ProofAtlas/FPP/Detours.lean) · [Extension](../ProofAtlas/FPP/TimeConstant.lean) · [Upper test](../ProofAtlas/FPP/Upper.lean) · [Cost stability](../ProofAtlas/FPP/CostStability.lean) · [Coupling](../ProofAtlas/FPP/Coupling.lean) · [Rounding](../ProofAtlas/FPP/Rounding.lean) · [Scaling](../ProofAtlas/FPP/Scaling.lean) · [Ray blocks](../ProofAtlas/FPP/RayBlocks.lean) · [Directional limit](../ProofAtlas/FPP/RayLimit.lean) · [Symmetry](../ProofAtlas/FPP/Symmetry.lean) · [Percolation](../ProofAtlas/FPP/Percolation.lean) · [Subcriticality](../ProofAtlas/FPP/Subcritical.lean) · [Enumeration](../ProofAtlas/FPP/Enumeration.lean) · [Finite paths](../ProofAtlas/FPP/Paths.lean) · [Local sums](../ProofAtlas/FPP/LocalSum.lean) · [Rational upper test](../ProofAtlas/FPP/UpperRat.lean) · [Version 2 manuscript](../../problems/326/fpp-shapes.tex) · [Proof audit](../../problems/326/verification.md)
 
 All declarations below are in `ProofAtlas.FPP`. The law space is
 `ProbabilityMeasure ℝ≥0` with its weak topology. Only the minimum of four
@@ -33,6 +33,10 @@ allows an atom at zero of any size, as required for compactness.
 | §1–2, norm dichotomy | `Lattice.planeTime_swap`, `planeTime_reflect`, `planeTime_lower`, `planeTime_dichotomy` | The seminorm respects coordinate reflections and swaps and is either zero everywhere or bounded below by a positive multiple of the sup norm |
 | §2, critical probability | `Lattice.Link`, `infiniteCluster`, `theta`, `bondThreshold`, `percolation_probability` | The probability of an infinite cluster through the origin in the zero-cost field equals the Bernoulli connection probability evaluated at the zero mass. The threshold is the infimum of parameters with positive probability |
 | §2, phase criterion in one direction | `Lattice.eventually_no_infiniteCluster`, `sprinkle_tendsto`, `subcritical_of_positive`, `planeTime_eq_zero_of_supercritical` | A positive time constant forces the atom at zero strictly below the threshold. Critical and supercritical laws have identically zero time constant |
+| §2, finite search | `Lattice.Rounding.enumerate`, `fourMoment`, `atomic_moment`, `rowEquiv` | Executable enumeration of every accepted integer multiplicity vector, using the exact rational second moment of the minimum of four draws. Its output is in bijection with the permitted probability laws |
+| §2–3, finite graphs | `Lattice.search`, `paths`, `paths_dominates`, `paths_cheap` | Executable finite path search gives the exact finite-window threshold event, allowing equality and zero times |
+| §2–3, finite sums | `Lattice.Rounding.atomic_integral`, `localSum_eq`, `localSum_event` | The absolute expectation of a nonnegative local observation and the probability of a local event are computed exactly by rational sums when their costs or indicator values are rational |
+| (2.6), rational generator | `Lattice.Rounding.pathMinimum_eq`, `exactMean_eq`, `exactCandidate_eq`, `upperRat_eq`, `upperRat_row` | All graph choices, edge assignments and paths are generated from the level and multiplicity vector. The rational output equals the real upper entry on every grid direction |
 
 ## Proof details and audit
 
@@ -57,9 +61,11 @@ allows an atom at zero of any size, as required for compactness.
 
 * **Phase.** Reflecting a vector and adding the reflected vector gives twice a coordinate projection. The triangle inequality and square symmetry therefore give a lower bound by the time constant in the first coordinate direction times the sup norm. When this constant is positive, apply Lemma 3.2 to small positive multiples of both signed coordinate projections. For every law in a single weak neighborhood, Lemma 3.1 bounds almost surely all four projections on the zero-connected component. An unbounded component is impossible. Independently putting probability 1/(n+1) at zero converges weakly to the original law and eventually stays in that neighborhood. The perturbed law has a strictly larger atom at zero. Coupling Bernoulli percolation simultaneously at all parameters by uniform edge variables gives strict subcriticality of the original law. The proof makes no assumption about whether percolation occurs at the threshold.
 
+* **Computable table entries.** Integer multiplicities are bounded by n⁸ and indexed from 0 to n⁵. The test for their sum and for the integral of the squared minimum involves only finite sums and rational comparisons. At fixed endpoints, stop a walk on first arrival at the destination. Its prefix avoids that vertex, so the recursive computation can delete the vertex and decrease its remaining depth. This proves that the search never increases the least cost and that the search depth can be capped by the number of vertices. The proof allows zero weights. It also verifies each generated walk as an actual nearest-neighbor path. Evaluating a nonnegative observable on the field restricted to finitely many edges gives an exact rational sum over the assignments, by the finite product formula. The executable procedure proves computability only. Its enumeration has prohibitive size at larger levels.
+
 ## Boundary of the result
 
-The almost-sure assertion in (2.1), positivity for every subcritical
-law, the shape theorem, and a full rational test generator are outside
-these results. See the [overall map](326.md) for the other parts of
+These modules do not prove positivity for every strictly subcritical law.
+They supply finite upper entries, local sums, paths and row enumeration
+for the full table generator. See the [overall map](326.md) for the other parts of
 the argument.

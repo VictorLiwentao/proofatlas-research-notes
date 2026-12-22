@@ -35,6 +35,15 @@ import Lean.Util.CollectAxioms
 #print axioms ProofAtlas.Checkpoints.addition
 #print axioms ProofAtlas.Checkpoints.subcritical
 #print axioms ProofAtlas.Checkpoints.uniformGap
+#print axioms ProofAtlas.Checkpoints.firstPassage
+#print axioms ProofAtlas.Checkpoints.optimalMoment
+#print axioms ProofAtlas.Checkpoints.sparseFamily
+#print axioms ProofAtlas.Checkpoints.rationalTest
+#print axioms ProofAtlas.Checkpoints.convergence
+#print axioms ProofAtlas.Checkpoints.fixedNumber
+#print axioms ProofAtlas.Checkpoints.logCompactness
+#print axioms ProofAtlas.Checkpoints.profileLimit
+#print axioms ProofAtlas.Checkpoints.spectralLower
 
 -- Check all declarations by defining module, including private auxiliaries.
 open Lean in

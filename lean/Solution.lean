@@ -43,4 +43,14 @@ alias addition := Nirenberg.Harmonic.addition_diagonal
 alias subcritical := FPP.Lattice.subcritical_of_positive
 alias uniformGap := FPP.Lattice.uniform_gap
 
+alias firstPassage := FPP.Lattice.occurrence_criterion
+alias optimalMoment := FPP.Lattice.optimal_moment
+alias sparseFamily := FPP.Lattice.family_sparse
+alias rationalTest := FPP.Lattice.testRat_eq
+alias convergence := FPP.Lattice.normalized_limit
+alias fixedNumber := LiebOxford.uniform_fixed
+alias logCompactness := Nirenberg.Family.log_rellich
+alias profileLimit := Nirenberg.Harmonic.profile_coeff_tendsto
+alias spectralLower := Nirenberg.Spectral.Series.beta_le_liminf
+
 end ProofAtlas.Checkpoints
