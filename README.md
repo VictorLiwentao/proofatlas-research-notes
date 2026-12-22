@@ -101,7 +101,7 @@ The full counterexample is [#495, the Ballier–Stein domino conjecture](problem
 
 | Problem | Status | Progress |
 |---|---|---|
-| [326 · Realizable limit shapes in the plane](problems/326/) | Candidate proof | [Paper](problems/326/fpp-shapes.pdf) · [Lean project](https://github.com/VictorLiwentao/first-passage-shapes) · Countably many radial tests and interpolation theorems for random travel times. |
+| [326 · Realizable limit shapes in the plane](problems/326/) | Candidate proof | [Paper](problems/326/fpp-shapes.pdf) · [Lean project](https://github.com/VictorLiwentao/fpp-limit-shapes) · Countably many radial tests and interpolation theorems for random travel times. |
 | [336 · Square-lattice site percolation](problems/336/) | Candidate proof | [Paper](problems/336/percolation.pdf) · A series from two lattice counts with an absolute tail bound. No improved numerical estimate is claimed. |
 | [387 · p-adic Littlewood conjecture](problems/387/) | Partial progress | Digit-block relations constrain candidate exceptions to the mixed Littlewood conjecture. |
 | [407 · Decidability of conjugacy for shifts of finite type](problems/407/) | Partial progress | Explicit factorizations test changes to edges between two components. The general conjugacy decision problem remains open. |

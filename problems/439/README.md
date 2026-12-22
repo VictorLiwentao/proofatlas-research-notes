@@ -16,7 +16,7 @@ Three manuscripts grew out of a check of [ProofAtlas 439](https://www.proofatlas
 
 The shape manuscript uses two long arguments from [OpenAI](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Strict-convexity-and-differentiability-of-the-planar-exponential-first-passage-limit-shape-September-24-2026/main.pdf). The large minimum atom is the new range being tested. Its directional response proposition does not need the contraction.
 
-The interface proof uses earlier lower-deviation results and a finite-cell construction from [our radial tests](https://github.com/VictorLiwentao/first-passage-shapes). It is independent of the other two manuscripts.
+The interface proof uses earlier lower-deviation results and a finite-cell construction from [our radial tests](https://github.com/VictorLiwentao/fpp-limit-shapes). It is independent of the other two manuscripts.
 
 The small-interval proof derives the first estimate by a local calculation. The stronger estimate assumes geometric exposure. For minimum atoms of mass below one half and an exponential moment this follows from the prior theorem of Armstrong and Bou-Rabee. Neither estimate needs the proposed new classification.
 
