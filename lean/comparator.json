@@ -18,7 +18,17 @@
     "ProofAtlas.Checkpoints.upperTable",
     "ProofAtlas.Checkpoints.kernelSplit",
     "ProofAtlas.Checkpoints.kernelLayers",
-    "ProofAtlas.Checkpoints.rounding"
+    "ProofAtlas.Checkpoints.rounding",
+    "ProofAtlas.Checkpoints.eigenmodes",
+    "ProofAtlas.Checkpoints.orthonormal",
+    "ProofAtlas.Checkpoints.directional",
+    "ProofAtlas.Checkpoints.lowerCertificate",
+    "ProofAtlas.Checkpoints.interiorCertificate",
+    "ProofAtlas.Checkpoints.particleWitness",
+    "ProofAtlas.Checkpoints.snapping",
+    "ProofAtlas.Checkpoints.boundedEncoding",
+    "ProofAtlas.Checkpoints.ballStep",
+    "ProofAtlas.Checkpoints.selectMetrics"
   ],
   "definition_names": [],
   "permitted_axioms": [

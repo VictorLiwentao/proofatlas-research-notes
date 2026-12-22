@@ -1,6 +1,6 @@
 # #326 · Four samples and finite-box passage times
 
-[Passage times](../ProofAtlas/FPP/Detours.lean) · [Extension](../ProofAtlas/FPP/TimeConstant.lean) · [Upper test](../ProofAtlas/FPP/Upper.lean) · [Cost stability](../ProofAtlas/FPP/CostStability.lean) · [Coupling](../ProofAtlas/FPP/Coupling.lean) · [Version 2 manuscript](../../problems/326/fpp-shapes.tex) · [Proof audit](../../problems/326/verification.md)
+[Passage times](../ProofAtlas/FPP/Detours.lean) · [Extension](../ProofAtlas/FPP/TimeConstant.lean) · [Upper test](../ProofAtlas/FPP/Upper.lean) · [Cost stability](../ProofAtlas/FPP/CostStability.lean) · [Coupling](../ProofAtlas/FPP/Coupling.lean) · [Rounding](../ProofAtlas/FPP/Rounding.lean) · [Version 2 manuscript](../../problems/326/fpp-shapes.tex) · [Proof audit](../../problems/326/verification.md)
 
 All declarations below are in `ProofAtlas.FPP`. The law space is
 `ProbabilityMeasure ℝ≥0` with its weak topology. Only the minimum of four
@@ -26,6 +26,8 @@ allows an atom at zero of any size, as required for compactness.
 | Theorem 4.1, first inequality of (4.2) | `Lattice.exists_graphBound_lt`, `Lattice.upper_eventually_lt`, `Lattice.upper_tendsto` | The upper limit along varying laws, observation points and levels is bounded by the limiting law’s seminorm at the limiting direction. At a fixed law and direction the entries converge |
 | §2, correction term | `Lattice.boxEdges_ncard`, `Lattice.Trip.cut`, `Lattice.Trip.adjust_finset`, `Lattice.boxTime_error` | Exact count 4b(2b+1) and the deterministic graph perturbation bound, even for walks traversing one bond repeatedly |
 | (2.7) | `Lattice.failedEdges_measure`, `Lattice.exceptional_cost`, `Lattice.coupled_mean_bound`, `Lattice.coupled_bracket` | An arbitrary one-edge coupling as in (2.5) gives both inequalities, with the correction from (2.6) |
+| Lemma 2.1 | `Lattice.Rounding.quantize_le`, `quantize_bound`, `row_normalized`, `row_atom`, `row_zero`, `chosen_isRow` | The actual coupling has downward order, preserves the normalized class, and has masses in multiples of 1/n⁸ on the required capped mesh |
+| (2.7), all n ≥ 1 | `Lattice.Rounding.rows_finite`, `Lattice.Rounding.exists_covering_row` | The family of such rows is finite. Every normalized law has one row giving both bounds in every direction |
 
 ## Proof details and audit
 
@@ -42,10 +44,12 @@ allows an atom at zero of any size, as required for compactness.
 
 * **Changes in the law.** To compare two edge fields when one bond changes, decompose any walk at that bond. Concatenating two affected segments requires only one crossing when the first and last uses have the same orientation. Opposite orientations let us join the retained pieces at the same vertex, dropping both crossings. Induction over changed bonds bounds the total extra cost by the sum of the edge perturbations even when shortest paths are tied. Outside the exceptional event this costs at most the edge count divided by n. The event itself has probability at most twice the edge count divided by n². Hölder's inequality bounds the additional expectation using the second moment of the original box time.
 
+* **Rounding.** An alternative to rounding the CDF is to round each positive cell probability down to a multiple of 1/n⁸ and move the remaining probability to the atom at zero. Given a cell of mass p with rounded mass q, keep it if an independent uniform draw is at most q/p. A null cell contributes nothing. Each of the n⁵ positive cells loses at most 1/n⁸. The cap event has probability at most 1/n², so the total error is at most 2/n². This produces a row in exactly the prescribed family. The count at zero is obtained by subtracting all positive counts from n⁸. Independence of four draws yields the moment constraint directly by order. The same coupling works throughout the box and in every direction.
+
 ## Boundary of the result
 
 Fekete's lemma controls expectations. The almost-sure and L¹ assertions
-in (2.1), the phase criterion, the shape theorem, the remaining rational
-rounding coupling, the uniform gap and the full radial criterion are
+in (2.1), the phase criterion, the shape theorem, the full rational
+table generator, the uniform gap and the full radial criterion are
 outside these results. See the [overall map](326.md) for the remaining
 parts of the argument.

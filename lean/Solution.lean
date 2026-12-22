@@ -23,4 +23,16 @@ alias kernelSplit := LiebOxford.split_coulomb
 alias kernelLayers := LiebOxford.coulomb_factor
 alias rounding := LiebOxford.round_level_family
 
+alias eigenmodes := Nirenberg.Harmonic.lap_Y
+alias orthonormal := Nirenberg.Harmonic.pairing_Yhat
+alias directional := FPP.Lattice.tendsto_travel_L1
+alias lowerCertificate := FPP.Lattice.lower_certificate
+alias interiorCertificate := FPP.Lattice.interior_certificate
+alias particleWitness := LiebOxford.fixed_particle_witness
+alias snapping := LiebOxford.snap_and_round
+alias boundedEncoding := LiebOxford.encode_bounded_piece
+alias ballStep := LiebOxford.Local.ball_localization
+
+alias selectMetrics := Nirenberg.Spectral.Series.select_metrics
+
 end ProofAtlas.Checkpoints

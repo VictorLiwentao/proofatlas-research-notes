@@ -1,3 +1,10 @@
+import ProofAtlas.Nirenberg.MetricSelection
+import ProofAtlas.Nirenberg.Orthonormal
+import ProofAtlas.FPP.Certificate
+import ProofAtlas.FPP.Interior
+import ProofAtlas.LiebOxford.Partition
+import ProofAtlas.LiebOxford.Realization
+import ProofAtlas.LiebOxford.BallStep
 import ProofAtlas.Nirenberg.Samples
 import ProofAtlas.Nirenberg.Compactness
 import ProofAtlas.FPP.Upper
@@ -133,5 +140,78 @@ theorem rounding (n : ℕ) {C : Type*} [Fintype C] (p : C → (level n).Row → 
       (∑ c, (level n).H (w c)) ≤ ∑ c, (level n).rowH (p c) ∧
       (∑ c, (level n).rowG (p c)) ≤ (∑ c, ((level n).G (w c) : ℝ)) + 1 / (2 * (level n).t) :=
   round_level_family n p hp hprob hm
+
+open Nirenberg Nirenberg.Harmonic in
+theorem eigenmodes (i : Mode) (c : Bool) (p : Plane) :
+    L (Y i) c p = -eigen i * Y i (chart c p) :=
+  lap_Y i c p
+
+open Nirenberg.Harmonic Nirenberg.Surface in
+theorem orthonormal (i j : Mode) :
+    pairing (Yhat i) (Yhat j) = if i = j then 1 else 0 :=
+  pairing_Yhat i j
+
+open FPP FPP.Lattice in
+theorem directional (ν : normalizedLaws) (z : Vertex) :
+    Tendsto (fun n : ℕ ↦ ∫ w, |travel (n • z) w / (n : ℝ) - timeConstant ν z| ∂field ν.val)
+      atTop (𝓝 0) :=
+  tendsto_travel_L1 ν z
+
+open FPP FPP.Lattice in
+theorem lowerCertificate {H ℓ : ℕ} {a δ : ℝ} {q : Plane →ₗ[ℝ] ℝ}
+    (ν : normalizedLaws) (hH : 0 < H) (hℓ : 0 < ℓ)
+    (ha : 0 ≤ a) (hq : ∀ y, q y ≤ a * ‖y‖) (hδ : 0 < δ) (sep : 4*a ≤ δ * H)
+    (rare : field ν.val (crossing H ℓ q δ) ≤ threshold H a δ) (v : Plane) :
+    q v ≤ planeTime ν v :=
+  lower_certificate ν hH hℓ ha hq hδ sep rare v
+
+open FPP FPP.Lattice in
+theorem interiorCertificate {q : Plane →ₗ[ℝ] ℝ} {a δ : ℝ}
+    (ν : normalizedLaws) (ha : 0 ≤ a) (hq : ∀ u, q u ≤ a * ‖u‖) (hδ : 0 < δ)
+    (slack : ∀ u, q u + 4*δ*‖u‖ ≤ planeTime ν u) :
+    ∃ H ℓ : ℕ, 0 < H ∧ 0 < ℓ ∧ 4*a ≤ δ*H ∧
+      ∀ᶠ ν' in 𝓝 ν.val, field ν' (crossing H ℓ q δ) < threshold H a δ :=
+  interior_certificate ν ha hq hδ slack
+
+open LiebOxford in
+theorem particleWitness (n : ℕ) :
+    ∃ L : Law (3 * 2^(3*n)), L.indirectEnergy < -(b n : ℝ) * (densityMoment L.ρ).toReal :=
+  fixed_particle_witness n
+
+open LiebOxford in
+theorem snapping {N : ℕ} {C : Type*} [Fintype C] {D : Set Point}
+    (n : ℕ) (L : Law N) (hD : MeasurableSet D)
+    (hmass : (volume.withDensity L.ρ) D ≤ ((level n).t : ℝ≥0∞)^3)
+    (hI : (∫⁻ x in D, L.ρ x ^ (4/3 : ℝ)) ≤ 1)
+    (z : C → Point) (hdis : Pairwise (Function.onFun Disjoint fun c => (level n).box (z c))) :
+    ∃ w : C → (level n).Word, (∑ c, (level n).H (w c)) ≤ 1 ∧
+      (∑ c, Grid.localF L (D ∩ (level n).box (z c))) ≤
+        (∑ c, ((level n).G (w c) : ℝ)) + 9 / (2 * (level n).t) :=
+  snap_and_round n L hD hmass hI z hdis
+
+open LiebOxford in
+theorem boundedEncoding {N : ℕ} {D : Set Point} (n : ℕ) (L : Law N) (hD : MeasurableSet D)
+    (hb : Bornology.IsBounded D) (hmass : (volume.withDensity L.ρ) D ≤ ((level n).t : ℝ≥0∞)^3)
+    (hI : (∫⁻ x in D, L.ρ x ^ (4/3 : ℝ)) ≤ 1) :
+    ∃ m : ℕ, ∃ w : Fin m → (level n).Word, (∑ c, (level n).H (w c)) ≤ 1 ∧
+      Grid.localF L D ≤ (∑ c, ((level n).G (w c) : ℝ)) + 11 / (2 * (level n).t) :=
+  encode_bounded_piece n L hD hb hmass hI
+
+open LiebOxford LiebOxford.Local in
+theorem ballStep {N : ℕ} {A : Set Point} {r : ℝ}
+    (L : Law N) (hA : MeasurableSet A) (hr : 0 < r) :
+    Integrable (fun p => Grid.localF L (A ∩ child r p)) (cover r) ∧
+    Grid.localF L A ≤ (∫ p, Grid.localF L (A ∩ child r p) ∂cover r) +
+      6 * (∫ x in A, (L.ρ x).toReal) / (5*r) :=
+  ball_localization L hA hr
+
+open Nirenberg Nirenberg.Surface Nirenberg.Harmonic Nirenberg.Spectral.Series in
+theorem selectMetrics {K : Sphere → ℝ} (hK : Smooth K) {b : ℝ} (hb : 0 ≤ b)
+    (h : ∃ᶠ n in atTop, b < spectralScore K n) :
+    ∃ (φ : ℕ → ℕ) (v F : ℕ → Sphere → ℝ), StrictMono φ ∧
+      (∀ j, F j ∈ space (4*φ j) ∧ Solves (F j) (v j) ∧
+        b < spectralScore K (φ j) ∧ spectralScore K (φ j) ≤ minimum (v j)) ∧
+      Tendsto (fun j => dualSq (coefficient (F j) - coefficient K)) atTop (𝓝 0) :=
+  select_metrics hK hb h
 
 end ProofAtlas.Checkpoints
