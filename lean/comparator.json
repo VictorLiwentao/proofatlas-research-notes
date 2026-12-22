@@ -86,7 +86,22 @@
     "ProofAtlas.Checkpoints.finiteAgreement",
     "ProofAtlas.Checkpoints.infiniteSupport",
     "ProofAtlas.Checkpoints.threeGauges",
-    "ProofAtlas.Checkpoints.levelOne"
+    "ProofAtlas.Checkpoints.levelOne",
+    "ProofAtlas.Checkpoints.extendedMoment",
+    "ProofAtlas.Checkpoints.recovery",
+    "ProofAtlas.Checkpoints.polarEstimate",
+    "ProofAtlas.Checkpoints.finiteDensity",
+    "ProofAtlas.Checkpoints.almostSureAgreement",
+    "ProofAtlas.Checkpoints.rationalMasses",
+    "ProofAtlas.Checkpoints.remainder",
+    "ProofAtlas.Checkpoints.scanError",
+    "ProofAtlas.Checkpoints.scanRegisters",
+    "ProofAtlas.Checkpoints.firstScore",
+    "ProofAtlas.Checkpoints.negativeMatch",
+    "ProofAtlas.Checkpoints.sphereRotation",
+    "ProofAtlas.Checkpoints.minimumDilation",
+    "ProofAtlas.Checkpoints.roundCertificate",
+    "ProofAtlas.Checkpoints.firstMatrix"
   ],
   "definition_names": [
     "ProofAtlas.LiebOxford.level",
@@ -165,7 +180,16 @@
     "ProofAtlas.FPP.Exclusion.body",
     "ProofAtlas.FPP.Exclusion.rationalHull",
     "ProofAtlas.FPP.Exclusion.approximateLaw",
-    "ProofAtlas.FPP.Exclusion.approximateBody"
+    "ProofAtlas.FPP.Exclusion.approximateBody",
+    "ProofAtlas.FPP.Lattice.optimalScale",
+    "ProofAtlas.FPP.Lattice.recoveredLaw",
+    "ProofAtlas.FPP.Lattice.PolyEval.distanceRat",
+    "ProofAtlas.FPP.Lattice.PolyEval.estimate",
+    "ProofAtlas.FPP.Exclusion.approximateMasses",
+    "ProofAtlas.LiebOxford.Grid.enumerate",
+    "ProofAtlas.LiebOxford.scoreBits",
+    "ProofAtlas.Nirenberg.HeightCheck.v",
+    "ProofAtlas.Nirenberg.Spectral.First.firstOrder"
   ],
   "permitted_axioms": [
     "propext",

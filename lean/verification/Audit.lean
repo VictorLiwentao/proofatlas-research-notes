@@ -86,6 +86,21 @@ import Lean.Util.CollectAxioms
 #print axioms ProofAtlas.Checkpoints.infiniteSupport
 #print axioms ProofAtlas.Checkpoints.threeGauges
 #print axioms ProofAtlas.Checkpoints.levelOne
+#print axioms ProofAtlas.Checkpoints.extendedMoment
+#print axioms ProofAtlas.Checkpoints.recovery
+#print axioms ProofAtlas.Checkpoints.polarEstimate
+#print axioms ProofAtlas.Checkpoints.finiteDensity
+#print axioms ProofAtlas.Checkpoints.almostSureAgreement
+#print axioms ProofAtlas.Checkpoints.rationalMasses
+#print axioms ProofAtlas.Checkpoints.remainder
+#print axioms ProofAtlas.Checkpoints.scanError
+#print axioms ProofAtlas.Checkpoints.scanRegisters
+#print axioms ProofAtlas.Checkpoints.firstScore
+#print axioms ProofAtlas.Checkpoints.negativeMatch
+#print axioms ProofAtlas.Checkpoints.sphereRotation
+#print axioms ProofAtlas.Checkpoints.minimumDilation
+#print axioms ProofAtlas.Checkpoints.roundCertificate
+#print axioms ProofAtlas.Checkpoints.firstMatrix
 
 -- Check all declarations by defining module, including private auxiliaries.
 open Lean in
@@ -97,7 +112,7 @@ run_cmd do
   for (name, _) in env.constants do
     let some idx := env.getModuleIdxFor? name | continue
     let mod := modules[idx.toNat]!
-    if (`ProofAtlas).isPrefixOf mod || mod == `Solution then
+    if (`ProofAtlas).isPrefixOf mod || mod == `Solution || mod == `Challenge then
       count := count + 1
       for ax in ← collectAxioms name do
         unless allowed.contains ax do

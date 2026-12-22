@@ -1,3 +1,17 @@
+import ProofAtlas.Nirenberg.FirstMatrix
+import ProofAtlas.Nirenberg.Dilation
+import ProofAtlas.Nirenberg.RoundCheck
+import ProofAtlas.FPP.ExtendedMoment
+import ProofAtlas.FPP.Selection
+import ProofAtlas.FPP.PolarEval
+import ProofAtlas.FPP.AbsoluteSeparation
+import ProofAtlas.FPP.MassTable
+import ProofAtlas.FPP.DenseShapes
+import ProofAtlas.LiebOxford.Remainder
+import ProofAtlas.LiebOxford.Register
+import ProofAtlas.Nirenberg.FirstLevel
+import ProofAtlas.Nirenberg.HeightCheck
+import ProofAtlas.Nirenberg.SpatialInvariance
 import ProofAtlas.FPP.RadiusBox
 import ProofAtlas.FPP.NonIdentifiability
 import ProofAtlas.FPP.PrefixSeparation
@@ -677,5 +691,110 @@ theorem threeGauges {a b c : ℝ}
 open FPP FPP.Lattice FPP.Lattice.Examples in
 theorem levelOne (K : Set Plane) : test K 0 = firstMax K / 1458 :=
   first_evaluation K
+
+open FPP FPP.Lattice in
+theorem extendedMoment {K : Set Plane} (hk : IsCompact K) (hc : Convex ℝ K) (ho : 0 ∈ interior K) :
+    Tendsto (fun k ↦ ENNReal.ofReal (test K k)) atTop
+      (𝓝 (⨆ k, ENNReal.ofReal (test K k))) ∧
+    (⨆ k, ENNReal.ofReal (test K k)) = optimalScale K ∧
+    (optimalScale K ≠ ⊤ → ∃ ν : AdmissibleLaw,
+      (∀ᵐ w ∂field ν.val, ShapeInclusions K w) ∧ (momentScale ν.val : ℝ≥0∞) = optimalScale K) :=
+  extended_moment hk hc ho
+
+open FPP FPP.Lattice Set in
+theorem recovery {K : Set Plane} (hk : IsCompact K) (hc : Convex ℝ K) (ho : 0 ∈ interior K)
+    (hb : BddAbove (range (phi K))) :
+    Tendsto (selectedLaw K ∘ recoveryIndex K) atTop (𝓝 (recoveredLaw K)) ∧
+    ∃ ν : AdmissibleLaw, ν.val = recoveredLaw K ∧ limitShape ν = K ∧
+      (momentScale ν.val:ℝ) = sInf (realizingMoments K) ∧
+      ∀ᵐ w ∂field ν.val, ShapeInclusions K w :=
+  recoveredLaw_spec hk hc ho hb
+
+open FPP FPP.Lattice FPP.Lattice.PolyEval FPP.Exclusion in
+theorem polarEstimate (S : Finset (ℚ × ℚ)) (h : (0 : Plane) ∈ interior (rationalHull S))
+    (r ε : ℚ) (hr : 0 < r) (hε : 0 < ε) :
+    |budgetDistance (rationalHull S) (r : ℝ).toNNReal - estimate S r ε hr hε| < ε :=
+  estimate_spec S h r ε hr hε
+
+open FPP.Lattice Set in
+theorem finiteDensity :
+    range compactShape ⊆ closure (compactShape '' {ρ : AdmissibleLaw | ∃ k, FewAtoms ρ.val k}) :=
+  finite_shapes_dense
+
+open FPP FPP.Lattice FPP.Interpolation Set in
+theorem almostSureAgreement {D : Set Direction} (hD : D.Finite) {ε : ℝ} (hε : 0 < ε) :
+    ∃ μ : AdmissibleLaw, FewAtoms μ.val ((sector '' D \ {0}).ncard + 1) ∧ Window μ ε ∧
+      (∀ᵐ w ∂field μ.val, ShapeInclusions (limitShape μ) w) ∧
+      ∃ ν : (ℕ → unitInterval) → AdmissibleLaw, Continuous ν ∧
+        IsClosedEmbedding (fun y ↦ compactShape (ν y)) ∧
+        ∀ y, Window (ν y) ε ∧
+          (∀ᵐ w ∂field (ν y).val, ShapeInclusions (limitShape (ν y)) w) ∧
+          (∀ ρ : ProbabilityMeasure ℝ≥0, ∀ k : ℕ, FewAtoms ρ k →
+            ∀ᵐ w ∂field ρ, ¬ShapeInclusions (limitShape (ν y)) w) ∧
+          ∀ v ∈ D, FPP.radius (limitShape μ) v = FPP.radius (limitShape (ν y)) v :=
+  finite_agreement_ae hD hε
+
+open FPP.Exclusion Set in
+theorem rationalMasses (ε : ℚ) (hε : 0 < ε) :
+    (∀ v ∈ approximateMasses ε hε, v.1 ∈ Icc (1:ℚ) 2 ∧ 0 < v.2) ∧
+    (∑ v ∈ approximateMasses ε hε, v.2) = 1 ∧
+    ∀ S : Set ℝ≥0, MeasurableSet S →
+      |(law.val S : ℝ) - ∑ v ∈ approximateMasses ε hε,
+        S.indicator (fun _ ↦ (v.2:ℝ)) (v.1:ℝ).toNNReal| < (ε:ℝ)/2 :=
+  approximateMasses_spec ε hε
+
+open LiebOxford in
+theorem remainder (n : ℕ) (hn : 1 ≤ n) :
+    0 < sharp - (b n : ℝ) ∧ sharp - (b n : ℝ) ≤ (23/2) / 2^n :=
+  sharp_remainder n hn
+
+open LiebOxford in
+theorem scanError (p : ℕ) :
+    0 ≤ sharp - ((level (p+4)).enumerate : ℝ) ∧
+      sharp - ((level (p+4)).enumerate : ℝ) < 1 / (2 : ℝ)^p :=
+  enumerate_error p
+
+open LiebOxford in
+theorem scanRegisters (n : ℕ) (hn : 1 ≤ n) {m : ℕ} {best : ℚ}
+    (hr : (level n).Running m best) :
+    m.size ≤ 70 * 9 * 2^16 * n * (level n).t^66 + 1 ∧
+    best.num.natAbs ≤ 2^scoreBits (2^n) ∧ best.den ≤ 2^scoreBits (2^n) :=
+  running_size n hn hr
+
+open Nirenberg Nirenberg.Spectral.Series in
+theorem firstScore (K : Sphere → ℝ) : spectralScore K 1 = 0 :=
+  score_one_zero K
+
+open Nirenberg Nirenberg.Harmonic Nirenberg.Interpolation Nirenberg.HeightCheck in
+theorem negativeMatch :
+    Match (fun _ => -1) 1 1 (Nirenberg.Interpolation.curvature v) v ∧
+      1 < minimum v ∧ ¬Prescribable (fun _ => -1) :=
+  example_match
+
+open Nirenberg Nirenberg.Harmonic Nirenberg.Harmonic.Spatial Nirenberg.Spectral.Series in
+theorem sphereRotation (U : Orthogonal) {K : Sphere → ℝ} (hK : Continuous K) (n : ℕ) :
+    ((table gaunt (coefficient (K ∘ rotate U)) n).testMatrix_hermitian n).eigenvalues =
+      ((table gaunt (coefficient K) n).testMatrix_hermitian n).eigenvalues :=
+  eigenvalues_rotate U hK n
+
+open Nirenberg Set in
+theorem minimumDilation {K : Sphere → ℝ} (hK : ∀ c : Bool, ContDiff ℝ ∞ (K ∘ chart c))
+    (hb : 0 < beta K) :
+    IsLeast {D : ℝ | ∃ u, Realizes K u ∧ IsGreatest (range fun s => Real.exp (u s)) D}
+      (beta K)⁻¹ :=
+  least_dilation hK hb
+
+open Nirenberg Nirenberg.Harmonic Nirenberg.Spectral.Series in
+theorem roundCertificate :
+    3/4 ≤ (table gaunt (coefficient (fun _ => 1)) 64).rho 64 :=
+  Spectral.Round.round_three_quarters
+
+open Nirenberg.Harmonic Nirenberg.Spectral Nirenberg.Spectral.First in
+theorem firstMatrix :
+    ((Series.table gaunt (coefficient (fun _ => 0)) 1).testMatrix 1).submatrix
+      firstOrder firstOrder =
+    (-1 / 154791 : ℝ) • Matrix.diagonal
+      ![51543048, 280717266, 209029776, 60413776, 60413776, 60413776] :=
+  matrix_exact
 
 end ProofAtlas.Checkpoints

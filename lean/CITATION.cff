@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the relevant manuscript and the commit of this Lean formalization."
+title: "Lean verification of three ProofAtlas research drafts"
+type: software
+authors:
+  - family-names: Li
+    given-names: Wentao
+  - name: ChatGPT (OpenAI)
+repository-code: "https://github.com/VictorLiwentao/proofatlas-research-notes"
+url: "https://github.com/VictorLiwentao/proofatlas-research-notes/tree/lean/259-326-378/lean"
+version: 0.1.0
+abstract: >-
+  Lean 4 proofs for the Nirenberg problem, planar first-passage percolation,
+  and the Lieb–Oxford constant. The proof guides document the original
+  statements, the finite algorithms and differences from the manuscripts.

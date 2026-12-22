@@ -67,3 +67,31 @@ nondiagonal directions up to lattice symmetry. This includes the empty
 list and the case where only the diagonal is prescribed. Finite laws
 with zero mass at or above the bond threshold have vanishing time
 constant and cannot realize these compact bodies.
+
+## All finite competitors and executable outputs
+
+[finite_agreement_ae](../ProofAtlas/FPP/AbsoluteSeparation.lean)
+gives the finite agreement result directly in terms of almost-sure
+random wet-set inclusions. It also excludes every finitely supported
+probability measure, including laws outside the admissible class. For
+those with mass at zero at least the bond threshold,
+`compact_exclusion` shows that every compact candidate fails the
+outer inclusion along the first coordinate ray.
+
+For [Theorem 1.4](../ProofAtlas/FPP/InfiniteSupport.lean) two extra
+checks concern the actual output of the algorithms.
+
+* [approximateBody_interior](../ProofAtlas/FPP/PolygonInterior.lean)
+  proves that the rational polygons contain a neighborhood of the
+  origin for every positive rational tolerance, even the largest
+  tolerances. All four signed coordinate axes occur in every grid.
+  The corresponding radial points are strictly away from zero.
+  Convexity gives a small open square in their hull.
+* [approximateMasses_spec](../ProofAtlas/FPP/MassTable.lean) gives
+  an explicit finite table of rational atom locations and strictly
+  positive rational probabilities summing to one. Repeated locations
+  are consolidated. The table gives every measurable event probability
+  to within half the requested tolerance. This is the probability
+  convention for total variation. Mathlib's `tvDist` counts twice
+  this supremum, and the [original theorem](../ProofAtlas/FPP/InfiniteSupport.lean)
+  establishes its bound as well.

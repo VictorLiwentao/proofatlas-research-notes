@@ -1,8 +1,10 @@
 # Lean proofs for three ProofAtlas research drafts
 
 This directory tracks the [three manuscripts and their archived checks](https://github.com/VictorLiwentao/proofatlas-research-notes/tree/80a4dcf191c5ddde409642495ace6a82e4e6af53/problems).
-The three original questions are formalized here. The guides distinguish
-the main theorems from further claims in the drafts. They also map each numbered theorem and corollary of the three current drafts.
+The guides below map the three original questions and each numbered theorem
+and corollary of the current drafts to their Lean proofs. They also explain
+where the proofs use different arguments. The archived source files and
+their original status notes have been left unchanged.
 
 | Draft | Paper-to-Lean map | Verified scope in this revision |
 |---|---|---|
@@ -24,6 +26,9 @@ Subtract n times the squared H⁻¹ norm of those coefficients and take
 the positive part. These scores converge. A metric of curvature K exists
 exactly when the limit is positive. In that case the limit is the
 greatest possible minimum of $e^{-u}$ and a metric attains it.
+Its reciprocal is the [least maximum length dilation](ProofAtlas/Nirenberg/Dilation.lean).
+The [level-64 check](ProofAtlas/Nirenberg/RoundCheck.lean) proves a
+shifted top eigenvalue of at least 3/4 for the constant target 1.
 
 [Exact arithmetic](docs/effective-259.md) gives a rational algorithm for
 the spherical integrals before normalization and a proof of algebraicity
@@ -41,7 +46,10 @@ Borel, i.i.d. on nearest-neighbour edges, with mass at zero below the bond
 threshold and a finite second moment of the minimum of four independent
 samples. The proof includes the [positivity threshold](ProofAtlas/FPP/Sharpness.lean)
 and [existence and uniqueness of the compact shape](ProofAtlas/FPP/LawNorm.lean)
-for each admissible law.
+for each admissible law. The [product probability space](ProofAtlas/FPP/Detours.lean)
+uses all unordered pairs of lattice vertices as coordinates. The walk
+and [percolation](ProofAtlas/FPP/Percolation.lean) definitions read only
+nearest-neighbor coordinates.
 
 The origin must lie in the interior. The other condition is boundedness
 of the [radial tests](ProofAtlas/FPP/Generator.lean). The level alone
@@ -50,6 +58,10 @@ most two radial measurements. For bodies with the origin in their interior, boun
 to a limit that equals their supremum and is the least four-sample moment scale among
 realizing laws. In the unbounded case the tests tend to infinity. This countable
 test leaves the square question undecided.
+The [law selection rule](docs/selection.md) specifies a minimizing law
+by a weak limit. It uses infinite occurrence. For rational polygons the
+[polar distance algorithm](docs/polar.md) gives certified approximations
+to the distance from the specified moment class.
 
 The [contact criterion](docs/cone.md) describes where the time constant
 agrees with the unit diamond. The [finite interpolation proof](docs/finite-layers.md)
@@ -88,9 +100,15 @@ expressions. A [prescribed symmetric law](ProofAtlas/LiebOxford/Prescription.lea
 violates the bound at each $b_n$. Every admissible law satisfies the
 bound at $b_n+12/2^n$. The series converges absolutely and truncation at
 $b_{p+4}$ has error strictly below $2^{-p}$. The array counts are immense.
+The [error accounting](ProofAtlas/LiebOxford/Remainder.lean) gives the
+sharper bound $11.5/2^n$. The [maximum-score algorithm](docs/enumeration.md)
+certifies an interval while retaining one array index and the best score.
 The proof supplies an error guarantee without a practical numerical evaluation.
 
 ## Reproduce
+
+The [verification record](docs/verification.md) lists the checked source
+tree, module counts, audit results and commands.
 
 Use Linux with Git, Python 3, elan and bubblewrap (user namespaces enabled). From this
 directory run
@@ -100,10 +118,16 @@ lake exe cache get
 ./verification/verify.sh
 ```
 
-The toolchain and Mathlib are pinned to 4.35.0. The manifest fixes transitive
-revisions. The script builds both entry points, checks the dependency revisions and module list, runs [executable examples](verification/Examples.lean), audits the axioms of all
-project declarations loaded by [Solution](Solution.lean), runs the sandboxed
-Lake comparator and replays Solution and its imports from a fresh kernel.
+The [toolchain](lean-toolchain) pins Lean 4.35.0. The
+[manifest](lake-manifest.json) fixes [Mathlib 4.35.0](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679)
+and every transitive revision. The script builds both entry points,
+checks the dependency revisions and module list, then runs
+[finite examples](verification/Examples.lean),
+[polar distance checks](verification/PolarExamples.lean) and
+[all 6,561 toy arrays](verification/ArrayExamples.lean).
+It [audits axioms](verification/Audit.lean) for the two entry points
+in separate processes, runs the sandboxed Lake comparator and replays
+Solution and its imports from a fresh kernel.
 Only `propext`, `Classical.choice` and `Quot.sound` are permitted.
 [compare.sh](verification/compare.sh) supplies an empty mount point in a
 separate namespace on hosts without `/run/user`. It keeps Lake's sandbox
@@ -127,3 +151,12 @@ byte for byte with the saved logs, install SymPy 1.14.0 as pinned in
 
 These computations include both versions of #326. They are separate from
 the Lean proofs.
+
+## Provenance
+
+The three drafts credit Wentao Li and ChatGPT (OpenAI). The Lean development
+used Codex with parallel agents. The [formalization record](formalization.yaml)
+includes the manuscript revisions, methods and named proof targets. For a
+citation, use the [metadata](CITATION.cff) with the Git commit checked.
+The formal proofs and automated checks do not establish priority or constitute
+external peer review.

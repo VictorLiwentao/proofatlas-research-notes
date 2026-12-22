@@ -31,6 +31,10 @@ The invariance proof works in the same finite coordinate box as the actual matri
 | Orthogonal substitution of the d coordinates | [Correspondence.lean](../ProofAtlas/Nirenberg/Correspondence.lean) defines `Ladder.Corr` by starting with the vector at multi-index zero, applying corresponding creation operators and taking linear combinations. `Corr.inner` proves preservation of dot products. `basis_partner` supplies every multi-index basis vector. [BasisInvariance.lean](../ProofAtlas/Nirenberg/BasisInvariance.lean) proves `Data.orthogonal_substitution`. The two **compressed** matrices are conjugate by an orthogonal matrix that depends only on n and the substitution. |
 | Changes of harmonic basis | [Rebase.lean](../ProofAtlas/Nirenberg/Rebase.lean) proves `contract_tensor` for three indices of a Gaunt tensor and `tensor_weight` for the Laplacian weights. [TableInvariance.lean](../ProofAtlas/Nirenberg/TableInvariance.lean) defines `Data.rebase` by rotating the two Gaunt tables and the target vector. `Data.WithinDegrees.polynomial` proves equality of the uncompressed polynomial after rotating the harmonic coordinates, leaving the scalar coordinate fixed. `eigenvalues_eq` gives the entire spectrum, and `rho_eq` gives the shifted test value. |
 
+The geometric specialization includes every real orthogonal transformation U of the ambient three-dimensional space. [Spatial.lean](../ProofAtlas/Nirenberg/Spatial.lean) defines `Harmonic.Spatial.rotate` on the unit sphere. The proof `pull_mem` shows that pullback preserves polynomial degree, and `lap_pull` verifies covariance of the Laplacian in the two charts by induction on polynomial expressions. [SpatialPairing.lean](../ProofAtlas/Nirenberg/SpatialPairing.lean) proves invariance of the normalized integral first for each harmonic and then by uniform density for all continuous functions. The matrix `action U n` is the orthogonal action on the actual basis through degree n. [SpatialInvariance.lean](../ProofAtlas/Nirenberg/SpatialInvariance.lean) proves `gaunt_action` and `table_action` by transforming all three factors in each triple integral. For every continuous K the theorems `eigenvalues_rotate`, `rho_rotate` and `spectralScore_rotate` identify respectively the entire spectrum, the shifted top eigenvalue and the score sequence for K and K ∘ rotate U.
+
+[Equivariance.lean](../ProofAtlas/Nirenberg/Equivariance.lean) extends the geometric verification. `truncation_pull` proves that harmonic projection commutes with rotation and `orders_pull` proves exact equality of each finite weighted norm. Thus `smooth_rotate` and `lapSphere_rotate` hold for arbitrary smooth inputs. `realizes_rotate` gives an explicit transformed metric through the Gauss curvature formula. The inverse transformation proves `prescribable_rotate` for every target. For smooth K, `beta_rotate` proves equality of β by uniqueness of the spectral limit.
+
 ## A finite alternative for translations in §4
 
 `Coherent.translated_coordinates` constructs one nonzero vector x of total degree at most n³ for n ≥ 4096, at most (n+1)² harmonic inputs, and every translation μ with ∑ μᵢ² ≤ n³/2. For each coordinate j the weighted average of (zⱼ − μⱼ)⁸ at the quadrature nodes z is at most 253. The weights are those of the same Rayleigh quotient as above. This estimate is uniform in the number of coordinates.
@@ -148,3 +152,26 @@ P\left(Q(v+AW/n)-Q(v)+A^2-\frac{Q(A)}{2n^2}\right)
 $$
 
 is at most $100\cdot 5000^{16}(\|v\|_2+\|a\|_2)\|a\|_2/n^3$, where these norms are L² norms. The correction Q(A)/2 agrees with the numerator in the paper by the product rule. This bound uses polynomial amplitudes a. The full interpolation argument separately estimates the truncated amplitudes and constructs the correction.
+
+### All entries of the first matrix in §7
+
+[FirstMatrix.lean](../ProofAtlas/Nirenberg/FirstMatrix.lean) proves `Spectral.First.matrix_exact` for the Gaunt table of the actual normalized spherical harmonics and the coefficients of the zero function. Its `firstOrder` is a bijection from six indices onto the whole compressed Hermite basis. The ordering is the constant, the scalar coordinate, the constant spherical harmonic coordinate, then the degree-one coordinates in the order z, x, y. With this order the matrix is exactly
+
+$$
+-\frac{1}{154791}\operatorname{diag}(51543048,280717266,209029776,60413776,60413776,60413776).
+$$
+
+The proof compares the full matrix to a finite sum over the tensor quadrature. It uses the following identities in the namespace `Spectral.First`.
+
+| Step | Formal proof |
+| --- | --- |
+| Curvature on a linear harmonic | [FirstPolynomial.lean](../ProofAtlas/Nirenberg/FirstPolynomial.lean) defines `spot`, `penalty`, and `firstScore`. In [FirstLinear.lean](../ProofAtlas/Nirenberg/FirstLinear.lean), `linear_synth` gives the harmonic polynomial as b + y, where y is linear on the sphere. Its squared amplitude s is one third of the sum of the squares of the three degree-one coordinates. Its Laplacian is −2y and squared gradient is s−y². The identity `field_spot` computes the curvature of a²+(b+y)² as a quartic in y. |
+| Negative Sobolev norm | [FirstZonal.lean](../ProofAtlas/Nirenberg/FirstZonal.lean) proves `zonal_energy`. On powers of y the Laplacian is triangular, so one can invert 1−Δ explicitly on the quartic. Green's identity gives zero odd moments and the average of $y^{2m}$ as $s^m/(2m+1)$, including the case s = 0. Pairing the quartic with its inverse yields `penalty`. This gives `first_score` for every input vector. |
+| Jacobi moments | [FirstUnivariate.lean](../ProofAtlas/Nirenberg/FirstUnivariate.lean) proves `univariate` from the Hermite recurrence at 10 levels. For row indices i,j ≤ 1 the degree n entry is the vacuum moment at n+i+j, covering all powers through 10. |
+| Multivariate sum | [FirstGaussian.lean](../ProofAtlas/Nirenberg/FirstGaussian.lean) proves `gaussian` by an exact polynomial identity after scaling by 48759165. Tensor factorization evaluates each monomial. A differing coordinate between two distinct basis vectors makes its moment odd and hence zero. The six diagonal sums reduce to integer identities checked by the kernel. [FirstMatrix.lean](../ProofAtlas/Nirenberg/FirstMatrix.lean) transports this calculation back to the compressed matrix by reindexing the quadrature. |
+
+### The level 64 check in §7
+
+[FirstMeasure.lean](../ProofAtlas/Nirenberg/FirstMeasure.lean) defines the product weights `Spectral.Round.μ` using the unit coordinate vector at degree zero in each unshifted coordinate. [FirstVacuum.lean](../ProofAtlas/Nirenberg/FirstVacuum.lean) proves `Spectral.Round.vacuum_moments` for any real linear form on a finite index set, with at least nine Hermite levels per coordinate. If the coefficient squares sum to V, its fourth and eighth moments are exactly 3V² and 105V⁴. This supplies the fourth- and eighth-moment factors used for the field and its derivatives.
+
+For the proof, tensor diagonalization identifies each moment with the degree-zero entry of a power of the linear combination of Jacobi matrices. On the vector obtained by applying the combination r times, only degrees at most r occur. The creation and annihilation commutator then gives the recurrence Mᵣ₊₂ = (r+1)VMᵣ whenever the number of levels exceeds r+1. This justifies the Gaussian factors directly in the finite matrix.

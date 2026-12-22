@@ -102,4 +102,22 @@ alias infiniteSupport := FPP.Exclusion.computable_infinite_support
 alias threeGauges := FPP.Lattice.Examples.explicit_box
 alias levelOne := FPP.Lattice.Examples.first_evaluation
 
+alias extendedMoment := FPP.Lattice.extended_moment
+alias recovery := FPP.Lattice.recoveredLaw_spec
+alias polarEstimate := FPP.Lattice.PolyEval.estimate_spec
+alias finiteDensity := FPP.Lattice.finite_shapes_dense
+alias almostSureAgreement := FPP.Interpolation.finite_agreement_ae
+alias rationalMasses := FPP.Exclusion.approximateMasses_spec
+alias remainder := LiebOxford.sharp_remainder
+alias scanError := LiebOxford.enumerate_error
+alias scanRegisters := LiebOxford.running_size
+alias firstScore := Nirenberg.Spectral.Series.score_one_zero
+alias negativeMatch := Nirenberg.HeightCheck.example_match
+alias sphereRotation := Nirenberg.Harmonic.Spatial.eigenvalues_rotate
+
+alias minimumDilation := Nirenberg.least_dilation
+alias roundCertificate := Nirenberg.Spectral.Round.round_three_quarters
+
+alias firstMatrix := Nirenberg.Spectral.First.matrix_exact
+
 end ProofAtlas.Checkpoints

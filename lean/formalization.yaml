@@ -67,7 +67,7 @@ review:
   notes: >-
     The comparison fixes the theorem statements and numerical definitions listed
     in comparator.json. All modules are audited for axioms and replayed through
-    Solution. The two entry points share the supporting definitions.
+    Solution. Challenge and Solution are audited separately. They share the supporting definitions.
 
 alignment:
   statements:
@@ -242,4 +242,76 @@ alignment:
     - source: "Problem 259, rotational invariance of the finite spectrum"
       lean: ProofAtlas.Nirenberg.Harmonic.Spatial.eigenvalues_rotate
       module: ProofAtlas.Nirenberg.SpatialInvariance
+      status: proved
+    - source: "Problem 326, extended-value identity (1.3)"
+      lean: ProofAtlas.FPP.Lattice.extended_moment
+      module: ProofAtlas.FPP.ExtendedMoment
+      status: proved
+    - source: "Problem 326, support functions in section 4"
+      lean: ProofAtlas.FPP.Lattice.d₁_eq_support
+      module: ProofAtlas.FPP.PolarSupport
+      status: proved
+    - source: "Problem 326, exact rational distance in (4.3)"
+      lean: ProofAtlas.FPP.Lattice.PolyEval.distanceRat_eq
+      module: ProofAtlas.FPP.PolarEval
+      status: proved
+    - source: "Problem 326, certified polar distance"
+      lean: ProofAtlas.FPP.Lattice.PolyEval.estimate_spec
+      module: ProofAtlas.FPP.PolarEval
+      status: proved
+    - source: "Problem 326, dyadic selection in section 5.1"
+      lean: ProofAtlas.FPP.Lattice.recoveredLaw_spec
+      module: ProofAtlas.FPP.Selection
+      status: proved
+    - source: "Problem 326, density in section 8"
+      lean: ProofAtlas.FPP.Lattice.finite_shapes_dense
+      module: ProofAtlas.FPP.DenseShapes
+      status: proved
+    - source: "Problem 326, almost-sure competitor exclusion in section 8.1"
+      lean: ProofAtlas.FPP.Interpolation.finite_agreement_ae
+      module: ProofAtlas.FPP.AbsoluteSeparation
+      status: proved
+    - source: "Problem 326, effective mass table in Theorem 1.4"
+      lean: ProofAtlas.FPP.Exclusion.approximateMasses_spec
+      module: ProofAtlas.FPP.MassTable
+      status: proved
+    - source: "Problem 378, error table in section 7.1"
+      lean: ProofAtlas.LiebOxford.sharp_remainder
+      module: ProofAtlas.LiebOxford.Remainder
+      status: proved
+    - source: "Problem 378, enumeration bound in section 7.2"
+      lean: ProofAtlas.LiebOxford.enumerate_error
+      module: ProofAtlas.LiebOxford.Enumerate
+      status: proved
+    - source: "Problem 378, rational storage in section 7.2"
+      lean: ProofAtlas.LiebOxford.running_size
+      module: ProofAtlas.LiebOxford.Register
+      status: proved
+    - source: "Problem 378, array checks in section 7.3"
+      lean: ProofAtlas.LiebOxford.Grid.repeated_charge
+      module: ProofAtlas.LiebOxford.ArrayChecks
+      status: proved
+    - source: "Problem 259, optimal maximum dilation"
+      lean: ProofAtlas.Nirenberg.least_dilation
+      module: ProofAtlas.Nirenberg.Dilation
+      status: proved
+    - source: "Problem 259, geometric invariance"
+      lean: ProofAtlas.Nirenberg.Harmonic.Spatial.beta_rotate
+      module: ProofAtlas.Nirenberg.Equivariance
+      status: proved
+    - source: "Problem 259, section 7 negative target"
+      lean: ProofAtlas.Nirenberg.HeightCheck.example_match
+      module: ProofAtlas.Nirenberg.HeightCheck
+      status: proved
+    - source: "Problem 259, vanishing of the first score"
+      lean: ProofAtlas.Nirenberg.Spectral.Series.score_one_zero
+      module: ProofAtlas.Nirenberg.FirstLevel
+      status: proved
+    - source: "Problem 259, level-64 score"
+      lean: ProofAtlas.Nirenberg.Spectral.Round.round_score
+      module: ProofAtlas.Nirenberg.RoundCheck
+      status: proved
+    - source: "Problem 259, first matrix in section 7"
+      lean: ProofAtlas.Nirenberg.Spectral.First.matrix_exact
+      module: ProofAtlas.Nirenberg.FirstMatrix
       status: proved

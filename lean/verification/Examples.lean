@@ -1,3 +1,4 @@
+import ProofAtlas.FPP.MassTable
 import ProofAtlas.FPP.InfiniteSupport
 import ProofAtlas.LiebOxford.Formula
 import ProofAtlas.Nirenberg.RationalModes
@@ -84,4 +85,11 @@ open ProofAtlas.FPP.Exclusion
 #guard approximateLaw 5 (by decide) == []
 #guard decide (valid (approximateLaw 5 (by decide)) 1)
 #guard cut (approximateLaw 5 (by decide)) 1 == 1
+end
+
+/- The table must combine disjoint intervals with the same edge value. -/
+section
+open ProofAtlas.FPP.Exclusion
+#guard massTable [(3/4,2),(1/2,3/2),(1/4,2)] == {(1,1/4),(3/2,1/4),(2,1/2)}
+#guard approximateMasses 5 (by decide) == {(1,1)}
 end
