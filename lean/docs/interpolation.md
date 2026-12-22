@@ -1,0 +1,54 @@
+# Countable radial interpolation for problem 326
+
+[Theorem 1.3 in the second paper](../../problems/326/fpp-shapes.tex)
+is proved by
+[`ProofAtlas.FPP.Interpolation.infinite_interpolation`](../ProofAtlas/FPP/InfiniteInterpolation.lean).
+The theorem takes a strictly decreasing sequence of sector coordinates
+starting at most at 1, tending to a nonnegative real number, and any
+positive real tolerance. Lean starts the indexing at 0. It constructs a
+closed interval of positive length strictly inside the allowed window
+for each coordinate. For **every** point of their product there is a
+single admissible i.i.d. law realizing all its values. The support bound
+is given as an almost-everywhere statement on the closed interval.
+The law depends continuously on the entire sequence in the weak topology.
+
+The data are values of the time constant at
+`diamondPoint s = ((1+s)/2,(1-s)/2)`. Their reciprocals are the radial
+factors. The contact equivalence is quantified over the paper's
+fundamental sector `0 ≤ s ≤ 1`. The map to
+`TopologicalSpace.NonemptyCompacts Plane` sends the law to its actual
+unit ball and is a closed embedding for the Hausdorff metric. The final
+conjunct records a homeomorphism from the product of unit intervals and
+a closed embedding of that Hilbert cube. The [shape theorem](almostsure.md)
+identifies the balls with almost-sure limit shapes.
+
+## Proof map
+
+| Paper | Lean declarations | Argument checked |
+| --- | --- | --- |
+| §6.2, minimum atom | [lawTime_weighted, lawTime_compare](../ProofAtlas/FPP/Comparison.lean), [contact_iff_twoPoint](../ProofAtlas/FPP/Contact.lean) | Couple all edges using one product field. Joint concavity follows from taking infima over common paths. Bounded laws with the same mass at one have identical contact sets, even if other edge values accumulate at one. |
+| §6.2, contact intervals | [contactThreshold_spec, twoPoint_contact_iff](../ProofAtlas/FPP/Thresholds.lean), [diamond_contact](../ProofAtlas/FPP/ContactCriterion.lean) | Use the least probability giving contact at a fixed direction. This threshold is attained and strictly increasing, with Lipschitz constant 1. |
+| §6.2, speed input | [rightScore_upper](../ProofAtlas/FPP/RightUpper.lean), [rightLimit_of_contact](../ProofAtlas/FPP/RightConvergence.lean), [contactThreshold_strict](../ProofAtlas/FPP/Cone.lean) | A finite grid of translated origins reduces the upper tail from a half-line to the uniform shape theorem. The [mean lower bound](../ProofAtlas/FPP/ContactLower.lean) then gives convergence in probability at the maximal contact direction. The block construction gives strict separation of thresholds. |
+| §7.1 | [edgeLaw, Bounded.contact, Bounded.sample_weighted](../ProofAtlas/FPP/EdgeFunction.lean), [Initial, Samples, samplesOf, layer_contact, layer_noncontact](../ProofAtlas/FPP/Layers.lean) | Push forward uniform measure. An initial bounded law may be perturbed only on the part originally at one. The separated cuts are allowed to equal the next direction's threshold. |
+| Lemma 7.1 | [uniform_response](../ProofAtlas/FPP/Response.lean), [Samples.regular](../ProofAtlas/FPP/LayerResponse.lean) | The supremum of the ratios over all positive prefixes gives a strictly positive common derivative. Comparison by a short concave chord gives uniform convergence for all prefixes above any positive lower corner. The hypotheses are proved for the time-constant response of every layer. |
+| (7.2) | [Regular.scales](../ProofAtlas/FPP/Scales.lean), [Samples.sample_split](../ProofAtlas/FPP/LayerFit.lean) | Strong recursion chooses each scale small enough for the response error and the preceding reservations. Each successor is less than one two-thousand-forty-eighth of the preceding response scale. Summing the geometric estimate proves the simultaneous tail bounds. |
+| (7.3) | [chord_bound, NearIdentity.contract, NearIdentity.inverse](../ProofAtlas/FPP/Inverse.lean) | On the inner cube the residual is 1/16-Lipschitz in the sup distance. The proof uses coordinatewise inequalities. Decreasing compact sets of approximate solutions give a solution, and the same contraction gives uniqueness. |
+| §7.3, realizations | [Samples.near, continuous_fit, fit](../ProofAtlas/FPP/LayerFit.lean) | The full edge series gives an actual concave normalized response within 1/64 of the identity. Simultaneous inversion works for all target coordinates at once. |
+| §7.3, topology | [full_law_continuous, full_sample_continuous](../ProofAtlas/FPP/LayerContinuity.lean), [compactShape, full_dist, full_shape_continuous](../ProofAtlas/FPP/LayerMetric.lean) | Product convergence suffices for weak continuity of the laws. Multiplicative comparison bounds Hausdorff distance by the summable weighted sum of coordinate differences. |
+| Theorem 1.3 | [full_contact, Scales.intervals, Samples.realize, infinite_interpolation](../ProofAtlas/FPP/InfiniteInterpolation.lean) | Every direction below the limiting one retains enough mass at one for contact. Above the limit some smaller prescribed direction already has strict excess, which propagates by convexity and symmetry. Distinct targets yield distinct bodies. |
+
+## Checks on the construction
+
+The added jumps may disrupt monotonicity of the original quantile as a
+function of the uniform draw. The proof uses a common measurable coupling
+and identifies the atom by its level set. It does not require monotonicity
+of the modified quantile. During the tail estimate the upper bound of
+two is needed for the **sample of the finite prefix**. It follows from
+the prefix's contact before its final jump and the bound on that jump.
+
+The threshold at a direction is an inverse description of the cone.
+For the unit initial law one may take the cut after index `j` to be
+the threshold of direction `j+1`. Strict increase ensures a positive
+response in direction `j`. Equality in the later contact condition is
+permitted because the threshold is attained. This route also handles a
+sequence starting on the axis or tending to the diagonal.

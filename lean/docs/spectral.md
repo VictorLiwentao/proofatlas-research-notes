@@ -19,6 +19,18 @@ Write U for the tensor product of the orthogonal eigenvector matrices of the one
 
 This argument avoids a Gaussian integral for the point selection step. It does not identify a Gaussian expectation for arbitrary input polynomials. The formal `Data` fields are the target coefficients, eigenvalues, distinguished constant mode and two triple-integral tables, with arbitrary finite index types. The next sections construct test vectors for increasing n, estimate their scores and specialize the tables to real harmonics. The finite result does not give compactness for the metrics or the upper bound in the limit.
 
+## Dimension and invariance in §§1.1 and 3
+
+[Dimension.lean](../ProofAtlas/Nirenberg/Dimension.lean) gives a bijection `lowSym` from the retained multi-indices to multisets with exactly m entries on d+1 labels. The extra label fills the unused degree. Thus `hermite_dimension` proves the binomial count for m = n³ and d = 1+(n+1)².
+
+The invariance proof works in the same finite coordinate box as the actual matrix. It allows independent orthogonal changes within degrees at each of the three harmonic cutoffs. The basis through 2n retains the constant 1.
+
+| Step | Proof |
+| --- | --- |
+| Degree cutoff and commutator | [Ladder.lean](../ProofAtlas/Nirenberg/Ladder.lean) gives `Ladder.create_adjoint`, `create_add` and `commute` for creation and annihilation below the upper boundary. [Rotated.lean](../ProofAtlas/Nirenberg/Rotated.lean) proves `commute_rotated` for their orthogonal linear combinations. |
+| Orthogonal substitution of the d coordinates | [Correspondence.lean](../ProofAtlas/Nirenberg/Correspondence.lean) defines `Ladder.Corr` by starting with the vector at multi-index zero, applying corresponding creation operators and taking linear combinations. `Corr.inner` proves preservation of dot products. `basis_partner` supplies every multi-index basis vector. [BasisInvariance.lean](../ProofAtlas/Nirenberg/BasisInvariance.lean) proves `Data.orthogonal_substitution`. The two **compressed** matrices are conjugate by an orthogonal matrix that depends only on n and the substitution. |
+| Changes of harmonic basis | [Rebase.lean](../ProofAtlas/Nirenberg/Rebase.lean) proves `contract_tensor` for three indices of a Gaunt tensor and `tensor_weight` for the Laplacian weights. [TableInvariance.lean](../ProofAtlas/Nirenberg/TableInvariance.lean) defines `Data.rebase` by rotating the two Gaunt tables and the target vector. `Data.WithinDegrees.polynomial` proves equality of the uncompressed polynomial after rotating the harmonic coordinates, leaving the scalar coordinate fixed. `eigenvalues_eq` gives the entire spectrum, and `rho_eq` gives the shifted test value. |
+
 ## A finite alternative for translations in §4
 
 `Coherent.translated_coordinates` constructs one nonzero vector x of total degree at most n³ for n ≥ 4096, at most (n+1)² harmonic inputs, and every translation μ with ∑ μᵢ² ≤ n³/2. For each coordinate j the weighted average of (zⱼ − μⱼ)⁸ at the quadrature nodes z is at most 253. The weights are those of the same Rayleigh quotient as above. This estimate is uniform in the number of coordinates.

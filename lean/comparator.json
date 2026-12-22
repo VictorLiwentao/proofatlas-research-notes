@@ -66,7 +66,17 @@
     "ProofAtlas.Checkpoints.finiteBox",
     "ProofAtlas.Checkpoints.modulus",
     "ProofAtlas.Checkpoints.finiteLawContinuity",
-    "ProofAtlas.Checkpoints.upperDimension"
+    "ProofAtlas.Checkpoints.upperDimension",
+    "ProofAtlas.Checkpoints.matrixSize",
+    "ProofAtlas.Checkpoints.heightObstruction",
+    "ProofAtlas.Checkpoints.mirandaBox",
+    "ProofAtlas.Checkpoints.diamondContact",
+    "ProofAtlas.Checkpoints.nearAxis",
+    "ProofAtlas.Checkpoints.commonBox",
+    "ProofAtlas.Checkpoints.sharpDimension",
+    "ProofAtlas.Checkpoints.simultaneousRadii",
+    "ProofAtlas.Checkpoints.rectangleExcluded",
+    "ProofAtlas.Checkpoints.finiteSeparation"
   ],
   "definition_names": [
     "ProofAtlas.LiebOxford.level",
@@ -122,7 +132,16 @@
     "ProofAtlas.Nirenberg.Interpolation.cost",
     "ProofAtlas.FPP.Lattice.windowStart",
     "ProofAtlas.FPP.Lattice.couplingTolerance",
-    "ProofAtlas.FPP.Lattice.radialData"
+    "ProofAtlas.FPP.Lattice.radialData",
+    "ProofAtlas.FPP.Lattice.RadialBox",
+    "ProofAtlas.FPP.Lattice.SmoothDensity",
+    "ProofAtlas.FPP.Lattice.FewAtoms",
+    "ProofAtlas.FPP.Lattice.diamondPoint",
+    "ProofAtlas.FPP.Lattice.contactThreshold",
+    "ProofAtlas.FPP.Lattice.Oriented.right",
+    "ProofAtlas.FPP.Lattice.Oriented.Mesh.Good",
+    "ProofAtlas.FPP.Exclusion.GapTest",
+    "ProofAtlas.FPP.Lattice.Atoms.net"
   ],
   "permitted_axioms": [
     "propext",

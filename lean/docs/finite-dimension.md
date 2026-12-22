@@ -99,3 +99,74 @@ in all sufficiently large stages. The theorem `no_finite_competitor`
 therefore needs separation only along an unbounded subsequence of stages.
 This proves the obstruction in §8. The existence, interpolation and
 effectivity of a separating family are separate assertions.
+
+## Section 6.2, oriented survival and the upper endpoint
+
+In `Contour.lean`, `Contour.Reach` includes a vertex upon arrival, then
+tests the appropriate outgoing bond before each forward step.
+`GoodReach` is the version testing the same event for either step.
+Failure to reach some level implies a finite set of reachable sites by
+`Contour.reach_finite`. For this set the south side of the origin square
+is always a boundary edge. This follows because no reachable site has
+negative second coordinate. The argument therefore uses an anchored
+contour without a separate choice of exterior component.
+
+`Contour.local_turn` and `Contour.advance_facts` prove the transition
+rule on directed boundary edges and its left inverse. At a corner where
+four boundary edges meet the rule turns left. The map permutes a finite
+set of oriented edges. The minimal positive period of the anchored edge
+gives `Contour.circuit_exists` and `Contour.reach_circuit`. An edge never
+occurs twice in this circuit. Repeated vertices cause no difficulty.
+
+In `Peierls.lean`, summing the increments of y−x around the closed walk
+gives `Contour.marks_twice`. Exactly half of its m edges cross forward
+bonds leaving the reached set. They are distinct by
+`Contour.orient_injective` and `Contour.faults_twice`. Each such bond has
+failed by `Contour.faults_bad`. A union bound over at most 4ᵐ step words
+and the geometric sum give `Contour.bond_peierls`, valid whenever all
+simultaneous failures of k distinct bonds have probability at most
+256⁻ᵏ. The site version `peierls` uses at most two forward bonds per site
+and accepts any field with joint failure probability bounded by
+`contourRate` raised to the number of sites, with
+`contourRate = (1/32)^4`. No independence is assumed beyond this estimate.
+The latter theorem is applied to the mesh in `Cone.lean`.
+
+The coarse map in `Endpoint.lean` uses n=m−1 and sends (i,j) to
+(mi+(m−1)j,j). At each site test the m eastward edges and the northward
+edge at the tip after m−1 east steps. These m+1 bonds supply both
+coarse steps. Distinct sites test disjoint bond sets by
+`Oriented.Coarse.bonds_disjoint`. This removes the need for auxiliary
+flags. The failure probability is at most (m+1)(1−p).
+`Oriented.Coarse.embed` and `Oriented.Coarse.long` transport survival to
+arbitrarily long open paths at speed at least 1−2/m. The results are
+`Oriented.near_axis_contact`, `contactThreshold_lt_one` for all 0≤s<1,
+and `Oriented.example_near_axis_contact` for the middle direction of §9.1.
+
+## Section 6.3, Theorem 1.2 lower bound and box assertion
+
+`SlotOrder.lean` completes a shorter list to the required cardinality
+using the infinite set [0,1], sorts it and transports it to the jump
+coordinates. This is `Layers.complete_slots`, using
+`contactThreshold_strict` at both endpoints as well. Projecting any
+prescribed vector by `Layers.BoxRealized.project` fills unused coordinates
+with the lower endpoint of the target box before applying the realization
+theorem. The two laws may be different and attain exactly the same data.
+
+`SharpDimension.lean` proves `radial_box` from `Layers.open_box`. This
+includes the closed box, hence its nonempty open interior, in the original
+order of the samples. The theorem `RadialBox.dimH` applies the
+finite-dimensional open-set formula. For arbitrary d the first
+min(d,2k−1) samples give a lower bound on dimension by
+`radialData_project_dimH_le`, since coordinate restriction is 1-Lipschitz.
+Combining this with the upper bound gives the full equality
+`dimH_radialData`.
+
+## Rational evaluation
+
+`RationalEval.lean` gives `ratSnap` and `rationalEval` using integer and
+rational arithmetic. Rounding a rational unit direction agrees exactly
+with the direction grid in the proof of Theorem 1.1.
+`rationalEval_error` bounds the absolute error at the original direction
+by the computed `errorRat` of the chosen positive level.
+`rationalEval_error_bracket` gives the same bound for any normalized law
+between the decoded profile and the decoded upper table in every direction.

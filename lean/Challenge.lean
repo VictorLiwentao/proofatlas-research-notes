@@ -1,3 +1,11 @@
+import ProofAtlas.FPP.SharpDimension
+import ProofAtlas.FPP.ContactCriterion
+import ProofAtlas.FPP.InfiniteInterpolation
+import ProofAtlas.FPP.Endpoint
+import ProofAtlas.FPP.Rectangle
+import ProofAtlas.FPP.StageGap
+import ProofAtlas.Nirenberg.KazdanWarner
+import ProofAtlas.Nirenberg.Dimension
 import ProofAtlas.Nirenberg.Arithmetic
 import ProofAtlas.Nirenberg.SharpTopology
 import ProofAtlas.FPP.FiniteBox
@@ -509,5 +517,73 @@ open FPP.Lattice MeasureTheory.Measure in
 theorem upperDimension {d : ℕ} (k : ℕ) (S : Fin d → ℝ) :
     dimH (radialData k S) ≤ min (d:ℝ≥0∞) ((2*k-1:ℕ):ℝ≥0∞) :=
   dimH_radialData_le k S
+
+open Nirenberg.Spectral Nirenberg.Spectral.Data in
+theorem matrixSize (n : ℕ) :
+    Fintype.card (Low (Coherent.Mode n) n) = (n^3 + ((n+1)^2+1)).choose ((n+1)^2+1) :=
+  hermite_dimension n
+
+open Nirenberg Nirenberg.Harmonic in
+theorem heightObstruction (a ε : ℝ) (hε : ε ≠ 0) :
+    ¬Prescribable (fun s => a + ε * z s) :=
+  Height.no_affine_height a ε hε
+
+open FPP Set in
+theorem mirandaBox {ι : Type*} [Fintype ι] {a b : ι → ℝ} {f : (ι → ℝ) → (ι → ℝ)}
+    (h : ∀ i, a i < b i) (hf : ContinuousOn f (Icc a b))
+    (hl : ∀ x ∈ Icc a b, ∀ i, x i = a i → f x i < 0)
+    (hr : ∀ x ∈ Icc a b, ∀ i, x i = b i → 0 < f x i) :
+    ∃ x ∈ Icc a b, f x = 0 :=
+  miranda h hf hl hr
+
+open FPP.Lattice Set in
+theorem diamondContact :
+    StrictMonoOn contactThreshold (Icc (0:ℝ) 1) ∧
+    LipschitzOnWith 1 contactThreshold (Icc (0:ℝ) 1) ∧
+    0 < contactThreshold 0 ∧ contactThreshold 1 = 1 ∧
+    ∀ (ν : AdmissibleLaw) (M : ℝ≥0), (∀ᵐ x ∂ν.val.toMeasure, x ∈ Icc 1 M) →
+      ∀ s ∈ Icc (0:ℝ) 1, lawTime ν (diamondPoint s) = 1 ↔ contactThreshold s ≤ ν.val {1} :=
+  diamond_contact
+
+open FPP.Lattice in
+theorem nearAxis :
+    lawTime (twoPoint (1-(2:ℝ≥0)⁻¹^60)) (diamondPoint (1-2/(2^20:ℝ))) = 1 :=
+  Oriented.example_near_axis_contact
+
+open FPP.Lattice Set in
+theorem commonBox {d k : ℕ} {S : Fin d → ℝ} (hk : 0 < k)
+    (hs : ∀ i, S i ∈ Icc (0:ℝ) 1) (hi : Function.Injective S)
+    (hd : d ≤ 2*k-1) {ε : ℝ≥0} (hε : 0 < ε) : RadialBox k S ε :=
+  radial_box hk hs hi hd hε
+
+open FPP.Lattice Set MeasureTheory.Measure in
+theorem sharpDimension {d k : ℕ} {S : Fin d → ℝ} (hk : 0 < k)
+    (hs : ∀ i, S i ∈ Icc (0:ℝ) 1) (hi : Function.Injective S) :
+    dimH (radialData k S) = min (d:ℝ≥0∞) ((2*k-1:ℕ):ℝ≥0∞) :=
+  dimH_radialData hk hs hi
+
+open FPP.Lattice FPP.Interpolation Set TopologicalSpace in
+theorem simultaneousRadii {ε r : ℝ} {s : ℕ → ℝ}
+    (hstart : s 0 ≤ 1) (ha : StrictAnti s) (ht : Tendsto s atTop (𝓝 r))
+    (hr : 0 ≤ r) (hε : 0 < ε) :
+    ∃ lo hi : ℕ → ℝ, (∀ j, 1 < lo j ∧ lo j < hi j ∧ hi j < 1+ε) ∧
+      ∃ ν : Data lo hi → AdmissibleLaw, Continuous ν ∧
+        (∀ y, ∀ᵐ (x : ℝ≥0) ∂(ν y).val.toMeasure, (x : ℝ) ∈ Icc 1 (1+ε)) ∧
+        (∀ y j, lawTime (ν y) (diamondPoint (s j)) = (y j).val) ∧
+        (∀ y t, t ∈ Icc (0:ℝ) 1 → (lawTime (ν y) (diamondPoint t) = 1 ↔ t ≤ r)) ∧
+        IsClosedEmbedding (fun y ↦ compactShape (ν y)) ∧
+        ∃ e : (ℕ → unitInterval) ≃ₜ Data lo hi,
+          IsClosedEmbedding (fun x ↦ compactShape (ν (e x))) :=
+  infinite_interpolation hstart ha ht hr hε
+
+open FPP.Lattice FPP.Lattice.Examples in
+theorem rectangleExcluded : ¬ Occurs rectangle :=
+  rectangle_excluded
+
+open FPP.Exclusion in
+theorem finiteSeparation {k n : ℕ} {P : Code} {δ : ℚ} {Y : Fin (2*k) → ℚ × ℚ}
+    (hk : 0 < k) (hp : valid P 1) (h : GapTest k P δ Y n) :
+    Gap k P δ Y :=
+  gap_sound hk hp h
 
 end ProofAtlas.Checkpoints

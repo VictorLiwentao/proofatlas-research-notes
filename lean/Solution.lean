@@ -79,4 +79,16 @@ alias modulus := FPP.Lattice.computed_modulus
 alias finiteLawContinuity := FPP.Lattice.labelled_lipschitz
 alias upperDimension := FPP.Lattice.dimH_radialData_le
 
+alias matrixSize := Nirenberg.Spectral.hermite_dimension
+alias heightObstruction := Nirenberg.Height.no_affine_height
+
+alias mirandaBox := FPP.miranda
+alias diamondContact := FPP.Lattice.diamond_contact
+alias nearAxis := FPP.Lattice.Oriented.example_near_axis_contact
+alias commonBox := FPP.Lattice.radial_box
+alias sharpDimension := FPP.Lattice.dimH_radialData
+alias simultaneousRadii := FPP.Interpolation.infinite_interpolation
+alias rectangleExcluded := FPP.Lattice.Examples.rectangle_excluded
+alias finiteSeparation := FPP.Exclusion.gap_sound
+
 end ProofAtlas.Checkpoints
