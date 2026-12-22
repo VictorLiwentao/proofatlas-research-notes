@@ -3,22 +3,21 @@
 **In progress. None of the three main theorems is proved here.** The files in
 this directory track intermediate results for the manuscripts at
 [80a4dcf](https://github.com/VictorLiwentao/proofatlas-research-notes/tree/80a4dcf191c5ddde409642495ace6a82e4e6af53/problems).
-Each row gives a statement that can be checked independently of the rest of the
-manuscript.
+The following guides distinguish the proved steps from the remaining work.
 
-| Source | Lean declaration | Scope |
+| Draft | Proofs and audits | Main remaining steps |
 |---|---|---|
-| [#259, equation (1.1)](../problems/259/paper.tex) | [Nirenberg.gauss_density](ProofAtlas/Nirenberg/Geometry.lean) | Curvature from the induced round metric and Christoffel symbols in the two stereographic charts |
-| [#326, §5](../problems/326/fpp-shapes.tex) | [FPP.rowValue_isLeast](ProofAtlas/FPP/Row.lean) | The maximum over sparse rational linear forms equals the attained minimum cost over all nonnegative scales for one row |
-| [#378, §2](../problems/378/lieb-oxford.tex) | [LiebOxford.score_loss](ProofAtlas/LiebOxford/Moments.lean) | Relative loss for a finite moment quotient |
-| #378, Proposition 3.2 | [LiebOxford.budget_drop](ProofAtlas/LiebOxford/Budget.lean) | The integrated budget decrease when the radius halves covers the full diagonal term for an active piece |
-| #378, Lemma 4.1 | [LiebOxford.Transfer.exists_improving_move](ProofAtlas/LiebOxford/Transfer.lean) | Existence of a strictly improving particle transfer, including possible coincidences between configurations |
+| #259 | [Geometry and reciprocal substitution](docs/259.md) · [Finite Hermite matrices and trial vectors](docs/spectral.md) | Identify the actual harmonic tables, prove the analytic estimates and compactness for smooth metrics, then prove the spectral limit and attainment |
+| #326 | [Radial tests and proof audit](docs/326.md) · [Four-sample estimates and passage times](docs/detours.md) | Establish the phase and shape results for i.i.d. weights and verify the uniform approximation by the listed rational tests |
+| #378 | [Energy and array bounds](docs/378.md) · [Particle transfer](docs/transfer.md) | Establish localization, realization and encoding for all admissible laws, then prove sharpness of the series |
 
-Names above are relative to the namespace `ProofAtlas`. In particular the
-geometric computation alone does not establish the spectral criterion. The
-finite minimization does not prove the input bounds for random passage times.
-The budget and transfer lemmas do not establish the universal energy bound or
-construct a law approaching the sharp constant.
+The [comparator targets](Challenge.lean) include the curvature equation,
+its reciprocal reparametrization, the shifted Rayleigh formula, weak
+compactness of the four-sample class, the finite-box second moment, the
+radial minimization, the finite array witness, and the reduction from a mean
+particle bound to an almost-sure cap. The last result uses measurable
+transfers directly on the probability law and avoids a compactness argument
+for a minimizing configuration. These targets are intermediate theorems.
 
 ## Reproduce
 

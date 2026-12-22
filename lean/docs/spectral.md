@@ -1,0 +1,50 @@
+# Nirenberg spectral matrix
+
+[Lean source](../ProofAtlas/Nirenberg/Spectral.lean) · [Paper](../../problems/259/paper.tex)
+
+All names below are in `ProofAtlas.Nirenberg.Spectral`. The results concern the finite matrix calculation. The spectral limit and geometric equivalence remain open in this development.
+
+| Paper | Lean declarations | What is proved |
+| --- | --- | --- |
+| §1.1, coordinate shifts | `jacobi`, `act`, `act_diagonalization` | The one-coordinate matrix has the two square-root weights in the raising and lowering formula. Tensoring its real orthogonal eigenbasis diagonalizes all shifts at once on the large box. |
+| (1.4), (1.5), (1.6) | `Data.V`, `Data.R`, `Data.unshifted`, `Data.testMatrix` | The curvature polynomial is evaluated in the matrix algebra before taking the submatrix of total degrees through n³. |
+| §1.1, eight-step cutoff | `Stable.mul`, `Data.unshifted_stable`, `Data.testMatrix_enlarge` | Enlarging the coordinate box beyond n³ + 8 leaves all entries of the final matrix unchanged. This includes the squared curvature term. |
+| (1.3), finite expression | `Data.complete_square`, `Data.testMatrix_hermitian`, `Data.rho` | The unshifted polynomial minus the scalar shift equals the reward less the squared residual penalty. The compressed matrix is real symmetric. |
+| Lemma 3.1, finite alternative | `mass_nonneg`, `mass_total`, `largest_spec`, `Data.rho_rayleigh`, `Data.lower_certificate` | The shifted top eigenvalue is an attained maximum of a finite weighted average of the penalized objective. Each nonzero test vector gives a lower bound. |
+| Proposition 3.2, point selection | `Data.exists_node_ge_rho` | At least one node attains a pointwise score at least as large as the shifted top eigenvalue. |
+
+## Finite quadrature argument
+
+Write U for the tensor product of the orthogonal eigenvector matrices of the one-coordinate Jacobi matrix. A coordinate shift is conjugate by U to the diagonal matrix of the corresponding coordinate of the product grid. Conjugation preserves products and linear combinations, so this diagonalizes the entire polynomial before compression. For a vector x in the compressed space let P be the inclusion into the box. Its weights at the nodes are the squares of the entries of UᵀPx. They sum to xᵀx. Subtraction of the scalar shift therefore completes the square at each node. The ordinary finite-dimensional Rayleigh principle gives the stated maximum.
+
+This argument avoids a Gaussian integral for the point selection step. It does not identify a Gaussian expectation for arbitrary input polynomials. The formal `Data` fields are the target coefficients, eigenvalues, distinguished constant mode and two triple-integral tables, with arbitrary finite index types. Specializing them to actual harmonics, proving their product rules and controlling projection tails still require analytic work. In particular, a vector supplying the necessary lower bound as n increases must be constructed and its score estimated. The finite result does not give compactness for the metrics or the upper bound in the limit.
+
+## A finite alternative for translations in §4
+
+`Coherent.translated_coordinates` constructs one nonzero vector x of total degree at most n³ for n ≥ 4096, at most (n+1)² harmonic inputs, and every translation μ with ∑ μᵢ² ≤ n³/2. For each coordinate j the weighted average of (zⱼ − μⱼ)⁸ at the quadrature nodes z is at most 253. The weights are those of the same Rayleigh quotient as above. This estimate is uniform in the number of coordinates.
+
+* `Coherent.down_centered` and `Coherent.down_power` prove the commutator identities on supported vectors. The hypothesis excluding the top coordinate is essential because the trace of a finite commutator is zero.
+* For coordinate μ use the recurrence c₀ = 1 and cₖ₊₁ = μcₖ/(2√(k+1)). Truncate the vector at r = ⌈μ²⌉ + ⌊n/8⌋. By `Coherent.state_error` the defect of the lowering eigenvector is exactly −μcᵣ/2 in the last retained entry. `Coherent.state_moment` gives the centered Gaussian moment recurrence with this boundary term included.
+* `Coherent.coeff_tail`, `Coherent.power_bound` and `Coherent.moment_error` bound each recurrence error through order eight by the squared vector norm. The bounds on the second, fourth, sixth and eighth normalized moments obtained successively are 2, 7, 36 and 253. `Coherent.state_eighth` gives the last bound for the actual quadrature.
+* `Coherent.product_coordinate` computes a coordinate marginal of the product vector. `Coherent.cutoff_budget` proves that the sum of the truncation indices fits in n³. `Coherent.restricted_product` shows that restricting to the admissible total degree preserves the norm and all quadrature weights.
+
+The resulting estimate addresses the growing-dimensional translation step for the limit argument. It does not establish the specific Gaussian density approximation of Lemma 4.2 or the constants and starting index of Proposition 4.3.
+
+### Mixed noise moment and the lower bound
+
+[Lower.lean](../ProofAtlas/Nirenberg/Lower.lean) uses the same spectral namespace. `Coherent.Mode n` has 2ℓ + 1 entries per degree ℓ through n. `Coherent.card_mode`, `Coherent.sum_strongWeight` and `Coherent.sum_weakWeight` verify the mode count and both Sobolev weight sums. Write S and W for the squared H² and H¹ lengths, respectively, of the noise Xₙ(z − μ), including the scalar coordinate. `Coherent.translated_mixed` proves that the same vector x satisfies
+
+$$
+\mathbb E_x[(a+S)^3(b+W)] \le 253(a+5)^3(b+2h(n)/n^2)
+$$
+
+for every pair of nonnegative offsets a,b. The expectation uses the normalized quadrature weights. Two applications of Cauchy–Schwarz give this estimate from the individual moments. Independence is unnecessary in that step.
+
+For C ≥ 1 let D be the maximum of zero and the finite grid ratios of the squared residual to $(C+S)^3(C/n^2+W)$. Then `Data.translated_lower` proves
+
+$$
+\rho_n\ge (1-1/n)(\mu_*/n)^2 -
+253(1+D)(C+5)^3(C+2h(n))/n .
+$$
+
+This applies unconditionally to the finite tables in the stated range of dimensions, n and translations. To recover the lower limit in the paper one still needs a uniform bound on D for translates of projected realizing profiles. In particular, that step requires the product estimate of Lemma 4.1 and control of the projection error. Computing D at a single level cannot justify the limit.

@@ -44,27 +44,38 @@ def chart (c : Bool) (p : Plane) : Sphere :=
     unfold den
     ring⟩
 
-theorem chart_covers (s : Sphere) : ∃ c p, chart c p = s := by
+theorem chart_covers_ball (s : Sphere) : ∃ c p, ‖p‖ ≤ 1 ∧ chart c p = s := by
   obtain ⟨⟨x,y,z⟩,hs⟩ := s
   change x ^ 2 + y ^ 2 + z ^ 2 = 1 at hs
-  have : ∃ c, 1 - pole c * z ≠ 0 := by
-    by_cases h : z = 1
-    · exact ⟨false, by norm_num [pole, h]⟩
-    · exact ⟨true, by simpa [pole, sub_eq_zero] using Ne.symm h⟩
+  have : ∃ c, 1 ≤ 1 - pole c * z := by
+    rcases le_total z 0 with h | h
+    · exact ⟨true, by simp [pole, h]⟩
+    · exact ⟨false, by simp [pole, h]⟩
   obtain ⟨c,hc⟩ := this
   let t := 1 - pole c * z
-  have ht : t ≠ 0 := hc
+  have ht : 0 < t := lt_of_lt_of_le zero_lt_one hc
   have hd : den (x/t, y/t) = 2 / t := by
     simp only [den]
     field_simp
     unfold t
     nlinarith [congrArg (fun r => r * z ^ 2) (pole_sq c)]
-  refine ⟨c, (x/t, y/t), Subtype.ext ?_⟩
+  refine ⟨c, (x/t, y/t), ?_, Subtype.ext ?_⟩
+  · have hle : den (x/t, y/t) ≤ 2 := by
+      rw [hd, div_le_iff₀ ht]
+      exact le_mul_of_one_le_right (by norm_num) hc
+    simp only [den] at hle
+    rw [Prod.norm_def, max_le_iff]
+    simp only [Real.norm_eq_abs, abs_le]
+    constructor <;> constructor <;> nlinarith [sq_nonneg (x/t), sq_nonneg (y/t)]
   simp only [chart, hd, Prod.mk.injEq]
   refine ⟨by field_simp, by field_simp, ?_⟩
   field_simp
   unfold t
   nlinarith [congrArg (fun r => r * z) (pole_sq c)]
+
+theorem chart_covers (s : Sphere) : ∃ c p, chart c p = s := by
+  obtain ⟨c,p,_,h⟩ := chart_covers_ball s
+  exact ⟨c,p,h⟩
 
 /-- Axis `true` denotes the first coordinate. -/
 def step (a : Bool) (p : Plane) (t : ℝ) : Plane :=

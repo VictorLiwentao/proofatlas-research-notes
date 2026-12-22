@@ -6,7 +6,13 @@
     "ProofAtlas.Checkpoints.momentEstimate",
     "ProofAtlas.Checkpoints.curvature",
     "ProofAtlas.Checkpoints.radialMinimum",
-    "ProofAtlas.Checkpoints.transfer"
+    "ProofAtlas.Checkpoints.transfer",
+    "ProofAtlas.Checkpoints.reciprocal",
+    "ProofAtlas.Checkpoints.rayleigh",
+    "ProofAtlas.Checkpoints.arrayWitness",
+    "ProofAtlas.Checkpoints.particleCap",
+    "ProofAtlas.Checkpoints.weakCompactness",
+    "ProofAtlas.Checkpoints.passageMoment"
   ],
   "definition_names": [],
   "permitted_axioms": [

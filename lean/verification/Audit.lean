@@ -1,11 +1,17 @@
 import Solution
 import Lean.Util.CollectAxioms
 
-#print axioms ProofAtlas.Checkpoints.curvature
 #print axioms ProofAtlas.Checkpoints.localization
 #print axioms ProofAtlas.Checkpoints.momentEstimate
-#print axioms ProofAtlas.Checkpoints.transfer
+#print axioms ProofAtlas.Checkpoints.curvature
 #print axioms ProofAtlas.Checkpoints.radialMinimum
+#print axioms ProofAtlas.Checkpoints.transfer
+#print axioms ProofAtlas.Checkpoints.reciprocal
+#print axioms ProofAtlas.Checkpoints.rayleigh
+#print axioms ProofAtlas.Checkpoints.arrayWitness
+#print axioms ProofAtlas.Checkpoints.particleCap
+#print axioms ProofAtlas.Checkpoints.weakCompactness
+#print axioms ProofAtlas.Checkpoints.passageMoment
 
 -- Check all declarations by defining module, including private auxiliaries.
 open Lean in
