@@ -70,7 +70,7 @@ The full counterexample is [#495, the Ballier–Stein domino conjecture](problem
 
 | Problem | Status | Progress |
 |---|---|---|
-| [259 · The Nirenberg problem on the two-sphere](problems/259/) | Candidate proof | [Paper](problems/259/nirenberg.pdf) · A spectral limit tests prescribed curvature. The test is infinite. |
+| [259 · The Nirenberg problem on the two-sphere](problems/259/) | Candidate proof | [Paper](problems/259/nirenberg.pdf) · [Lean project](https://github.com/VictorLiwentao/nirenberg-sphere) · A spectral limit tests prescribed curvature. The test is infinite. |
 | [487 · Remeslennikov's Profinite Rigidity Conjecture for Free Groups](problems/487/) | Partial progress | A finite metabelian quotient rules out the three-power relation family as candidates for absolute profinite rigidity counterexamples. |
 | [495 · Ballier-Stein conjecture on decidable domino problems](problems/495/) | Full counterexample | A two-generator group has a decidable domino problem and finite subgroups of unbounded order. The linked repository contains the paper and Lean formalization. |
 
@@ -87,7 +87,7 @@ The full counterexample is [#495, the Ballier–Stein domino conjecture](problem
 | Problem | Status | Progress |
 |---|---|---|
 | [323 · Finiteness of central configurations for the n-body problem, n >= 4](problems/323/) | Partial progress | Projective lines and collision orders give restrictions on possible families of central configurations. |
-| [378 · The optimal Lieb–Oxford constant](problems/378/) | Candidate proof | [Paper](problems/378/lieb-oxford.pdf) · An explicit series pairs universal estimates with an optimality construction. |
+| [378 · The optimal Lieb–Oxford constant](problems/378/) | Candidate proof | [Paper](problems/378/lieb-oxford.pdf) · [Lean project](https://github.com/VictorLiwentao/lieb-oxford-constant) · An explicit series pairs universal estimates with an optimality construction. |
 
 ### Number theory & arithmetic geometry
 
@@ -101,7 +101,7 @@ The full counterexample is [#495, the Ballier–Stein domino conjecture](problem
 
 | Problem | Status | Progress |
 |---|---|---|
-| [326 · Realizable limit shapes in the plane](problems/326/) | Candidate proof | [Paper](problems/326/fpp-shapes.pdf) · Countably many radial tests and interpolation theorems for random travel times. |
+| [326 · Realizable limit shapes in the plane](problems/326/) | Candidate proof | [Paper](problems/326/fpp-shapes.pdf) · [Lean project](https://github.com/VictorLiwentao/first-passage-shapes) · Countably many radial tests and interpolation theorems for random travel times. |
 | [336 · Square-lattice site percolation](problems/336/) | Candidate proof | [Paper](problems/336/percolation.pdf) · A series from two lattice counts with an absolute tail bound. No improved numerical estimate is claimed. |
 | [387 · p-adic Littlewood conjecture](problems/387/) | Partial progress | Digit-block relations constrain candidate exceptions to the mixed Littlewood conjecture. |
 | [407 · Decidability of conjugacy for shifts of finite type](problems/407/) | Partial progress | Explicit factorizations test changes to edges between two components. The general conjugacy decision problem remains open. |

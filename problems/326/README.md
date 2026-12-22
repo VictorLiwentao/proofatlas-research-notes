@@ -2,7 +2,7 @@
 
 **Candidate proof** · Probability
 
-[Version 2, PDF](fpp-shapes.pdf) · [Source](fpp-shapes.tex) · [Verification notes](verification.md) · [Standalone repository](https://github.com/VictorLiwentao/first-passage-shapes)
+[Version 2, PDF](fpp-shapes.pdf) · [Source](fpp-shapes.tex) · [Verification notes](verification.md) · [Paper and Lean project](https://github.com/VictorLiwentao/first-passage-shapes) · [Main theorem in Lean](https://github.com/VictorLiwentao/first-passage-shapes/blob/main/ProofAtlas/FPP/Occurrence.lean#L37)
 
 Which convex bodies can occur as the limiting shapes of random travel on the square lattice? The paper proposes a necessary and sufficient family of radial tests over all admissible edge-time distributions. The criterion is infinite and leaves the square question undecided. Version 2 adds finite-dimensional interpolation and constructs a shape that requires infinite support.
 

@@ -60,7 +60,7 @@ python3 -B formula.py
 
 The first command checks the overlap and potential formulas at rational distances, the polynomial factorization, numerical constants using π < 22/7, the true scale parameters and selected sparse arrays for levels 1 through 24, and 216 checks on the two kernels. Two implementations score all 6,561 arrays in an auxiliary eight-cell example and compare the exact moment ratio and the maximum. A separate test checks the padding margin for one witness. The example has two rows with two slots each and moment exponent nine. It is deliberately distinct from every actual level. The second command prints sizes only.
 
-No full level was computed. The checks provide no numerical improvement on the best bounds and do not prove the continuum inequalities. No Lean verification or independent mathematical review has been completed for this draft.
+No full level was computed. The checks provide no numerical improvement on the best bounds and do not prove the continuum inequalities. The [main theorem in Lean](https://github.com/VictorLiwentao/lieb-oxford-constant/blob/main/ProofAtlas/LiebOxford/Sharp.lean#L21) proves the universal inequality and optimality. See the [paper-to-Lean guide](https://github.com/VictorLiwentao/lieb-oxford-constant/blob/main/docs/378.md) for the formalization of the estimates and witnesses.
 
 To rebuild with pdfLaTeX, run the following three times, or use the supplied script.
 
