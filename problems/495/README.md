@@ -12,7 +12,7 @@ A two-generator group has a decidable domino problem and finite subgroups of unb
 
 The [December 10 paper](https://github.com/VictorLiwentao/ballier-stein-domino/blob/main/paper/domino.pdf) also proves that every finite quotient factors through a retained quotient. Their inverse limit is the full profinite completion. This corollary has a written proof. See the [scope of the formalization](https://github.com/VictorLiwentao/ballier-stein-domino/blob/main/paper/verification.md#profinite-completion-and-lean-scope).
 
-[Standalone repository with paper, verification notes and Lean proof](https://github.com/VictorLiwentao/ballier-stein-domino) · [Original conjecture](https://doi.org/10.4171/GGD/439)
+[Standalone repository with paper, verification notes and Lean proof](https://github.com/VictorLiwentao/ballier-stein-domino) · [Palomar v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000046&version=1) · [Original conjecture](https://doi.org/10.4171/GGD/439)
 
 [Source for the question](https://arxiv.org/html/1311.4222v4)
 

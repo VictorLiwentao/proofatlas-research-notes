@@ -2,7 +2,7 @@
 
 **Wentao Li and ChatGPT (OpenAI)** · Research draft · December 12, 2026
 
-[Paper](nirenberg.pdf) · [Lean project](https://github.com/VictorLiwentao/nirenberg-problem) · [Main theorem in Lean](https://github.com/VictorLiwentao/nirenberg-problem/blob/main/ProofAtlas/Nirenberg/Original.lean#L33) · [LaTeX](paper.tex) · [Verification and source comparison](verification.md) · [Exact checks](verify.py) · [Output](checks.log)
+[Paper](nirenberg.pdf) · [Lean project](https://github.com/VictorLiwentao/nirenberg-problem) · [Palomar v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000033&version=1) · [Main theorem in Lean](https://github.com/VictorLiwentao/nirenberg-problem/blob/main/ProofAtlas/Nirenberg/Original.lean#L33) · [LaTeX](paper.tex) · [Verification and source comparison](verification.md) · [Exact checks](verify.py) · [Output](checks.log)
 
 The Nirenberg problem asks which smooth functions on the unit sphere are Gauss curvatures after multiplying the round metric by a smooth positive function. The coordinates of the sphere are fixed.
 

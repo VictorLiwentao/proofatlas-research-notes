@@ -4,6 +4,8 @@ Wentao Li’s working record of attempts on the [ProofAtlas Top 500](https://www
 
 **55 entries** · 37 partial results · 9 candidate proofs · 8 prior results · 1 full counterexample.
 
+**[Five Palomar registrations](https://github.com/VictorLiwentao/math#palomar-registrations)** cover 28 named Lean theorems across [#259](problems/259/), [#326](problems/326/), [#378](problems/378/), [#380](problems/380/) and [#495](problems/495/). Registration applies to the linked formal statements. The status column tracks how each result addresses the original question.
+
 **Candidate proofs** · [Binary deletion channel](problems/189/) · [Real Grothendieck constant](problems/241/) · [Curvature on the sphere](problems/259/) · [Kronecker coefficients](problems/292/) · [Planar limit shapes](problems/326/) · [Square-lattice site percolation](problems/336/) · [Lieb–Oxford](problems/378/) · [Witsenhausen](problems/380/) · [Kazhdan–Lusztig](problems/421/)
 
 A candidate proof is a manuscript for a stated interpretation of the question. The linked notes explain any limits on that interpretation. The status describes what the linked record establishes. Partial results can include restricted theorems and obstructions to a proposed proof.
@@ -37,7 +39,7 @@ The full counterexample is [#495, the Ballier–Stein domino conjecture](problem
 
 | Problem | Status | Progress |
 |---|---|---|
-| [380 · Witsenhausen’s two-controller problem](problems/380/) | Candidate proof | [Paper and Lean development](https://github.com/VictorLiwentao/witsenhausen-counterexample) · The [two-action theorem](https://github.com/VictorLiwentao/witsenhausen-counterexample/blob/main/verification/Controls.lean) checks optimality in the original Gaussian model, including ties. |
+| [380 · Witsenhausen’s two-controller problem](problems/380/) | Candidate proof | [Paper and Lean development](https://github.com/VictorLiwentao/witsenhausen-counterexample) · [Palomar v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000061&version=1) · The [two-action theorem](https://github.com/VictorLiwentao/witsenhausen-counterexample/blob/main/verification/Controls.lean) checks optimality in the original Gaussian model, including ties. |
 
 ### Combinatorics & discrete geometry
 
@@ -70,9 +72,9 @@ The full counterexample is [#495, the Ballier–Stein domino conjecture](problem
 
 | Problem | Status | Progress |
 |---|---|---|
-| [259 · The Nirenberg problem on the two-sphere](problems/259/) | Candidate proof | [Paper](problems/259/nirenberg.pdf) · [Lean project](https://github.com/VictorLiwentao/nirenberg-problem) · A spectral limit tests prescribed curvature. The test is infinite. |
+| [259 · The Nirenberg problem on the two-sphere](problems/259/) | Candidate proof | [Paper](problems/259/nirenberg.pdf) · [Lean project](https://github.com/VictorLiwentao/nirenberg-problem) · [Palomar v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000033&version=1) · A spectral limit tests prescribed curvature. The test is infinite. |
 | [487 · Remeslennikov's Profinite Rigidity Conjecture for Free Groups](problems/487/) | Partial progress | A finite metabelian quotient rules out the three-power relation family as candidates for absolute profinite rigidity counterexamples. |
-| [495 · Ballier-Stein conjecture on decidable domino problems](problems/495/) | Full counterexample | A two-generator group has a decidable domino problem and finite subgroups of unbounded order. The linked repository contains the paper and Lean formalization. |
+| [495 · Ballier-Stein conjecture on decidable domino problems](problems/495/) | Full counterexample | [Paper and Lean development](https://github.com/VictorLiwentao/ballier-stein-domino) · [Palomar v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000046&version=1) · A two-generator group has a decidable domino problem and finite subgroups of unbounded order. |
 
 ### Logic, foundations & set theory
 
@@ -87,7 +89,7 @@ The full counterexample is [#495, the Ballier–Stein domino conjecture](problem
 | Problem | Status | Progress |
 |---|---|---|
 | [323 · Finiteness of central configurations for the n-body problem, n >= 4](problems/323/) | Partial progress | Projective lines and collision orders give restrictions on possible families of central configurations. |
-| [378 · The optimal Lieb–Oxford constant](problems/378/) | Candidate proof | [Paper](problems/378/lieb-oxford.pdf) · [Lean project](https://github.com/VictorLiwentao/lieb-oxford) · An explicit series pairs universal estimates with an optimality construction. |
+| [378 · The optimal Lieb–Oxford constant](problems/378/) | Candidate proof | [Paper](problems/378/lieb-oxford.pdf) · [Lean project](https://github.com/VictorLiwentao/lieb-oxford) · [Palomar v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000047&version=1) · An explicit series pairs universal estimates with an optimality construction. |
 
 ### Number theory & arithmetic geometry
 
@@ -101,7 +103,7 @@ The full counterexample is [#495, the Ballier–Stein domino conjecture](problem
 
 | Problem | Status | Progress |
 |---|---|---|
-| [326 · Realizable limit shapes in the plane](problems/326/) | Candidate proof | [Paper](problems/326/fpp-shapes.pdf) · [Lean project](https://github.com/VictorLiwentao/fpp-limit-shapes) · Countably many radial tests and interpolation theorems for random travel times. |
+| [326 · Realizable limit shapes in the plane](problems/326/) | Candidate proof | [Paper](problems/326/fpp-shapes.pdf) · [Lean project](https://github.com/VictorLiwentao/fpp-limit-shapes) · [Palomar v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000192&version=1) · Countably many radial tests and interpolation theorems for random travel times. |
 | [336 · Square-lattice site percolation](problems/336/) | Candidate proof | [Paper](problems/336/percolation.pdf) · A series from two lattice counts with an absolute tail bound. No improved numerical estimate is claimed. |
 | [387 · p-adic Littlewood conjecture](problems/387/) | Partial progress | Digit-block relations constrain candidate exceptions to the mixed Littlewood conjecture. |
 | [407 · Decidability of conjugacy for shifts of finite type](problems/407/) | Partial progress | Explicit factorizations test changes to edges between two components. The general conjugacy decision problem remains open. |

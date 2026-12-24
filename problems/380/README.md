@@ -2,7 +2,7 @@
 
 **Candidate proof** · Stochastic control
 
-[Current paper](https://github.com/VictorLiwentao/witsenhausen-counterexample/blob/main/paper/witsenhausen.pdf) · [Lean development](https://github.com/VictorLiwentao/witsenhausen-counterexample) · [Theorem and scope](https://github.com/VictorLiwentao/witsenhausen-counterexample/blob/main/SolvedProblems/Witsenhausen.lean)
+[Current paper](https://github.com/VictorLiwentao/witsenhausen-counterexample/blob/main/paper/witsenhausen.pdf) · [Lean development](https://github.com/VictorLiwentao/witsenhausen-counterexample) · [Palomar v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000061&version=1) · [Theorem and scope](https://github.com/VictorLiwentao/witsenhausen-counterexample/blob/main/SolvedProblems/Witsenhausen.lean)
 
 The construction represents the minimum cost and selects an optimal pair by taking limits, including at ties. A tolerance on cost gives a finite approximation. The argument gives no comparable bound for the stabilization of a selected strategy at a tie.
 
