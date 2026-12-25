@@ -2,7 +2,7 @@
 
 Wentao Li’s working record of attempts on the [ProofAtlas Top 500](https://www.proofatlas.ai/open-problems/). Ranks are specific to each edition. Each entry links to the available arguments or checks.
 
-**57 entries** · 2 new manuscripts · [55 earlier entries](#december-5-edition)
+**58 entries** · 3 questions in the December 24 edition · [55 earlier entries](#december-5-edition)
 
 ## December 24 edition
 
@@ -10,6 +10,7 @@ Wentao Li’s working record of attempts on the [ProofAtlas Top 500](https://www
 
 | Rank | Question | Result and evidence |
 | ---: | --- | --- |
+| 360 | [Dot-depth hierarchy membership](https://github.com/VictorLiwentao/math/tree/main/docs/research-notes/regular-languages/) | **Partial.** A proposed decision procedure for all strict half levels. The general integer levels remain open. [Paper](https://github.com/VictorLiwentao/math/blob/main/docs/research-notes/regular-languages/dot-depth/paper.pdf) · [Boolean closure](https://github.com/VictorLiwentao/math/tree/main/docs/research-notes/regular-languages/boolean-closure) · [Lean counterexample to eventual tightness](https://github.com/VictorLiwentao/math/tree/main/docs/research-notes/regular-languages/tightness) |
 | 418 | [Does every separable reflexive Banach space embed coarsely into a stable metric space?](https://github.com/VictorLiwentao/math/tree/main/docs/research-notes/kalton-stability) | A bi-Lipschitz embedding with sharp distortion three. [Paper](https://github.com/VictorLiwentao/math/blob/main/docs/research-notes/kalton-stability/paper.pdf) · [Lean proof of Theorem A](https://github.com/VictorLiwentao/math/tree/main/docs/research-notes/kalton-stability/lean) |
 | 466 | [Can bounded Borel sets in ℝ³ with equal volume and nonempty interior be equidecomposed using Borel pieces?](https://github.com/VictorLiwentao/math/tree/main/docs/research-notes/borel-equidecomposition) | A written proof in every dimension at least three, using finitely many orientation-preserving rigid motions. [Paper](https://github.com/VictorLiwentao/math/blob/main/docs/research-notes/borel-equidecomposition/paper.pdf) · [Proof notes](https://github.com/VictorLiwentao/math/tree/main/docs/research-notes/borel-equidecomposition#dependencies-and-proof-checks) |
 
