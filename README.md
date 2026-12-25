@@ -4,6 +4,10 @@ Wentao Li’s working record of attempts on the [ProofAtlas Top 500](https://www
 
 **61 entries** · 6 questions in the December 24 edition · [55 earlier entries](#december-5-edition)
 
+**[ProofAtlas Collaboration](https://www.proofatlas.ai/collaboration/bellmans-lost-in-a-forest-problem/) · Unranked**
+
+[Bellman’s lost-in-a-forest problem](https://github.com/VictorLiwentao/math/tree/main/docs/research-notes/bellman-escape) — A proposed construction of an optimal escape path for every planar convex body, with sharp lower bounds. [Paper](https://github.com/VictorLiwentao/math/blob/main/docs/research-notes/bellman-escape/paper.pdf) · [Scope and checks](https://github.com/VictorLiwentao/math/blob/main/docs/research-notes/bellman-escape/verification.md)
+
 ## December 24 edition
 
 [ProofAtlas v36, status 12](https://www.proofatlas.ai/data/open-problems/top500-v36-status-12.json) · Manuscripts dated December 25, 2026. The proof descriptions here refer to the linked work.
