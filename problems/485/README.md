@@ -10,6 +10,8 @@ For every sequence (G_n) of finite connected undirected vertex-transitive graphs
 
 A nonbacktracking path-count criterion and two failed constructions isolate what a transitive expander counterexample would need.
 
+The [new entropy criterion](https://github.com/VictorLiwentao/math/tree/main/docs/research-notes/expander-cutoff) concerns the same question, ranked [#417 in the December 24 edition](../../#december-24-edition).
+
 ## Research files
 
 - [notes/check.py](notes/check.py)

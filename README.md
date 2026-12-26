@@ -2,7 +2,7 @@
 
 Wentao Li’s working record of attempts on the [ProofAtlas Top 500](https://www.proofatlas.ai/open-problems/). Ranks are specific to each edition. Each entry links to the available arguments or checks.
 
-**62 entries** · 7 questions in the December 24 edition · [55 earlier entries](#december-5-edition)
+**65 entries** · 10 questions in the December 24 edition · [55 earlier entries](#december-5-edition)
 
 **[ProofAtlas Collaboration](https://www.proofatlas.ai/collaboration/bellmans-lost-in-a-forest-problem/) · Unranked**
 
@@ -10,12 +10,15 @@ Wentao Li’s working record of attempts on the [ProofAtlas Top 500](https://www
 
 ## December 24 edition
 
-[ProofAtlas v36, status 12](https://www.proofatlas.ai/data/open-problems/top500-v36-status-12.json) · Manuscripts dated December 25, 2026. The proof descriptions here refer to the linked work.
+[ProofAtlas v36, status 12](https://www.proofatlas.ai/data/open-problems/top500-v36-status-12.json) · Manuscripts dated December 25, 2026. Ranks count separately in each edition. The proof descriptions here refer to the linked work.
 
 | Rank | Question | Result and evidence |
 | ---: | --- | --- |
+| 208 | [Infinitely many prime closed geodesics](https://github.com/VictorLiwentao/math/tree/main/docs/research-notes/closed-geodesics) | **Partial.** The proposed extension of Shelukhin and Zhang’s Theorem A removes the bumpiness assumption and keeps topological hypotheses. [Paper](https://github.com/VictorLiwentao/math/blob/main/docs/research-notes/closed-geodesics/paper.pdf) |
 | 219 | [Bourgain’s universality question for planar Wasserstein space](https://github.com/VictorLiwentao/math/tree/main/docs/research-notes/planar-transport) | **Partial.** A doubly exponential lower bound on the number of sites needed to approximate each image of a grid at fixed distortion. The question allows unlimited support. [Paper](https://github.com/VictorLiwentao/math/blob/main/docs/research-notes/planar-transport/paper.pdf) · [Checks](https://github.com/VictorLiwentao/math/blob/main/docs/research-notes/planar-transport/check.py) |
 | 360 | [Dot-depth hierarchy membership](https://github.com/VictorLiwentao/math/tree/main/docs/research-notes/regular-languages/) | **Partial.** A proposed decision procedure for all strict half levels. The general integer levels remain open. [Paper](https://github.com/VictorLiwentao/math/blob/main/docs/research-notes/regular-languages/dot-depth/paper.pdf) · [Boolean closure](https://github.com/VictorLiwentao/math/tree/main/docs/research-notes/regular-languages/boolean-closure) · [Lean counterexample to eventual tightness](https://github.com/VictorLiwentao/math/tree/main/docs/research-notes/regular-languages/tightness) |
+| 376 | [Uniform rigidity of nonatomic Lₚ](https://github.com/VictorLiwentao/math/tree/main/docs/research-notes/uniform-rigidity) | **Partial.** The argument covers coarse and uniform rigidity for p > 2. The range 1 < p < 2 remains open here. [Paper](https://github.com/VictorLiwentao/math/blob/main/docs/research-notes/uniform-rigidity/paper.pdf) |
+| 417 | [Cutoff for vertex-transitive expanders](https://github.com/VictorLiwentao/math/tree/main/docs/research-notes/expander-cutoff) | **Partial.** A criterion based on entropy curvature gives cutoff for piecewise linear limiting profiles. [Earlier work](problems/485/) [Paper](https://github.com/VictorLiwentao/math/blob/main/docs/research-notes/expander-cutoff/paper.pdf) |
 | 418 | [Does every separable reflexive Banach space embed coarsely into a stable metric space?](https://github.com/VictorLiwentao/math/tree/main/docs/research-notes/kalton-stability) | A bi-Lipschitz embedding with sharp distortion three. [Paper](https://github.com/VictorLiwentao/math/blob/main/docs/research-notes/kalton-stability/paper.pdf) · [Lean proof of Theorem A](https://github.com/VictorLiwentao/math/tree/main/docs/research-notes/kalton-stability/lean) |
 | 437 | [Exact growth exponent of three-dimensional loop-erased random walk](https://github.com/VictorLiwentao/math/tree/main/docs/research-notes/loop-erased-walk) | **Candidate proof.** Two formulas for β and a series with a certified error bound. The result gives a computable real, with no new decimal estimate or closed form. [Paper](https://github.com/VictorLiwentao/math/blob/main/docs/research-notes/loop-erased-walk/paper.pdf) · [Verification notes](https://github.com/VictorLiwentao/math/blob/main/docs/research-notes/loop-erased-walk/verification.md) · [Checks](https://github.com/VictorLiwentao/math/blob/main/docs/research-notes/loop-erased-walk/check.py) |
 | 466 | [Can bounded Borel sets in ℝ³ with equal volume and nonempty interior be equidecomposed using Borel pieces?](https://github.com/VictorLiwentao/math/tree/main/docs/research-notes/borel-equidecomposition) | A written proof in every dimension at least three, using finitely many orientation-preserving rigid motions. [Paper](https://github.com/VictorLiwentao/math/blob/main/docs/research-notes/borel-equidecomposition/paper.pdf) · [Proof notes](https://github.com/VictorLiwentao/math/tree/main/docs/research-notes/borel-equidecomposition#dependencies-and-proof-checks) |
