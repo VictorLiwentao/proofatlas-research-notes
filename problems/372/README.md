@@ -2,7 +2,11 @@
 
 **Arithmetic dynamics** · Counterexample over the rationals · December 13, 2026
 
-[Paper, 9 pages](dmm.pdf) · [Proof audit and prior work](verification.md) · [LaTeX](dmm.tex) · [Equations](equations.txt) · [Exact checks](check.py) · [Run log](checks.log)
+**January 2, 2027 revision** · [Paper, 12 pages](https://github.com/VictorLiwentao/math/blob/0c1a1de10e8c9659736a3138ce06f3a87691eaf7/docs/research-notes/ghioca-tucker/dmm.pdf) · [Proof audit](https://github.com/VictorLiwentao/math/blob/0c1a1de10e8c9659736a3138ce06f3a87691eaf7/docs/research-notes/ghioca-tucker/verification.md) · [Partial Lean formalization](https://github.com/VictorLiwentao/math/tree/0c1a1de10e8c9659736a3138ce06f3a87691eaf7/docs/research-notes/ghioca-tucker/lean)
+
+This folder preserves the December 5 edition’s rank 372. The [January 1 status history](https://www.proofatlas.ai/data/open-problems/top500-v36-status-14.json) records **former rank 342**, removed from the active list on December 24 with credit to [Zhang and Yang](https://hexagonmath.org/2612.02288v2). The revised paper also compares [Zhu’s examples](https://hexagonmath.org/2612.06240v2). Theorems 1.1 and 7.1 are written proofs. The Lean project checks selected steps, including the mixed-form calculation for the varying family.
+
+[December 13 draft, 9 pages](dmm.pdf) · [Proof audit and prior work](verification.md) · [LaTeX](dmm.tex) · [Equations](equations.txt) · [Exact checks](check.py) · [Run log](checks.log)
 
 If a curve contains a dense set of points with finite forward orbits, must some compatible dynamical system give the **curve itself** a finite orbit?
 
@@ -37,6 +41,6 @@ diff -u checks.log rerun.log
 ./build.sh
 ```
 
-The checker verifies polynomial identities, intersections with the branch locus and three matrix ranks over the field with 101 elements. It requires memory for a dense matrix of 11,211 by 4,495 entries. The exclusion of all commuting witnesses is a written mathematical proof. There is no Lean formalization here.
+The checker verifies polynomial identities, intersections with the branch locus and three matrix ranks over the field with 101 elements. It requires memory for a dense matrix of 11,211 by 4,495 entries. The exclusion of all commuting witnesses is a written mathematical proof. See the linked revision for the exact scope of the Lean lemmas.
 
 [Back to the catalogue](../../README.md)

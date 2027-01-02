@@ -155,7 +155,7 @@ The full counterexample is [#495, the Ballier–Stein domino conjecture](problem
 | Problem | Status | Progress |
 |---|---|---|
 | [138 · Manins Conjecture on the Asymptotic Density of Rational Points on Fano Varieties](problems/138/) | Prior result | Batyrev and Tschinkel disproved the Zariski-open formulation. Our separate notes test adaptations of that construction to the modern thin-set conjecture for smooth Fano varieties. |
-| [372 · The Ghioca–Tucker conjecture](problems/372/) | Prior result | [Paper](problems/372/dmm.pdf) · Henriksson proposed a complex counterexample. This draft gives explicit equations over ℚ and a family with dynamical rank 1 and special dimension 2. |
+| [372 · The Ghioca–Tucker conjecture](problems/372/) | Prior result | [Revised paper](https://github.com/VictorLiwentao/math/blob/0c1a1de10e8c9659736a3138ce06f3a87691eaf7/docs/research-notes/ghioca-tucker/dmm.pdf) · [Partial Lean](https://github.com/VictorLiwentao/math/tree/0c1a1de10e8c9659736a3138ce06f3a87691eaf7/docs/research-notes/ghioca-tucker/lean) · Explicit curve over ℚ and a varying family with dense preperiodic points on the geometric generic curve. Henriksson gave an earlier complex example. The later rank 342 was removed with credit to Zhang and Yang. |
 | [494 · Uniqueness Conjecture for Markov Numbers](problems/494/) | Partial progress | The notes give arithmetic tests on potential pairs of Markov triples with the same largest entry. |
 
 ### Probability, ergodic theory & dynamics
